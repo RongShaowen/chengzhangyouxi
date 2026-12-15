@@ -1,3 +1,15 @@
+## 2026-12-15 19:08 专家打回 scene-span 第 1 项，退回工程师
+
+依据：/project/reviews/stage1-expert-recheck-scene-span.md、/project/handoffs/stage1-expert-recheck-scene-span.md
+退回交接：/project/handoffs/stage1-fix-retry-variant-followup-role.md
+
+裁定：
+- 专家打回第 1 项：变体 B 上「当事人重复追问。接待律师在当事人。」「当事人重复追问，接待律师在当事人。」「当事人重复追问。接待律师面对当事人。」「当事人重复追问。接待律师要回复。」「当事人重复追问。接待律师要说明。」补上合格后文后都记为已掌握。第 2、3、4、5 项通过。
+- B4 这次通过，不升级给 Kent。
+- 制作人独立核对：writing.ts 仍为 2026-12-15 18:34:22，专家评的是当前构建。直接调用 writingMastery，五句均 mastered true。五句都没有写出合格场景。18:50 和 18:52 制作人复核认为未再发现场景跨句漏洞，这一判断被专家找出的邻近写法推翻。
+- 要求：变体 B 的场景必须在同一处写出当事人重复追问，以及接待律师要得到或给出接上前面说明的回复。只写「接待律师在当事人」「面对当事人」「要回复」「要说明」不能算写出场景。不要只把五句加进拒绝名单。不要要求「同一位」。保留合格变体、此前拒绝项、正题写作、变体重试和 B4。
+- 状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
 ## 2026-12-15 18:52 制作人再抽查 scene-span：未再发现场景跨句漏洞，下一步专家复核
 
 依据：/project/handoffs/stage1-fix-retry-variant-scene-span.md、/project/handoffs/stage1-producer-review-scene-span.md

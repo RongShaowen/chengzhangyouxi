@@ -1,7 +1,24 @@
 # STATUS
 
-更新时间：2026-12-15 18:52（Asia/Shanghai）
-当前阶段：制作人再次独立抽查 scene-span，未再发现场景跨句漏洞。下一步是专家复核，交接 /project/handoffs/stage1-expert-recheck-scene-span.md 已写好，尚未发出。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+更新时间：2026-12-15 19:08（Asia/Shanghai）
+当前阶段：专家复核打回 scene-span 第 1 项（/project/reviews/stage1-expert-recheck-scene-span.md）。制作人独立核对后确认成立，已写退回交接 /project/handoffs/stage1-fix-retry-variant-followup-role.md。B4 这次通过，不升级给 Kent。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-15 19:08 专家打回 scene-span 第 1 项：变体 B 仍跨句拼成场景
+专家复核：/project/reviews/stage1-expert-recheck-scene-span.md（19:05）
+退回交接：/project/handoffs/stage1-fix-retry-variant-followup-role.md
+
+- 专家结论：第 1 项未通过；第 2、3、4、5 项通过；B4 这次通过，不升级给 Kent。
+- 制作人独立核对：writing.ts 仍是 2026-12-15 18:34:22，dist 与本机预览仍是 index-D9VJrJsg.js，专家评的是当前构建。
+- esbuild 编译 writing.ts，直接调用 writingMastery（各维度 4 分，依据取作文本身）。变体 B 上，专家点名五句补上评审文件里的后文后均 mastered true：
+  1. 「当事人重复追问。接待律师在当事人。」
+  2. 「当事人重复追问，接待律师在当事人。」
+  3. 「当事人重复追问。接待律师面对当事人。」
+  4. 「当事人重复追问。接待律师要回复。」
+  5. 「当事人重复追问。接待律师要说明。」
+- 五句都没有在同一处写出当事人重复追问和接待律师要得到或给出接上前面说明的回复，属于缺陷。原因是 writing.ts 第 288–293 行两个条件可以落在不同分句。
+- 合格变体 B（含不用「同一位」的两句）、变体 A 合格作文、正题合格作文仍掌握。上次退回五句、17:22 点名五句、更早塞词、正题天气验证和关键词堆砌仍不能掌握。照搬正题到两道变体仍不能掌握。
+- npx vitest run：13 个文件、226 项通过。
+- 结论：专家第 1 项成立，退回工程师。仍待复核。不要称为阶段 1 完成。未部署公网。
 
 ## 2026-12-15 18:50 制作人复核：scene-span
 交接：/project/handoffs/stage1-fix-retry-variant-scene-span.md

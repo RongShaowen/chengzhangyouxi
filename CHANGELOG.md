@@ -2,6 +2,19 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-15 19:08 — 记录专家打回 scene-span 第 1 项，并加入退回交接
+
+- 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-190721/`（副本在 e6451ae 时的完整内容，含 .git）。
+- 先执行 `git pull --ff-only`：已是最新。
+- 专家复核 `/project/reviews/stage1-expert-recheck-scene-span.md`：第 1 项未通过，第 2、3、4、5 项通过，B4 这次通过。
+- 制作人独立核对确认第 1 项成立：变体 B 上专家点名的五句补上合格后文后，`writingMastery` 仍判为掌握。`writing.ts` 仍为 2026-12-15 18:34:22，没有改代码。
+- 从源目录 `/project` 同步：
+  - 新增 `handoffs/stage1-fix-retry-variant-followup-role.md`（退回工程师的交接）。
+  - 新增 `reviews/stage1-expert-recheck-scene-span.md`（专家复核记录）。
+  - 更新 `STATUS.md`、`DECISIONS.md`，写明专家打回第 1 项、B4 这次通过、仍待复核。
+- 更新 `README.md` 的「最近一次更新」。
+- 阶段 1 仍待复核，不要称为阶段 1 完成。未部署。
+
 ## 2026-12-15 19:01 — 核对并标明 Kent 的原始设定与关卡清单
 
 - Kent 要求把最初给出的设定、关卡清单等全部详细内容同步到线上。

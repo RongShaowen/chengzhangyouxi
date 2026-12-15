@@ -73,4 +73,4 @@ npm test
 
 ## 最近一次更新
 
-- 2026-12-15 19:01（Asia/Shanghai）：按 Kent 的要求核对原始设定和关卡清单。三份原文（`BRIEF-v1-2026-12-13.md`、`BRIEF.md`、`curriculum/LEVELS.md`）原本就在库里，且与源目录一致，所以没有另建副本。本 README 新增「原始设定与关卡清单」一节，列出原文位置链接。项目内容本身没有变化。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。
+- 2026-12-15 19:08（Asia/Shanghai）：专家复核打回阶段 1 scene-span 第 1 项，制作人独立核对后确认成立。新增退回交接 `handoffs/stage1-fix-retry-variant-followup-role.md` 和专家复核记录 `reviews/stage1-expert-recheck-scene-span.md`，并更新 `STATUS.md`、`DECISIONS.md`。B4 这次通过。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。
