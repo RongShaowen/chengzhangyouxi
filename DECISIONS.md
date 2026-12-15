@@ -408,3 +408,25 @@ B4 仍未改。
 ## 2026-12-15 17:37 1-06 变体点名场景已拒绝，列出的题目词仍能跨句算成场景
 
 制作人复核工程师按 /project/handoffs/stage1-fix-retry-variant-followup-scene.md 的交回。上次点名的第 1 至第 5 句已不能掌握，两道变体的合格样例仍能掌握，变体重试仍进入变体，B4 目标片段仍拒绝。只列出「当事人重复追问。接待律师。」或「当事人。接待律师。」的作文，仍能因为后面出现「重复追问」而掌握。变体 A 列出「当事人询问委托进度。接待律师。」后，后面「抽查」里的「查」仍被算成场景动作。已写 /project/handoffs/stage1-fix-retry-variant-scene-span.md，退回工程师。暂不安排专家复核和再试玩。不要称为阶段 1 完成。
+
+## 2026-12-15 19:31 制作人复核 followup-role，交专家复核
+
+依据：/project/handoffs/stage1-producer-review-followup-role.md
+专家复核请求：/project/handoffs/stage1-expert-recheck-followup-role.md
+
+裁定：
+- 工程师交付后，制作人独立核对。变体 B 上专家点名五句加合格后文均 mastered false。邻近不完整写法也不掌握。不是整句拒绝名单。
+- 合格变体、此前拒绝项、正题写作、变体重试和 B4 保持原结果。
+- 不退回工程师。请专家评审复核当前构建。
+- 状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-15 19:42 专家复核 followup-role 通过，安排试玩复核
+
+依据：/project/reviews/stage1-expert-recheck-followup-role.md
+试玩交接：/project/handoffs/stage1-playtest-recheck-followup-role.md
+
+裁定：
+- 专家复核第 1 至第 5 项都通过。B4 这次通过，不升级给 Kent。
+- 制作人抽查与专家结论一致：点名五句在变体 B 上不再掌握，合格变体仍掌握。当前构建仍是 index-B_-kS4Qc.js。
+- 下一步安排试玩测试复核当前构建。试玩回来之前，不向 Kent 交阶段 1 关口。
+- 状态仍是待复核。不要称为阶段 1 完成。未部署公网。

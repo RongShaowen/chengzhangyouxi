@@ -2,6 +2,21 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-15 19:42 — 同步 followup-role 的复核记录、交接和回归日志
+
+- 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-194212/`（副本在 afd5060 时的完整内容，含 .git，258 个已跟踪文件逐一比对一致）。
+- 先执行 `git pull --ff-only`：已是最新。
+- 从源目录 `/project` 同步（排除 node_modules、dist、密钥、.env、png/webp 截图；`app/public/icons/` 保留）：
+  - 更新 `DECISIONS.md`：追加 2026-12-15 19:31 制作人复核 followup-role、交专家复核，以及 19:42 专家复核 followup-role 通过、安排试玩复核两条记录。
+  - 更新 `STATUS.md`：追加 19:31 制作人复核和 19:42 专家复核通过、安排试玩测试复核的状态说明。
+  - 更新 `app/STAGE1-NOTES.md`：追加 1-06 变体 B 场景 followup-role 的修复说明、自动化结果（13 个文件、227 项通过）和回归日志说明。
+  - 新增 `handoffs/stage1-producer-review-followup-role.md`、`handoffs/stage1-expert-recheck-followup-role.md`、`handoffs/stage1-playtest-recheck-followup-role.md`：制作人复核、专家复核请求和试玩复核交接。
+  - 新增 `reviews/stage1-expert-recheck-followup-role.md`：专家复核记录，结论为第 1 至第 5 项通过。
+  - 新增 `app/regression-followup-role/`：12 份回归日志（.log）。
+- 源码和测试本次没有变化。
+- 更新 `README.md` 的「最近一次更新」。
+- 本次只是同步，未做复核。状态仍是待复核。不要称为阶段 1 完成。未部署。
+
 ## 2026-12-15 19:28 — 同步 5 份浏览器核对输出
 
 - 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-192817/`（副本在 b17efe3 时的完整内容，含 .git，587 个文件与副本逐一比对一致）。

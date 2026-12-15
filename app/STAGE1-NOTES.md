@@ -1349,3 +1349,32 @@ B4 没有再改。rewriteJudge.ts 仍是 2026-12-14 16:21:10。/project/curricul
 回归：retry-variants、fix-retry-variant-writing、fix-retry-variant-followup-scene、purpose-stuffing、repeated-denial、bare-denial、connector、topic-word、b4-goal-fragments、playtest-fixes-handling、p5-hint3-handling 退出码均为 0。第一次进入仍是正题，未掌握后重试进入变体。两组变体 B 目标片段复习和重试仍拒绝，此前合格的变体 B 仍完成复习并掌握重试。P-4 至 P-8 未见改坏。
 
 未改 rewriteJudge.ts。未部署公网。仍待复核。不称为阶段 1 完成。
+
+## 1-06 变体 B 场景：当事人重复追问和接上前面说明的回复须在同一处（followup-role）
+
+问题：专家打回 scene-span 第 1 项。变体 B 上，「当事人重复追问」在一个分句，另一分句只写「接待律师在当事人」「接待律师面对当事人」「接待律师要回复」「接待律师要说明」，仍被拼成场景并掌握。
+
+改动（只改 `/project/app/`）：
+- `src/engine/writing.ts`：变体 B 的场景须在同一处写出当事人重复追问，以及接待律师要得到或给出接上前面说明的回复。同一处是同一个分句，或相邻分句：一边写出当事人重复追问，另一边由接待律师写出要得到或给出接上前次、前面、此前内容的说明或回复；或者前一分句已把接待律师和当事人重复追问写在一起，下一分句接着写要得到接上前次内容的说明。只写「在当事人」「面对当事人」「要回复」「要说明」不算。没有加整句拒绝名单，也不要求「同一位」。未改变体 A 的场景判定。
+- `tests/retry-variants.test.ts`：新增「followup scene needs party repeating and a connected reply in one place」，覆盖点名五句、邻近分隔和语序，以及合格变体、照搬正题、正题合格与天气验证。
+- `scripts/browser-fix-retry-variant-followup-role.mjs`：在变体 B 尚未掌握时提交点名五句和邻近写法，再另起一轮提交合格句。
+
+自动化：`npm test` → 13 files / 227 tests passed。`/project/app/test-output.txt`。
+构建：`dist/assets/index-B_-kS4Qc.js`；本机预览 http://127.0.0.1:5173/ 返回该文件。
+
+浏览器 `/project/app/browser-fix-retry-variant-followup-role-output.txt`：PASS true，CONSOLE_ERRORS NONE。
+- 点名五句在变体 B「当事人重复追问时的说明」上停在进行中，反馈「作文没有写出谁和场景」。
+- 邻近写法（分号、和、倒装、要得到说明、在当事人重复追问时要回复、只写接待律师在当事人重复追问时）停在进行中。
+- 合格变体 B、无「同一位」合格句、句号和分号后接「接待律师要得到接上前次内容的说明」、「接待律师在当事人重复追问同一件事时，要给出接上前次内容的说明。」为已掌握。
+- 上次 scene-span 点名句、列出句、变体 A 合格句保持原结果。
+
+截图：
+- /project/app/screenshot-fix-followup-role-named1.png … named5.png
+- /project/app/screenshot-fix-followup-role-near1.png … near6.png
+- /project/app/screenshot-fix-followup-role-role_good_face.png
+- /project/app/screenshot-fix-followup-role-role_good_comma.png
+- /project/app/screenshot-fix-followup-role-role_good_reply.png
+
+回归日志：`/project/app/regression-followup-role/`。retry-variants、fix-retry-variant-writing、fix-retry-variant-followup-scene、scene-span、purpose-stuffing、repeated-denial、bare-denial、connector、playtest-fixes-handling 第一次退出码 0。topic-word、b4-goal-fragments 第一次因本地进度未清掉、按钮仍锁定而超时，重跑退出码 0。p5-hint3-handling 前两次同样超时，第三次退出码 0。重跑后的结果与上次一致：第一次进入仍是正题，未掌握后重试进入变体；两组变体 B 目标片段复习和重试仍拒绝，此前合格的变体 B 仍完成复习并掌握重试；P-5 已掌握保持已掌握，未掌握保持进行中，信任不变。
+
+未改 rewriteJudge.ts。未部署公网。仍待复核。不称为阶段 1 完成。

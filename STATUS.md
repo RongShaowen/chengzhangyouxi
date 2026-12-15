@@ -1,5 +1,35 @@
 # STATUS
 
+更新时间：2026-12-15 19:42（Asia/Shanghai）
+当前阶段：专家复核 followup-role 第 1 至第 5 项通过。B4 这次通过，不升级给 Kent。已安排试玩测试复核当前构建。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-15 19:42 专家复核通过 followup-role，安排试玩复核
+专家文件：/project/reviews/stage1-expert-recheck-followup-role.md
+试玩交接：/project/handoffs/stage1-playtest-recheck-followup-role.md
+
+- 专家结论：第 1 至第 5 项都通过。B4 这次通过，不升级给 Kent。
+- 专家记录的构建是 index-B_-kS4Qc.js，writing.ts 为 2026-12-15 19:09:24。当前预览仍是这个脚本，writing.ts 此后未改。
+- 制作人抽查：直接调用 writingMastery，专家点名五句在变体 B 上仍不掌握；合格「当事人重复追问同一件事时，接待律师要得到接上前次内容的说明。」和句号后接「接待律师要得到接上前次内容的说明。」仍掌握。
+- 专家截图 followup-role-role1.png、followup-role-role4.png 的反馈是「作文没有写出谁和场景」。followup-role-B_no_same.png 显示「已记为掌握」。
+- 旁证：变体 A「当事人询问委托进度。接待律师在当事人询问委托进度。」仍掌握。专家写明不作为本项未通过。
+- 下一步：试玩测试复核。试玩回来之前，不向 Kent 交阶段 1 关口。
+- 仍待复核。不要称为阶段 1 完成。未部署公网。
+
+更新时间：2026-12-15 19:31（Asia/Shanghai）
+当前阶段：工程师已交 followup-role 修复。制作人独立复核后不退回，已请专家评审复核当前构建。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-15 19:31 制作人复核：followup-role 不退回，交专家复核
+复核记录：/project/handoffs/stage1-producer-review-followup-role.md
+专家复核请求：/project/handoffs/stage1-expert-recheck-followup-role.md
+
+- writing.ts 2026-12-15 19:09:24，晚于 19:07 退回。本机预览 assets/index-B_-kS4Qc.js。
+- 变体 B 上，专家点名五句加合格后文均不再掌握，反馈为作文没有写出谁和场景。邻近不完整写法也不掌握。
+- 合格变体 B（含不用「同一位」）、句号或分号后接「接待律师要得到接上前次内容的说明」、变体 A 合格作文、正题合格作文仍掌握。
+- 此前拒绝项、照搬正题、B4 两组目标片段、变体重试保持原结果。
+- npx vitest run：13 个文件、227 项通过。
+- 旁证：变体 A「当事人询问委托进度。接待律师在当事人询问委托进度。」仍掌握，不是本次退回理由。
+- 仍待复核。不要称为阶段 1 完成。未部署公网。
+
 更新时间：2026-12-15 19:08（Asia/Shanghai）
 当前阶段：专家复核打回 scene-span 第 1 项（/project/reviews/stage1-expert-recheck-scene-span.md）。制作人独立核对后确认成立，已写退回交接 /project/handoffs/stage1-fix-retry-variant-followup-role.md。B4 这次通过，不升级给 Kent。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
 

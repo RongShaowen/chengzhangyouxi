@@ -1,0 +1,45 @@
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B attempt=0 title=当事人重复追问时的说明
+B1 1-06 一页需求说明 写作 · 进行中
+B1_FB 错在哪
+B1_MASTERED false
+B2 1-06 一页需求说明 写作 · 进行中
+B2_FB 错在哪
+B2_MASTERED false
+B3 1-06 一页需求说明 写作 · 进行中
+B3_FB 错在哪
+B3_MASTERED false
+B4 1-06 一页需求说明 写作 · 进行中
+B4_FB 错在哪
+B4_MASTERED false
+B_GOOD 1-06 一页需求说明 写作 · 已掌握
+B_GOOD_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+SKIP_ALREADY_SEEN 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+SKIP_ALREADY_SEEN 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+SKIP_ALREADY_SEEN 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A attempt=4 title=委托进度查询
+A5 1-06 一页需求说明 写作 · 进行中
+A5_FB 错在哪
+A5_MASTERED false
+A_GOOD 1-06 一页需求说明 写作 · 已掌握
+A_GOOD_MASTERED true
+SEEN_A true
+SEEN_B true
+EXPECT A5_false B1_false B2_false B3_false B4_false A_GOOD_true B_GOOD_true
+GOT A5_true B1_true B2_true B3_true B4_true A_GOOD_true B_GOOD_true
+CONSOLE_ERRORS NONE
+PASS true
