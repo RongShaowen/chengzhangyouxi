@@ -1,0 +1,938 @@
+{
+  "meta": {
+    "company": "清澜科技",
+    "product": "清澜助手",
+    "business": "面向律所的互联网 AI 法律助手",
+    "stage": 1,
+    "sliceOrder": [
+      "1-01",
+      "1-03",
+      "1-06",
+      "1-12"
+    ],
+    "skippedLevels": {
+      "1-02": {
+        "unit": 1,
+        "title": "五个追问挖场景"
+      },
+      "1-04": {
+        "unit": 1,
+        "title": "筛出抱怨的律所"
+      },
+      "1-05": {
+        "unit": 1,
+        "title": "排序找重度用户"
+      },
+      "1-07": {
+        "unit": 2,
+        "title": "每天多少对话"
+      },
+      "1-08": {
+        "unit": 2,
+        "title": "按律所分组"
+      },
+      "1-09": {
+        "unit": 2,
+        "title": "对话连上委托"
+      },
+      "1-10": {
+        "unit": 2,
+        "title": "指标下跌先查什么"
+      },
+      "1-11": {
+        "unit": 2,
+        "title": "指出哪个指标不能代表成功"
+      }
+    }
+  },
+  "metrics": {
+    "users": 1200,
+    "revenue": 8,
+    "trust": 60,
+    "morale": 65,
+    "techDebt": 30,
+    "cash": 18
+  },
+  "levels": {
+    "1-01": {
+      "id": "1-01",
+      "type": "decision",
+      "title": "律所要个导出按钮",
+      "goals": [
+        "1.A.1"
+      ],
+      "opening": {
+        "message": "大律所的接待律师在群里说：“你们助手得加个导出按钮。”这里的导出，是把咨询记录导出来，交给主办律师核对。",
+        "materialsBrief": [
+          "访谈原话：“我想把上周的咨询记录导出来，给主办律师核对。它却只回了一段收费说明。”",
+          "工单摘要：“有人提过导出咨询记录，这类工单比前一周多。”本关不要求查数。",
+          "工程师说：“可能是提示词太长。”"
+        ]
+      },
+      "firstDecision": {
+        "prompt": "你先做哪一步调查？",
+        "choices": [
+          {
+            "id": "ask_firm",
+            "label": "先问律所",
+            "blurb": "问提出这件事的人，导出咨询记录之后要拿去做什么。",
+            "material": "接待律师补充：我想把上周的咨询记录导出来，给主办律师核对。现在助手只回了一段收费说明。他说“最好有个导出按钮”。",
+            "bias": "容易把“加个按钮”写成需求本身"
+          },
+          {
+            "id": "see_tickets",
+            "label": "先看工单",
+            "blurb": "看工单里还有谁提过导出，以及他们怎么写。",
+            "material": "工单里有多条提到导出咨询记录。有的要给主办律师核对，有的要归档，场景并不相同。条数比前一周多。",
+            "bias": "容易把“有人提过”当成已经知道用途"
+          },
+          {
+            "id": "see_export_data",
+            "label": "先看现有导出相关数据",
+            "blurb": "看已经有谁点过导出咨询记录。",
+            "material": "事件表里已有人点击过“导出咨询记录”。这只能说明有人用过导出，不能说明提出诉求的这家律所要拿导出结果做什么。",
+            "bias": "容易把“有人用过导出”当成“这个律所要这个按钮”"
+          }
+        ]
+      },
+      "handling": {
+        "prompt": "调查之后，你怎么处理这条诉求？",
+        "choices": [
+          {
+            "id": "agree_button",
+            "label": "直接答应做导出按钮",
+            "correct": false,
+            "metrics": {
+              "techDebt": 2
+            },
+            "reaction": "韩舟开始估这个按钮的工期。",
+            "feedback": {
+              "wrong": "你答应的是对方提出的做法（加按钮），还没改写成谁、在什么情况下、要完成什么、怎样算完成。",
+              "why": "做法不等于可验收需求，无法检查是否改好。",
+              "next": "先写出谁、场景、要完成什么、怎样算完成，再决定要不要做按钮。"
+            }
+          },
+          {
+            "id": "rewrite",
+            "label": "先写成谁、场景、要完成什么和怎样算完成",
+            "correct": true,
+            "metrics": {},
+            "reaction": "乔麦觉得要多问一句，但能拿去回复律所。",
+            "feedback": {
+              "wrong": "改写对上了 1.A.1：谁、场景、要完成什么、怎样算完成。",
+              "why": "可检查的需求才能验收，而不是“体验更好”。",
+              "next": "提交时再核对四项是否齐全，并标出仍未验证的假设。"
+            }
+          },
+          {
+            "id": "reject",
+            "label": "直接拒绝，说现在没有排期",
+            "correct": false,
+            "metrics": {
+              "trust": -3,
+              "morale": -2
+            },
+            "reaction": "乔麦要向律所解释为什么不做，林澄问依据是什么。",
+            "feedback": {
+              "wrong": "拒绝之前也要把诉求改写成可检查的需求。",
+              "why": "没有排期不是对这个诉求本身的判断。",
+              "next": "先改写需求，再谈排期或取舍。"
+            }
+          }
+        ]
+      },
+      "rewrite": {
+        "prompt": "用一句话写下你认为真正要解决的问题，并写出怎样算改好了。问题要包含谁、在什么情况下、要完成什么、怎样算完成。",
+        "fields": [
+          {
+            "id": "who",
+            "label": "谁",
+            "placeholder": "例如：律所接待律师"
+          },
+          {
+            "id": "situation",
+            "label": "在什么情况下",
+            "placeholder": "例如：要把上周咨询记录交给主办律师核对时"
+          },
+          {
+            "id": "goal",
+            "label": "要完成什么",
+            "placeholder": "例如：拿到约定范围内的咨询记录"
+          },
+          {
+            "id": "done",
+            "label": "怎样算完成",
+            "placeholder": "例如：抽查时导出内容是咨询记录而不是收费说明"
+          }
+        ]
+      },
+      "hints": [
+        "先看原话里，对方要拿导出的结果做什么，得到的又是什么。",
+        "需求要包含谁、场景、要完成什么、怎样算完成。",
+        "用另一个情境做局部示范：内部同事抱怨“周报摘要太长”时，把“谁”说具体成“负责周会的产品助理”，而不是“大家”。这不是本关答案。"
+      ]
+    },
+    "1-03": {
+      "id": "1-03",
+      "type": "sql",
+      "title": "查谁在用导出",
+      "goals": [
+        "1.F.1",
+        "1.B.2"
+      ],
+      "prompt": "上周是 2026-03-02 至 2026-03-08。取出这一周里 event_name = 'export_consult' 的行的 event_id 和 firm_id。export_consult 表示律所点击了“导出咨询记录”。然后用一句话说明：这个结果能不能证明“所有律所都要一个导出按钮”。",
+      "schema": {
+        "table": "events",
+        "columns": [
+          {
+            "name": "event_id",
+            "plain": "这一条事件的编号"
+          },
+          {
+            "name": "firm_id",
+            "plain": "律所编号"
+          },
+          {
+            "name": "event_name",
+            "plain": "事件名称；export_consult 表示点击导出咨询记录；open 表示打开助手"
+          },
+          {
+            "name": "day",
+            "plain": "发生的日期"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "f1",
+            "export_consult",
+            "2026-03-02"
+          ],
+          [
+            2,
+            "f2",
+            "open",
+            "2026-03-03"
+          ],
+          [
+            3,
+            "f1",
+            "export_consult",
+            "2026-03-04"
+          ],
+          [
+            4,
+            "f3",
+            "export_consult",
+            "2026-03-05"
+          ],
+          [
+            5,
+            "f4",
+            "export_consult",
+            "2026-02-26"
+          ]
+        ]
+      },
+      "expectedRows": [
+        [
+          1,
+          "f1"
+        ],
+        [
+          3,
+          "f1"
+        ],
+        [
+          4,
+          "f3"
+        ]
+      ],
+      "expectedColumns": [
+        "event_id",
+        "firm_id"
+      ],
+      "referenceSql": "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-02' AND day <= '2026-03-08';",
+      "wrongSql": [
+        "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult';",
+        "SELECT COUNT(*) FROM events WHERE day >= '2026-03-02' AND day <= '2026-03-08';"
+      ],
+      "limitation": {
+        "prompt": "用一句话说明：这个结果能不能证明“所有律所都要一个导出按钮”？",
+        "rubric": [
+          {
+            "id": "cannot_prove",
+            "label": "写明不能证明所有律所都要按钮",
+            "hint": "摘出你文中说明“不能证明”的那一句"
+          },
+          {
+            "id": "scope",
+            "label": "说明这只是一段时间里的导出点击，或只覆盖部分律所",
+            "hint": "摘出你文中关于范围或律所数量的那一句"
+          }
+        ],
+        "sampleGood": "不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。"
+      },
+      "hints": [
+        "先确认“上周”对应哪两个日期，以及表里哪一列是日期。",
+        "需要同时满足事件名和日期。",
+        "用另一张“内部培训报名”表做局部示范：只看其中一行怎样同时落在某个日期范围内、又带有某个报名状态。表名、字段和日期都换掉，不写出本题的条件。"
+      ],
+      "retryVariants": [
+        {
+          "id": "1-03-A",
+          "title": "换日期范围",
+          "prompt": "上上周是 2026-02-16 至 2026-02-22。取出这一段里 event_name = 'export_consult' 的行的 event_id 和 firm_id。export_consult 表示律所点击了“导出咨询记录”。然后用一句话说明：这个结果能不能证明“所有律所都要一个导出按钮”。",
+          "schema": {
+            "table": "events",
+            "columns": [
+              {
+                "name": "event_id",
+                "plain": "这一条事件的编号"
+              },
+              {
+                "name": "firm_id",
+                "plain": "哪一家律所"
+              },
+              {
+                "name": "event_name",
+                "plain": "这件事的名称；open 是打开助手，ask 是提问，export_consult 是点击导出咨询记录"
+              },
+              {
+                "name": "day",
+                "plain": "发生的日期；日期范围包含起止两天"
+              }
+            ],
+            "rows": [
+              [
+                1,
+                "f2",
+                "export_consult",
+                "2026-02-17"
+              ],
+              [
+                2,
+                "f5",
+                "open",
+                "2026-02-18"
+              ],
+              [
+                3,
+                "f2",
+                "export_consult",
+                "2026-02-21"
+              ],
+              [
+                4,
+                "f6",
+                "export_consult",
+                "2026-02-22"
+              ],
+              [
+                5,
+                "f1",
+                "export_consult",
+                "2026-03-02"
+              ],
+              [
+                6,
+                "f7",
+                "ask",
+                "2026-02-16"
+              ],
+              [
+                7,
+                "f6",
+                "export_consult",
+                "2026-02-23"
+              ],
+              [
+                8,
+                "f8",
+                "export_consult",
+                "2026-02-16"
+              ]
+            ]
+          },
+          "expectedRows": [
+            [
+              1,
+              "f2"
+            ],
+            [
+              3,
+              "f2"
+            ],
+            [
+              4,
+              "f6"
+            ],
+            [
+              8,
+              "f8"
+            ]
+          ],
+          "expectedColumns": [
+            "event_id",
+            "firm_id"
+          ],
+          "referenceSql": "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-02-16' AND day <= '2026-02-22';",
+          "wrongSql": [
+            "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult';",
+            "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-02' AND day <= '2026-03-08';",
+            "SELECT COUNT(*) FROM events WHERE day >= '2026-02-16' AND day <= '2026-02-22';"
+          ],
+          "limitation": {
+            "prompt": "用一句话说明：这个结果能不能证明“所有律所都要一个导出按钮”？",
+            "rubric": [
+              {
+                "id": "cannot_prove",
+                "label": "写明不能证明所有律所都要按钮",
+                "hint": "摘出你文中说明“不能证明”的那一句"
+              },
+              {
+                "id": "scope",
+                "label": "说明这只是一段时间里的导出点击，或只覆盖部分律所",
+                "hint": "摘出你文中关于范围或律所数量的那一句"
+              }
+            ],
+            "sampleGood": "不能。这只说明上上周有点击导出咨询记录的事件。这四行来自 f2、f6、f8 三家律所，而且没有说明提出按钮的律所要拿导出结果做什么。",
+            "topic": "export_button"
+          },
+          "hints": [
+            "先确认“上上周”对应哪两个日期，以及表里哪一列是日期。不要沿用正题的上周。",
+            "需要同时满足事件名和这一段日期。起止两天都算在内。",
+            "用另一张“内部培训报名”表做局部示范，只看其中一行怎样同时落在某个日期范围内、又带有某个报名状态。表名、字段和日期都换掉，不写出本题的条件。"
+          ]
+        },
+        {
+          "id": "1-03-B",
+          "title": "换事件名「下载案件材料」",
+          "prompt": "这一周是 2026-03-09 至 2026-03-15。取出这一周里 event_name = 'download_case_material' 的行的 event_id 和 firm_id。download_case_material 表示律所点击了“下载案件材料”。然后用一句话说明：这个结果能不能证明“所有律所都要一个下载案件材料的按钮”。",
+          "schema": {
+            "table": "events",
+            "columns": [
+              {
+                "name": "event_id",
+                "plain": "这一条事件的编号"
+              },
+              {
+                "name": "firm_id",
+                "plain": "哪一家律所"
+              },
+              {
+                "name": "event_name",
+                "plain": "这件事的名称；download_case_material 是点击下载案件材料；export_consult 是点击导出咨询记录，不是本题要取的事件；open 是打开助手"
+              },
+              {
+                "name": "day",
+                "plain": "发生的日期；日期范围包含起止两天"
+              }
+            ],
+            "rows": [
+              [
+                1,
+                "f1",
+                "export_consult",
+                "2026-03-10"
+              ],
+              [
+                2,
+                "f2",
+                "download_case_material",
+                "2026-03-09"
+              ],
+              [
+                3,
+                "f4",
+                "download_case_material",
+                "2026-03-12"
+              ],
+              [
+                4,
+                "f2",
+                "download_case_material",
+                "2026-03-15"
+              ],
+              [
+                5,
+                "f3",
+                "download_case_material",
+                "2026-03-08"
+              ],
+              [
+                6,
+                "f5",
+                "open",
+                "2026-03-11"
+              ],
+              [
+                7,
+                "f4",
+                "download_case_material",
+                "2026-03-16"
+              ]
+            ]
+          },
+          "expectedRows": [
+            [
+              2,
+              "f2"
+            ],
+            [
+              3,
+              "f4"
+            ],
+            [
+              4,
+              "f2"
+            ]
+          ],
+          "expectedColumns": [
+            "event_id",
+            "firm_id"
+          ],
+          "referenceSql": "SELECT event_id, firm_id FROM events WHERE event_name = 'download_case_material' AND day >= '2026-03-09' AND day <= '2026-03-15';",
+          "wrongSql": [
+            "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-09' AND day <= '2026-03-15';",
+            "SELECT event_id, firm_id FROM events WHERE event_name = 'download_case_material';",
+            "SELECT COUNT(*) FROM events WHERE day >= '2026-03-09' AND day <= '2026-03-15';"
+          ],
+          "limitation": {
+            "prompt": "用一句话说明：这个结果能不能证明“所有律所都要一个下载案件材料的按钮”？",
+            "rubric": [
+              {
+                "id": "cannot_prove",
+                "label": "写明不能证明所有律所都要下载案件材料的按钮",
+                "hint": "摘出你文中说明“不能证明”的那一句"
+              },
+              {
+                "id": "scope",
+                "label": "说明这只是一段时间里的下载点击，或只覆盖部分律所",
+                "hint": "摘出你文中关于范围或律所数量的那一句"
+              }
+            ],
+            "sampleGood": "不能。这只说明这一周有点击下载案件材料的事件。这三行来自 f2、f4 两家律所，而且没有说明提出下载的律所要拿案件材料做什么。",
+            "topic": "download_button"
+          },
+          "hints": [
+            "先确认本题要看的是哪一种事件，以及“这一周”对应哪两个日期。",
+            "需要同时满足下载案件材料这个事件名和这一周的日期。",
+            "用另一张“内部资料借阅”表做局部示范，只看其中一行怎样同时带有某个借阅动作、又落在某个日期范围内。表名、字段和日期都换掉，不写出本题的条件。"
+          ]
+        }
+      ]
+    },
+    "1-06": {
+      "id": "1-06",
+      "type": "writing",
+      "title": "一页需求说明",
+      "goals": [
+        "1.A.1",
+        "1.A.2"
+      ],
+      "prompt": "根据 1-01 的诉求，写一页给工程师看的需求说明，不写完整 PRD。必须包含：谁、在什么情况下、要完成什么、怎样算完成、一条未验证假设，以及你准备怎样验证它。",
+      "rubric": [
+        {
+          "id": "audience",
+          "label": "对象和场景具体",
+          "max": 5
+        },
+        {
+          "id": "done",
+          "label": "完成标准可检查",
+          "max": 5
+        },
+        {
+          "id": "hypothesis",
+          "label": "假设被标出，并且有验证办法",
+          "max": 5
+        },
+        {
+          "id": "no_fact",
+          "label": "没有把未验证的判断写成事实",
+          "max": 5
+        }
+      ],
+      "selfAssessmentNote": "这是自评，尚未独立核对。作品已提交、每个计分维度都引用或摘出文中对应原文、量表均分 ≥4/5 时，这次自评就算这一次的判定，不必等待独立核对。这不把项目验收线标成通过。",
+      "hints": [
+        "回到 1-01 的原话，不要从解决方案写起。",
+        "完成标准要让另一个人能判断是否达到。",
+        "用相邻主题“会议纪要漏了待办”，只示范完成标准怎样写成能检查的一句。不给本关的空栏标题，也不给本关成稿。"
+      ],
+      "retryVariants": [
+        {
+          "id": "1-06-A",
+          "title": "委托进度查询",
+          "prompt": "根据下面的材料，写一页给工程师看的需求说明，不写完整 PRD。必须包含：谁、在什么情况下、要完成什么、怎样算完成、一条未验证假设，以及你准备怎样验证它。\n\n材料（虚构）：\n- 一家律所的接待律师说：“能不能让助手直接查委托进度？”\n- 旁边的原话：“当事人问案子走到哪一步了。我想让助手查出这份委托现在的进度，再告诉当事人。它却回了一段立案材料清单。”\n- 工程师说：“可能是模型不够大。”\n\n不接受：把“加个委托进度查询”写成需求本身；把“模型不够大”写成已经证实的原因；只写“优化体验”；照搬正题的导出咨询记录。",
+          "rubric": [
+            {
+              "id": "audience",
+              "label": "对象和场景具体",
+              "max": 5
+            },
+            {
+              "id": "done",
+              "label": "完成标准可检查",
+              "max": 5
+            },
+            {
+              "id": "hypothesis",
+              "label": "假设被标出，并且有验证办法",
+              "max": 5
+            },
+            {
+              "id": "no_fact",
+              "label": "没有把未验证的判断写成事实",
+              "max": 5
+            }
+          ],
+          "selfAssessmentNote": "这是自评，尚未独立核对。作品已提交、每个计分维度都引用或摘出文中对应原文、量表均分 ≥4/5 时，这次自评就算这一次的判定，不必等待独立核对。这不把项目验收线标成通过。",
+          "essayTopic": "progress",
+          "hints": [
+            "回到接待律师的原话，看对方要完成什么、得到的又是什么。不要从解决方案写起。",
+            "完成标准要让另一个人能判断是否达到。假设要标成还没验证，并写出怎样验证。",
+            "用相邻主题“会议室预约漏了时间”，只示范完成标准怎样写成能检查的一句。不给本变体的空栏标题，也不给本变体成稿。"
+          ]
+        },
+        {
+          "id": "1-06-B",
+          "title": "当事人重复追问时的说明",
+          "prompt": "根据下面的材料，写一页给工程师看的需求说明，不写完整 PRD。必须包含：谁、在什么情况下、要完成什么、怎样算完成、一条未验证假设，以及你准备怎样验证它。\n\n材料（虚构）：\n- 一家律所的接待律师说：“当事人反复问同一件事时，助手得给个说明。”\n- 旁边的原话：“同一个当事人连着问了三次‘材料还缺哪一份’。助手每次都重新讲一遍怎么收费，没有说明上次已经答过什么，也没有说现在还缺什么。”\n- 工单摘要：“有接待律师写：重复追问时，回复没有接上前面的说明。”\n- 工程师说：“可能是上下文太短。”\n\n不接受：把“加个重复追问说明”写成需求本身；把“上下文太短”写成已经证实的原因；只写“优化体验”；照搬正题的导出咨询记录。",
+          "rubric": [
+            {
+              "id": "audience",
+              "label": "对象和场景具体",
+              "max": 5
+            },
+            {
+              "id": "done",
+              "label": "完成标准可检查",
+              "max": 5
+            },
+            {
+              "id": "hypothesis",
+              "label": "假设被标出，并且有验证办法",
+              "max": 5
+            },
+            {
+              "id": "no_fact",
+              "label": "没有把未验证的判断写成事实",
+              "max": 5
+            }
+          ],
+          "selfAssessmentNote": "这是自评，尚未独立核对。作品已提交、每个计分维度都引用或摘出文中对应原文、量表均分 ≥4/5 时，这次自评就算这一次的判定，不必等待独立核对。这不把项目验收线标成通过。",
+          "essayTopic": "followup",
+          "hints": [
+            "回到接待律师的原话，看重复追问时对方要得到什么、实际得到了什么。不要从解决方案写起。",
+            "完成标准要让另一个人能判断是否达到。假设要标成还没验证，并写出怎样验证。",
+            "用相邻主题“周会纪要没有接上上次的待办”，只示范完成标准怎样写成能检查的一句。不给本变体的空栏标题，也不给本变体成稿。"
+          ]
+        }
+      ]
+    },
+    "1-12": {
+      "id": "1-12",
+      "type": "python",
+      "title": "用列表整理反馈",
+      "goals": [
+        "1.F.3",
+        "1.B.1"
+      ],
+      "prompt": "用列表整理这些反馈。返回一个列表，每一条是一个字典，保留原文 text，并带三个分开的字段：fact、user_explain、our_guess。原文只放进 kind 对应的那一个字段，另外两个字段是空字符串。text 为空字符串的条目不要丢掉，仍放进结果，并令 missing 为真；其余条目 missing 为假。不要把我方推断写进 fact。\n\nkind 的三个值：fact 是事实，user_explain 是用户解释，our_guess 是我方推断。",
+      "starter": "items = [\n    {\"text\": \"当事人问委托进度，助手回答了收费标准。\", \"kind\": \"fact\"},\n    {\"text\": \"接待律师说：我觉得它根本不懂我们律所。\", \"kind\": \"user_explain\"},\n    {\"text\": \"答非所问可能来自检索没取到委托进度说明。\", \"kind\": \"our_guess\"},\n    {\"text\": \"\", \"kind\": \"fact\"},\n    {\"text\": \"上周有 3 条工单写了答非所问。\", \"kind\": \"fact\"},\n]\n\ndef organize_feedback(items):\n    # 在这里写你的实现\n    return []\n\nresult = organize_feedback(items)\n",
+      "reference": "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        if item[\"text\"] != \"\" and item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n",
+      "wrong": [
+        "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": item[\"text\"],\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        result.append(row)\n    return result\n",
+        "def organize_feedback(items):\n    result = []\n    for item in items:\n        if item[\"text\"] == \"\":\n            continue\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": False,\n        }\n        if item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n"
+      ],
+      "items": [
+        {
+          "text": "当事人问委托进度，助手回答了收费标准。",
+          "kind": "fact"
+        },
+        {
+          "text": "接待律师说：我觉得它根本不懂我们律所。",
+          "kind": "user_explain"
+        },
+        {
+          "text": "答非所问可能来自检索没取到委托进度说明。",
+          "kind": "our_guess"
+        },
+        {
+          "text": "",
+          "kind": "fact"
+        },
+        {
+          "text": "上周有 3 条工单写了答非所问。",
+          "kind": "fact"
+        }
+      ],
+      "hints": [
+        "先看每一条的 kind，再决定原文放进哪一个字段。",
+        "三个字段要分开。空字符串不要直接丢掉。",
+        "用“内部会议待办”小列表做局部示范，只看怎样跳过一条与当前分类无关的记录，同时不把它从列表里删掉。不使用本关反馈，也不给出本题的字段写法或完整代码。"
+      ],
+      "retryVariants": [
+        {
+          "id": "1-12-A",
+          "title": "整理应用商店评论",
+          "prompt": "下面是清澜助手在应用商店里的评论，共 5 条，都是虚构的。kind 已经标明这一条属于哪一类，不要求你自己判断未标注的评论属于哪一类。kind 的三个值：fact 是事实，user_explain 是用户解释，our_guess 是我方推断。空字符串是缺失条目。\n\n用列表整理这些评论。写函数 organize_feedback(items)，返回一个列表。每一条是一个字典，保留原文 text，并带三个分开的字段：fact、user_explain、our_guess。原文只放进 kind 对应的那一个字段，另外两个字段是空字符串。text 为空字符串的条目不要丢掉，仍放进结果，并令 missing 为真；其余条目 missing 为假。不要把我方推断写进 fact。",
+          "items": [
+            {
+              "text": "评论写着：问委托进度，回复的是收费。",
+              "kind": "fact"
+            },
+            {
+              "text": "评论者说：我感觉这个助手不懂律所怎么接待当事人。",
+              "kind": "user_explain"
+            },
+            {
+              "text": "这条差评可能是因为检索没有取到进度说明。",
+              "kind": "our_guess"
+            },
+            {
+              "text": "同一周有 2 条评论提到答非所问。",
+              "kind": "fact"
+            },
+            {
+              "text": "",
+              "kind": "user_explain"
+            }
+          ],
+          "starter": "items = [\n    {\n        \"text\": \"评论写着：问委托进度，回复的是收费。\",\n        \"kind\": \"fact\"\n    },\n    {\n        \"text\": \"评论者说：我感觉这个助手不懂律所怎么接待当事人。\",\n        \"kind\": \"user_explain\"\n    },\n    {\n        \"text\": \"这条差评可能是因为检索没有取到进度说明。\",\n        \"kind\": \"our_guess\"\n    },\n    {\n        \"text\": \"同一周有 2 条评论提到答非所问。\",\n        \"kind\": \"fact\"\n    },\n    {\n        \"text\": \"\",\n        \"kind\": \"user_explain\"\n    }\n]\n\ndef organize_feedback(items):\n    # 在这里写你的实现\n    return []\n\nresult = organize_feedback(items)\n",
+          "reference": "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        if item[\"text\"] != \"\" and item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n",
+          "wrong": [
+            "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": item[\"text\"],\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        result.append(row)\n    return result\n",
+            "def organize_feedback(items):\n    result = []\n    for item in items:\n        if item[\"text\"] == \"\":\n            continue\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": False,\n        }\n        if item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n"
+          ],
+          "hints": [
+            "先看每一条的 kind，再决定原文放进哪一个字段。",
+            "三个字段要分开。空字符串不要直接丢掉。",
+            "用“内部会议待办”小列表做局部示范，只看怎样跳过一条与当前分类无关的记录，同时不把它从列表里删掉。不使用本变体的评论，也不给出本题的字段写法或完整代码。"
+          ]
+        },
+        {
+          "id": "1-12-B",
+          "title": "整理工单标题列表",
+          "prompt": "下面是清澜助手的工单标题，共 6 条，都是虚构的。kind 已经标明这一条属于哪一类，不要求你自己判断未标注的标题属于哪一类。kind 的三个值：fact 是事实，user_explain 是用户解释，our_guess 是我方推断。空字符串是缺失条目。\n\n用列表整理这些工单标题。写函数 organize_feedback(items)，返回一个列表。每一条是一个字典，保留原文 text，并带三个分开的字段：fact、user_explain、our_guess。原文只放进 kind 对应的那一个字段，另外两个字段是空字符串。text 为空字符串的条目不要丢掉，仍放进结果，并令 missing 为真；其余条目 missing 为假。不要把我方推断写进 fact。",
+          "items": [
+            {
+              "text": "",
+              "kind": "fact"
+            },
+            {
+              "text": "委托进度询问被回答成收费标准",
+              "kind": "fact"
+            },
+            {
+              "text": "接待律师觉得助手不懂本所流程",
+              "kind": "user_explain"
+            },
+            {
+              "text": "标题里的答非所问可能来自检索偏差",
+              "kind": "our_guess"
+            },
+            {
+              "text": "上周工单标题 4 次出现材料缺失",
+              "kind": "fact"
+            },
+            {
+              "text": "律师说标题看不懂回复在讲什么",
+              "kind": "user_explain"
+            }
+          ],
+          "starter": "items = [\n    {\n        \"text\": \"\",\n        \"kind\": \"fact\"\n    },\n    {\n        \"text\": \"委托进度询问被回答成收费标准\",\n        \"kind\": \"fact\"\n    },\n    {\n        \"text\": \"接待律师觉得助手不懂本所流程\",\n        \"kind\": \"user_explain\"\n    },\n    {\n        \"text\": \"标题里的答非所问可能来自检索偏差\",\n        \"kind\": \"our_guess\"\n    },\n    {\n        \"text\": \"上周工单标题 4 次出现材料缺失\",\n        \"kind\": \"fact\"\n    },\n    {\n        \"text\": \"律师说标题看不懂回复在讲什么\",\n        \"kind\": \"user_explain\"\n    }\n]\n\ndef organize_feedback(items):\n    # 在这里写你的实现\n    return []\n\nresult = organize_feedback(items)\n",
+          "reference": "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        if item[\"text\"] != \"\" and item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n",
+          "wrong": [
+            "def organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": item[\"text\"],\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        result.append(row)\n    return result\n",
+            "def organize_feedback(items):\n    result = []\n    for item in items:\n        if item[\"text\"] == \"\":\n            continue\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": False,\n        }\n        if item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n"
+          ],
+          "hints": [
+            "先看每一条的 kind，再决定原文放进哪一个字段。",
+            "三个字段要分开。空字符串不要直接丢掉。",
+            "用“内部值班记录”小列表做局部示范，只看怎样把一条记录留在结果里，同时不把它放进与它无关的分类。不使用本变体的工单标题，也不给出本题的字段写法或完整代码。"
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "id": "D0",
+    "title": "诊断测验",
+    "note": "判定 SQL、Python 起步档。结果只影响第 1 章支架，不改变章节。可保存后下次继续。",
+    "sqlSchema": {
+      "table": "events",
+      "columns": [
+        {
+          "name": "event_id",
+          "plain": "这一条事件的编号"
+        },
+        {
+          "name": "user_id",
+          "plain": "做这件事的用户"
+        },
+        {
+          "name": "event_name",
+          "plain": "这件事的名称。open 是打开助手，ask 是提问"
+        },
+        {
+          "name": "day",
+          "plain": "发生的日期"
+        }
+      ],
+      "visibleRows": [
+        [
+          1,
+          "u1",
+          "open",
+          "2026-03-01"
+        ],
+        [
+          2,
+          "u1",
+          "ask",
+          "2026-03-01"
+        ],
+        [
+          3,
+          "u2",
+          "open",
+          "2026-03-02"
+        ],
+        [
+          4,
+          "u3",
+          "ask",
+          "2026-03-02"
+        ]
+      ],
+      "hiddenRows": [
+        [
+          5,
+          "u1",
+          "ask",
+          "2026-03-03"
+        ]
+      ]
+    },
+    "items": [
+      {
+        "id": "D0-S1",
+        "type": "sql",
+        "prompt": "写出查询：取出 event_name 为 ask 的所有行的 user_id。",
+        "reference": "SELECT user_id FROM events WHERE event_name = 'ask';",
+        "wrong": [
+          "SELECT user_id FROM events;",
+          "SELECT user_id FROM events WHERE event_name = ask;"
+        ],
+        "expectedValues": [
+          "u1",
+          "u3",
+          "u1"
+        ],
+        "useHidden": true
+      },
+      {
+        "id": "D0-S2",
+        "type": "sql",
+        "prompt": "统计有多少个不同用户触发过 ask。",
+        "reference": "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_name = 'ask';",
+        "wrong": [
+          "SELECT COUNT(*) FROM events WHERE event_name = 'ask';",
+          "SELECT COUNT(DISTINCT user_id) FROM events;"
+        ],
+        "expectedScalar": 2,
+        "useHidden": true
+      },
+      {
+        "id": "D0-P1",
+        "type": "python-mc",
+        "prompt": "下面代码输出什么？",
+        "code": "logs = [\"ok\", \"fail\", \"ok\"]\nn = 0\nfor item in logs:\n    if item == \"fail\":\n        n = n + 1\nprint(n)",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "1"
+      },
+      {
+        "id": "D0-P2",
+        "type": "python",
+        "prompt": "给定列表，返回失败次数。缺失值 None 不计为失败。\nlogs = [\"ok\", \"fail\", None, \"fail\"]",
+        "starter": "logs = [\"ok\", \"fail\", None, \"fail\"]\n\ndef count_fail(logs):\n    # 在这里写你的实现\n    return 0\n\nresult = count_fail(logs)\n",
+        "reference": "def count_fail(logs):\n    n = 0\n    for item in logs:\n        if item == \"fail\":\n            n += 1\n    return n\n",
+        "wrong": [
+          "def count_fail(logs):\n    n = 0\n    for item in logs:\n        if item != \"ok\":\n            n += 1\n    return n\n",
+          "def count_fail(logs):\n    return len(logs)\n"
+        ],
+        "expected": 2
+      },
+      {
+        "id": "D0-W",
+        "type": "writing-scaffold",
+        "prompt": "请用自己的话写三句：一位使用者遇到了什么、他想完成什么、怎样才算完成。场景：律所接待律师说“助手老是答非所问”。只用于决定文档关是否提供段落骨架。不作为能力分数。"
+      }
+    ]
+  },
+  "review": {
+    "id": "review-1-01",
+    "title": "复习回合：1-01 目标",
+    "sourceLevel": "1-01",
+    "note": "从 1-01 的变体里抽题，不重复正题“导出咨询记录”。",
+    "variants": [
+      {
+        "id": "1-01-A",
+        "title": "一键整理案件材料",
+        "prompt": "一家律所的接待律师说：“你们得做个一键整理案件材料。”旁边的原话是：“我要把当事人交来的材料按名称排好，主办律师才能接着看。它只回了一段怎么收费。”请改写成：谁、在什么情况下、要完成什么、怎样算完成。",
+        "fields": [
+          {
+            "id": "who",
+            "label": "谁"
+          },
+          {
+            "id": "situation",
+            "label": "在什么情况下"
+          },
+          {
+            "id": "goal",
+            "label": "要完成什么"
+          },
+          {
+            "id": "done",
+            "label": "怎样算完成"
+          }
+        ]
+      },
+      {
+        "id": "1-01-B",
+        "title": "手机上看历史回复",
+        "prompt": "一家律所的接待律师说：“要在手机上也能看历史回复。”旁边的原话是：“我在外面接待时，想回看这位当事人上次问过什么。现在只能在办公室电脑上看。”请改写成可验收需求：谁、在什么情况下、要完成什么、怎样算完成。",
+        "fields": [
+          {
+            "id": "who",
+            "label": "谁"
+          },
+          {
+            "id": "situation",
+            "label": "在什么情况下"
+          },
+          {
+            "id": "goal",
+            "label": "要完成什么"
+          },
+          {
+            "id": "done",
+            "label": "怎样算完成"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "先看原话里对方要完成什么，得到的又是什么。",
+      "需求要包含谁、场景、要完成什么、怎样算完成。",
+      "用相邻情境示范：把“谁”说具体，不要写“大家”。这不是本关答案。"
+    ]
+  }
+}

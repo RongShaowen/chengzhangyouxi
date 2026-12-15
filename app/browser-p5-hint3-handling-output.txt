@@ -1,0 +1,21 @@
+MASTERED_FIRST 1-03 查谁在用导出 SQL · 已掌握
+HINT1_COUNT 1 DISABLED false
+HINT2_COUNT 1 DISABLED false
+HINT3_COUNT 1 DISABLED false
+TRUST_BEFORE 62
+HINT3_OPENED true
+P5_NAV 1-03 查谁在用导出 SQL · 已掌握
+P5_SUCCESS_SENTENCE false
+P5_HINT3_REASON true
+P5_FEEDBACK "错在哪 这一次用了提示 3，所以不算掌握。 为什么 这一次用了提示 3，这一次不算掌握。之前已经掌握的记录保留。 下次怎么做 不用提示 3 再完成一次。查询和说明即使写对，用了提示 3 的这一次也不算掌握。"
+TRUST_AFTER 62
+STATUS ["之前有一次用了提示 3，那一次不算掌握。","已掌握"]
+HINT1_COUNT 1 DISABLED false
+HINT2_COUNT 1 DISABLED false
+HINT3_COUNT 1 DISABLED false
+UNMASTERED_TRUST_BEFORE 60
+UNMASTERED_NAV 1-03 查谁在用导出 SQL · 进行中
+UNMASTERED_HINT3 true
+UNMASTERED_SUCCESS false
+UNMASTERED_TRUST_AFTER 60
+UNMASTERED_FEEDBACK "错在哪 这一次用了提示 3，所以不算掌握。 为什么 这一次用了提示 3，不算掌握。请在同类变体上、不用提示 3 再完成一次。 下次怎么做 不用提示 3 再完成一次。查询和说明即使写对，用了提示 3 的这一次也不算掌握。"

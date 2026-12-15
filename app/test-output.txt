@@ -1,0 +1,237 @@
+
+ RUN  v2.1.9 /project/app
+
+ ✓ tests/review.test.ts > review round > rejects the export-topic answer copied onto variant B
+ ✓ tests/review.test.ts > review round > accepts variant B when the phone history situation is written
+ ✓ tests/review.test.ts > review round > accepts variant A when materials are ordered
+ ✓ tests/review.test.ts > review round > rejects variant A when the answer is about phone history
+ ✓ tests/progress.test.ts > progress export/import > round-trips export/import including drafts
+ ✓ tests/progress.test.ts > autosave then reload > keeps unsubmitted draft after saveProgress and loadProgress
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects four fields filled with aa
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the placeholder examples shown in the UI
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the curriculum acceptable direction
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects writing 加个导出按钮 as the requirement
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects 优化体验 as the completion standard
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B filled aa, 手机, 历史, xx is not completed
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects export-context sentences padded with 手机 and 历史
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects 支持在手机查看
+ ✓ tests/rewrite.test.ts > B4 review variants > variant A rejects keyword-only fields
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > prefers an unused variant
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > when both were used, picks the one used longer ago
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > a new variant attempt starts with fresh hints, so hint 3 does not carry over
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > variant mastery uses the same line: qualified variant answer passes, aa fails
+ ✓ tests/rewrite.test.ts > B4 padded keywords > review variant B rejects padded keywords
+ ✓ tests/rewrite.test.ts > B4 padded keywords > 1-01 variant retry rejects the same padded keywords
+ ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant B rewrite still completes review
+ ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant A rewrite still masters the retry
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects repeated keyword answers with 时
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects repeated keyword answers with 时
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant A rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant A retry rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > specified padded keywords stay rejected
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > qualified variant B rewrite still completes review and masters retry
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 测试
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 今天
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant A keywords plus 测试
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > qualified variant rewrites still pass
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant B keywords plus 外面、问过、抽查
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant A keywords plus 当事人交来、按名称、抽查
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > qualified variant rewrites still pass after the check-word fix
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant B keywords plus check phrases
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant A keywords plus check phrases
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > qualified variant rewrites still pass after phrase stuffing is rejected
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant B keyword answer
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant A keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > previously qualified variant B still completes review and masters retry
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > test qualified variant B and qualified variant A still pass
+ ✓ tests/rewrite.test.ts > B4 variant B goal fragments > review and retry reject variant B goals that stop at 上次 or 问过
+ ✓ tests/rewrite.test.ts > B4 variant B goal fragments > previously qualified variant B still passes after goal fragments are rejected
+ ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > rejects 今天天气不错 even when both evidence boxes quote it
+ ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > accepts the curriculum limitation explanation
+ ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > still rejects a missing limitation
+ ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > still rejects evidence whose prefix is in the limitation but whose tail is not
+ ✓ tests/playtest-writing.test.ts > P-3 essay must cover the requirement page > rejects 随便写一句测试。 even when four evidence boxes quote it
+ ✓ tests/playtest-writing.test.ts > P-3 essay must cover the requirement page > accepts a qualified essay with full excerpts
+ ✓ tests/playtest-writing.test.ts > P-3 essay must cover the requirement page > uses Chinese dimension names instead of internal ids
+ ✓ tests/playtest-writing.test.ts > P-1 测试测试 stays rejected > does not master 1-01 when four fields are 测试测试
+ ✓ tests/playtest-writing.test.ts > keyword-stacked writing still cannot master > rejects limitation 不能证明今天天气不错，这一周 when both evidence boxes quote it
+ ✓ tests/playtest-writing.test.ts > keyword-stacked writing still cannot master > rejects essay 接待律师时完成标准假设验证 when four evidence boxes quote it
+ ✓ tests/playtest-writing.test.ts > writing check words added to unrelated text > rejects limitation that adds 点击 after an unrelated denial
+ ✓ tests/playtest-writing.test.ts > writing check words added to unrelated text > rejects limitation that adds 律所 after an unrelated denial
+ ✓ tests/playtest-writing.test.ts > writing check words added to unrelated text > rejects essay that only lines up 导出、抽查、验证、查看
+ ✓ tests/playtest-writing.test.ts > writing check phrases pasted into unrelated text > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，只是点击
+ ✓ tests/playtest-writing.test.ts > writing check phrases pasted into unrelated text > rejects limitation: 不能证明按钮，今天天气不错，只说明律所
+ ✓ tests/playtest-writing.test.ts > writing check phrases pasted into unrelated text > rejects limitation: 不能证明导出，随便写一句，部分律所
+ ✓ tests/playtest-writing.test.ts > writing check phrases pasted into unrelated text > rejects essay: 接待律师要把导出。抽查内容是。假设导出。验证查看导出
+ ✓ tests/playtest-writing.test.ts > writing check phrases pasted into unrelated text > rejects essay: 接待律师要把导出今天天气不错。抽查内容是今天天气不错。假设导出天气。验证查看导出天气
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，两家律所
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > rejects limitation: 不能证明所有律所都要按钮，随便写一句，部分律所点击
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > rejects limitation: 不能证明按钮，今天天气不错，只来自律所
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > rejects essay: 接待律师要把咨询记录。抽查咨询记录。假设检索。验证查看检索
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > rejects essay: 接待律师要把核对咨询记录今天天气不错。抽查内容是咨询记录。假设失败天气。验证查看失败
+ ✓ tests/playtest-writing.test.ts > new writing check phrases and previously qualified essay > previously qualified essay still masters
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，只来自两家律所
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects limitation: 不能证明所有律所都要按钮，随便写一句，只有两家律所
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects limitation: 不能证明按钮，今天天气不错，只来自部分律所
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，只有部分律所点击
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects essay: 接待律师要把导出咨询记录今天天气不错。抽查内容是咨询记录。假设可能天气。验证办法查看是否
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > rejects essay: 接待律师要把导出咨询记录。抽查咨询记录。假设需要天气不错。验证办法查看包含
+ ✓ tests/playtest-writing.test.ts > new limitation phrases and new essay fragments > previously qualified essay continues to master
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，只是导出点击
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > rejects limitation: 不能证明所有律所都要按钮，随便写一句，这些行只来自部分律所
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > rejects limitation: 不能证明按钮，今天天气不错，这个结果只来自两家律所
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > rejects essay whose verification stops at 是否包含
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > short limitation that states the reason still masters
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > qualified limitation still masters
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > verification that names what is contained still masters
+ ✓ tests/playtest-writing.test.ts > longer limitation phrases and verification stopped at 是否包含 > previously qualified essay still masters
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > rejects limitation: 不能证明所有律所都要按钮，随便写一句，所以这些行只来自部分律所
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > rejects limitation: 不能证明所有律所都要按钮，今天天气不错，这只说明导出点击
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > rejects limitation: 不能证明所有律所都要按钮，这只是这一周天气不错导出点击
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > rejects verification that only ends with 检索结果
+ ✓ tests/playtest-writing.test.ts > cause words after unrelated sentences and short result explanations > verification that names what is contained still masters
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > rejects limitation: 不能证明所有律所都要按钮，今天天气不错的导出，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > rejects limitation: 不能证明所有律所都要按钮，随便写一句律所，所以这些行只来自部分律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > rejects limitation: 不能证明所有律所都要按钮，今天天气不错的点击，这只说明这一周有导出点击
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > rejects limitation: 不能证明所有律所都要按钮，今天天气不错按钮，三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying topic words > accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > rejects limitation: 不能证明所有律所都要按钮，而且今天天气不错，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > rejects limitation: 不能证明所有律所都要按钮，并且今天天气不错，三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > rejects limitation: 不能证明所有律所都要按钮，同时随便写一句，所以这些行只来自部分律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > rejects limitation: 不能证明所有律所都要按钮，今天天气不错也不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > rejects limitation: 不能证明所有律所都要按钮，今天天气无法判断，这只说明这一周有导出点击
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > still rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > unrelated sentences carrying connectors or negation words > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，而且不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，并且无法，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，同时无法，三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，无法，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能。无法。这只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，而且今天天气不错，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > rejects limitation: 不能证明所有律所都要按钮，今天天气不错的导出，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > still rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that are only connectors and negation words > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，没有说明结果，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，没有说明结果，这只说明这一周有导出点击
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，而且没有说明结果，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，不能证明按钮，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，而且不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，并且无法，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，同时无法，三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > rejects limitation: 不能证明所有律所都要按钮，无法，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > accepts limitation: 不能证明所有律所都要按钮，而且三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > still rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that do not say what the result shows, and connector plus sample limit > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，无法证明所有律所，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，无法证明所有律所，这只说明这一周有导出点击
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，不能证明所有律所都要按钮，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，而且无法证明所有律所，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，没有说明结果，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，不能证明按钮，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > rejects limitation: 不能证明所有律所都要按钮，而且不能，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > accepts limitation: 不能证明所有律所都要按钮，而且三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > still rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > middle clauses that only restate the denial > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > rejects limitation: 不能证明所有律所都要按钮，没有说明结果律所要做什么天气，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > rejects limitation: 不能证明所有律所都要按钮，无法证明所有律所，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > rejects limitation: 不能证明所有律所都要按钮，没有说明结果，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要按钮，没有说明律所要做什么，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要按钮，没有说明提出按钮的律所要拿导出结果做什么，因为三行只来自两家律所
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要按钮，而且三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能证明所有律所都要按钮，因为三行只来自两家律所。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > accepts limitation: 不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still rejects verification 查看天气不错检索结果
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
+ ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/sqlJudge.test.ts > SQL judge > 1-03 reference passes and typical wrong solutions are rejected
+ ✓ tests/sqlJudge.test.ts > SQL judge > D0-S2 uses hidden duplicate-user ask row so COUNT(*) wrong answer differs
+ ✓ tests/pythonJudge.test.ts > Python judge > 1-12 reference passes and two typical wrong solutions are rejected
+ ✓ tests/pythonJudge.test.ts > Python judge > D0-P2 reference passes and wrong solutions are rejected
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > rejects evidence whose prefix is in the essay but whose tail is not
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > accepts a full excerpt and a quoted full excerpt
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > still rejects 见正文
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > fake prefix evidence blocks mastery for 1-06 rubric
+ ✓ tests/unlock.test.ts > slice unlock order > opens only 1-01 at start
+ ✓ tests/unlock.test.ts > slice unlock order > does not let skipped levels unlock or count as complete
+ ✓ tests/unlock.test.ts > slice unlock order > follows 1-01 → 1-03 → 1-06 → 1-12
+ ✓ tests/writing.test.ts > writing self-assessment evidence > rejects empty essay and 见正文
+ ✓ tests/writing.test.ts > writing self-assessment evidence > requires evidence excerpt and average >= 4
+ ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > keeps 1-01 pick rules
+ ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > prefers unused variants then the older last-used one
+ ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > startLevelRetry resets hints and records used
+ ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > slice content has two variants each and main level is unchanged for first entry
+ ✓ tests/retry-variants.test.ts > 1-03 retry variants: SQL + limitation > variant A reference passes; typical wrong SQL rejected; good limitation masters
+ ✓ tests/retry-variants.test.ts > 1-03 retry variants: SQL + limitation > variant B reference passes; export_consult wrong rejected; download limitation masters
+ ✓ tests/retry-variants.test.ts > 1-03 retry variants: SQL + limitation > variant B rejects export-button-only limitation that ignores download claim support
+ ✓ tests/retry-variants.test.ts > 1-03 retry variants: SQL + limitation > main purpose-stuffing still rejected; good purpose clauses still accepted
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > progress variant accepts its sample and rejects export copy
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > followup variant accepts its sample and rejects export copy
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > main export essay path still masters; weather verify still fails
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > progress/followup keyword stacks and weather verify cannot master (same line as main)
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > followup scene needs party repeating; done criteria need named content
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene must write who and situation in one place; not borrow 抽查 words
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > progress scene cannot join a standalone 接待律师 with another sentence; 助手 alone is not an action
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene matching does not cross ； ; 、 ： : to join listed fragments
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene is judged by clause; comma, space, slash lists cannot master
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene clauses split on any non Han/letter/digit char; dash, bar, bracket lists cannot master
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > listed 接待律师 joined by conjunction or 的 cannot master; coordinated subjects still can
+ ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant A reference passes; typical wrong rejected; empty row kept
+ ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant B reference passes; empty first row kept; wrong rejected
+ ✓ tests/retry-variants.test.ts > hint3 mastery rule unchanged for retry start > startRetryVariant for 1-01 still clears hint3
+ ✓ tests/hints.test.ts > three-level hints > blocks hints before first submit
+ ✓ tests/hints.test.ts > three-level hints > unlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
+ ✓ tests/rubricScore.test.ts > displayed rubric score defaults > uses 4 when draft score is unset
+ ✓ tests/rubricScore.test.ts > displayed rubric score defaults > writing mastery accepts unset scores as displayed 4 with evidence
+ ✓ tests/firstDecision.test.ts > first meaningful decision > 1-01 opens with three investigation actions and distinct materials
+
+ Test Files  13 passed (13)
+      Tests  226 passed (226)
+   Start at  18:34:45
+   Duration  755ms (transform 538ms, setup 0ms, collect 1.08s, tests 544ms, environment 2ms, prepare 864ms)
+
+ 755ms (transform 538ms, setup 0ms, collect 1.08s, tests 544ms, environment 2ms, prepare 864ms)
+

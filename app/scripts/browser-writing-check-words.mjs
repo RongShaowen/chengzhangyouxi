@@ -1,0 +1,91 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+const navText = async (name) => (await page.getByRole("button", { name }).first().innerText()).replace(/\s+/g, " ");
+
+await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+await page.evaluate(() => indexedDB.deleteDatabase("keyval-store"));
+await page.reload({ waitUntil: "networkidle" });
+await page.getByRole("button", { name: /先问律所/ }).click();
+await page.getByRole("button", { name: /完成本段诊断/ }).click();
+await page.getByRole("button", { name: /先写成谁/ }).click();
+await page.getByRole("button", { name: "先写成谁、场景、要完成什么和怎样算完成" }).click();
+const mainGood = ["律所接待律师", "要把上周咨询记录交给主办律师核对时", "拿到约定范围内的咨询记录", "抽查时导出内容是咨询记录而不是收费说明"];
+for (let i = 0; i < 4; i++) await page.locator("#f-" + ["who","situation","goal","done"][i]).fill(mainGood[i]);
+await page.getByRole("button", { name: /提交改写与处理选择/ }).click();
+await page.waitForTimeout(400);
+
+await page.getByRole("button", { name: /1-03/ }).click();
+await page.waitForTimeout(300);
+const refSql = "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-02' AND day <= '2026-03-08';";
+await page.locator("textarea.code").fill(refSql);
+const areas = page.locator("main textarea");
+const n = await areas.count();
+const stackedLim = "不能证明今天天气不错，这一周点击";
+await areas.nth(1).fill(stackedLim);
+for (let i = 2; i < n; i++) await areas.nth(i).fill(stackedLim);
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(800);
+console.log("LIM_STACK_NAV " + await navText(/1-03/));
+console.log("LIM_STACK_106 " + await navText(/1-06/));
+console.log("LIM_STACK_FEEDBACK " + JSON.stringify((await page.locator(".feedback").first().innerText()).replace(/\s+/g, " ")));
+await page.screenshot({ path: "/project/app/screenshot-writing-check-lim-keywords.png", fullPage: true });
+
+await areas.nth(1).fill("今天天气不错");
+for (let i = 2; i < n; i++) await areas.nth(i).fill("今天天气不错");
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(800);
+console.log("LIM_WEATHER_NAV " + await navText(/1-03/));
+await areas.nth(1).fill("不能证明今天天气不错，这一周律所");
+for (let i = 2; i < n; i++) await areas.nth(i).fill("不能证明今天天气不错，这一周律所");
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(800);
+console.log("LIM_FIRM_NAV " + await navText(/1-03/));
+await page.screenshot({ path: "/project/app/screenshot-writing-check-lim-firm.png", fullPage: true });
+
+
+const goodLim = "不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。";
+await areas.nth(1).fill(goodLim);
+await areas.nth(2).fill("不能。这只说明这一周有点击导出咨询记录的事件");
+await areas.nth(3).fill("三行只来自两家律所");
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(800);
+console.log("LIM_GOOD_NAV " + await navText(/1-03/));
+console.log("LIM_GOOD_106 " + await navText(/1-06/));
+await page.screenshot({ path: "/project/app/screenshot-writing-check-lim-good.png", fullPage: true });
+
+await page.getByRole("button", { name: /1-06/ }).click();
+await page.waitForTimeout(300);
+const stackedEssay = "接待律师导出抽查假设天气不错今天验证查看请求内容";
+await page.locator("textarea.essay").fill(stackedEssay);
+const eAreas = page.locator("main textarea");
+const en = await eAreas.count();
+for (let i = 1; i < en; i++) await eAreas.nth(i).fill(stackedEssay);
+await page.getByRole("button", { name: /提交作文与自评/ }).click();
+await page.waitForTimeout(400);
+console.log("ESSAY_STACK_NAV " + await navText(/1-06/));
+console.log("ESSAY_STACK_FEEDBACK " + JSON.stringify((await page.locator(".feedback").first().innerText()).replace(/\s+/g, " ")));
+await page.screenshot({ path: "/project/app/screenshot-writing-check-essay-keywords.png", fullPage: true });
+
+await page.locator("textarea.essay").fill("随便写一句测试。");
+for (let i = 1; i < en; i++) await eAreas.nth(i).fill("随便写一句测试");
+await page.getByRole("button", { name: /提交作文与自评/ }).click();
+await page.waitForTimeout(400);
+console.log("ESSAY_NONSENSE_NAV " + await navText(/1-06/));
+
+const essayGood = "接待律师要把咨询记录导出来交给主办律师核对。完成标准：抽查导出内容是咨询记录。假设：检索没取到导出说明，验证办法是看失败会话检索结果。";
+await page.locator("textarea.essay").fill(essayGood);
+await eAreas.nth(1).fill("接待律师要把咨询记录导出来");
+await eAreas.nth(2).fill("抽查导出内容是咨询记录");
+await eAreas.nth(3).fill("检索没取到导出说明");
+await eAreas.nth(4).fill("验证办法是看失败会话检索结果");
+await page.getByRole("button", { name: /提交作文与自评/ }).click();
+await page.waitForTimeout(400);
+console.log("ESSAY_GOOD_NAV " + await navText(/1-06/));
+console.log("ESSAY_GOOD_FEEDBACK " + JSON.stringify((await page.locator(".feedback").first().innerText()).replace(/\s+/g, " ")));
+await page.screenshot({ path: "/project/app/screenshot-writing-check-essay-good.png", fullPage: true });
+console.log(errors.length ? "CONSOLE_ERRORS " + errors.join(" | ") : "CONSOLE_CLEAN");
+await browser.close();

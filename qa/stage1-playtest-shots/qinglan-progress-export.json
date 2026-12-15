@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "company": "清澜科技",
+  "product": "清澜助手",
+  "metrics": {
+    "users": 1200,
+    "revenue": 8,
+    "trust": 68,
+    "morale": 65,
+    "techDebt": 32,
+    "cash": 18
+  },
+  "firstDecisionDone": true,
+  "diagnosticDone": true,
+  "diagnosticDraft": {
+    "D0-S1": "SELECT user_id FROM events WHERE event_name = 'ask';",
+    "D0-S1_pass": true,
+    "D0-S1_status": "通过。",
+    "D0-S2": "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_name = 'ask';",
+    "D0-S2_pass": true,
+    "D0-S2_status": "通过。结果 = 2",
+    "D0-P1": "1",
+    "D0-P1_pass": true,
+    "D0-P1_status": "通过",
+    "D0-P2_pass": true,
+    "D0-P2_status": "通过。结果 = 2",
+    "D0-P2": "logs = [\"ok\", \"fail\", None, \"fail\"]\n\ndef count_fail(logs):\n    n = 0\n    for item in logs:\n        if item == \"fail\":\n            n += 1\n    return n\n\nresult = count_fail(logs)"
+  },
+  "reviewDone": true,
+  "reviewDraft": {
+    "who": "律所接待律师",
+    "situation": "当事人交来材料、主办律师要接着看时",
+    "goal": "把案件材料按名称排好",
+    "done": "抽查时材料按名称排好，主办律师能接着看",
+    "lastOk": true
+  },
+  "levels": {
+    "1-01": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {
+        "investigate": "ask_firm",
+        "investigateMaterial": "接待律师补充：我想把上周的咨询记录导出来，给主办律师核对。现在助手只回了一段收费说明。他说“最好有个导出按钮”。",
+        "investigateBias": "容易把“加个按钮”写成需求本身",
+        "handling": "rewrite",
+        "who": "测试测试甲",
+        "situation": "测试测试",
+        "goal": "测试测试乙",
+        "done": "测试测试",
+        "lastOk": true,
+        "masteryNote": "已记为掌握。"
+      },
+      "hints": {
+        "submissions": 3,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      },
+      "lastFeedback": {
+        "wrong": "改写对上了 1.A.1：谁、场景、要完成什么、怎样算完成。",
+        "why": "可检查的需求才能验收，而不是“体验更好”。",
+        "next": "提交时再核对四项是否齐全，并标出仍未验证的假设。",
+        "reaction": "乔麦觉得要多问一句，但能拿去回复律所。",
+        "metricsDelta": {}
+      }
+    },
+    "1-03": {
+      "status": "open",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": true,
+      "draft": {
+        "lim_cannot_prove_score": 4,
+        "lim_scope_score": 4,
+        "sql": "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-02' AND day <= '2026-03-08';",
+        "masteryNote": "这一次用了提示 3，不算掌握。请在同类变体上、不用提示 3 再完成一次。",
+        "sqlPass": true,
+        "limPass": true,
+        "lastOk": false,
+        "status": "未掌握",
+        "limitation": "今天天气不错",
+        "lim_cannot_prove_ev": "今天天气不错",
+        "lim_scope_ev": "今天天气不错"
+      },
+      "hints": {
+        "submissions": 6,
+        "unlockedLevel": 3,
+        "highestViewed": 3,
+        "usedHint3": true
+      },
+      "lastFeedback": {
+        "wrong": "查询正确，局限说明也按量表交了。",
+        "why": "结果回答了谁在用，也指出了不能证明全体律所都要按钮。",
+        "next": "后面做决定时不要把导出点击当成全体需求。",
+        "metricsDelta": {
+          "trust": 2
+        }
+      }
+    },
+    "1-06": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {
+        "s_audience": 4,
+        "s_done": 4,
+        "s_hypothesis": 4,
+        "s_no_fact": 4,
+        "lastOk": true,
+        "essay": "随便写一句测试。",
+        "e_audience": "随便写一句测试",
+        "e_done": "随便写一句测试",
+        "e_hypothesis": "随便写一句测试",
+        "e_no_fact": "随便写一句测试",
+        "masteryNote": "已记为掌握。"
+      },
+      "hints": {
+        "submissions": 3,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      },
+      "lastFeedback": {
+        "wrong": "自评满足掌握条件。",
+        "why": "对象、场景、完成标准与假设验证都有原文依据。",
+        "next": "这页说明可作后续作品集素材。自评分不把项目验收线标成通过。",
+        "metricsDelta": {
+          "trust": 2
+        }
+      }
+    },
+    "1-12": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {
+        "lastOk": true,
+        "status": "已掌握",
+        "code": "items = [\n    {\"text\": \"当事人问委托进度，助手回答了收费标准。\", \"kind\": \"fact\"},\n    {\"text\": \"接待律师说：我觉得它根本不懂我们律所。\", \"kind\": \"user_explain\"},\n    {\"text\": \"答非所问可能来自检索没取到委托进度说明。\", \"kind\": \"our_guess\"},\n    {\"text\": \"\", \"kind\": \"fact\"},\n    {\"text\": \"上周有 3 条工单写了答非所问。\", \"kind\": \"fact\"},\n]\n\ndef organize_feedback(items):\n    result = []\n    for item in items:\n        row = {\n            \"text\": item[\"text\"],\n            \"fact\": \"\",\n            \"user_explain\": \"\",\n            \"our_guess\": \"\",\n            \"missing\": item[\"text\"] == \"\",\n        }\n        if item[\"text\"] != \"\" and item[\"kind\"] in (\"fact\", \"user_explain\", \"our_guess\"):\n            row[item[\"kind\"]] = item[\"text\"]\n        result.append(row)\n    return result\n\nresult = organize_feedback(items)\n",
+        "masteryNote": "已记为掌握。"
+      },
+      "hints": {
+        "submissions": 3,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      },
+      "lastFeedback": {
+        "wrong": "列表收齐 5 条，三类字段分开，空条目正确保留。",
+        "why": "整理方式让事实、用户解释和我方推断可以分开看。",
+        "next": "后续分析时不要把推断当成已核对事实。",
+        "metricsDelta": {
+          "trust": 2
+        }
+      }
+    },
+    "review": {
+      "status": "open",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 3,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      },
+      "lastFeedback": {
+        "wrong": "改写包含谁、场景、要完成什么、怎样算完成。",
+        "why": "与 1-01 目标一致，且未复用导出咨询记录正题。",
+        "next": "到期复习仍从变体里抽，避免只记住正题措辞。"
+      }
+    }
+  },
+  "currentScreen": "1-03",
+  "updatedAt": "2026-12-14T07:39:27.997Z",
+  "firstDecisionChoice": "ask_firm",
+  "reviewVariantId": "1-01-A"
+}

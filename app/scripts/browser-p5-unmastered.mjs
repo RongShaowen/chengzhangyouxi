@@ -1,0 +1,52 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const navText = async (re) => (await page.getByRole("button", { name: re }).first().innerText()).replace(/\s+/g, " ");
+await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+await page.evaluate(() => indexedDB.deleteDatabase("keyval-store"));
+await page.reload({ waitUntil: "networkidle" });
+await page.getByRole("button", { name: /先问律所/ }).click();
+await page.getByRole("button", { name: /完成本段诊断/ }).click();
+await page.getByRole("button", { name: /先写成谁/ }).click();
+await page.getByRole("button", { name: "先写成谁、场景、要完成什么和怎样算完成" }).click();
+const mainGood = ["律所接待律师", "要把上周咨询记录交给主办律师核对时", "拿到约定范围内的咨询记录", "抽查时导出内容是咨询记录而不是收费说明"];
+for (let i = 0; i < 4; i++) await page.locator("#f-" + ["who","situation","goal","done"][i]).fill(mainGood[i]);
+await page.getByRole("button", { name: /提交改写与处理选择/ }).click();
+await page.waitForTimeout(300);
+await page.getByRole("button", { name: /1-03/ }).click();
+await page.waitForTimeout(300);
+const refSql = "SELECT event_id, firm_id FROM events WHERE event_name = 'export_consult' AND day >= '2026-03-02' AND day <= '2026-03-08';";
+const goodLim = "不能。这只说明这一周有点击导出咨询记录的事件；三行只来自两家律所，而且没有说明提出按钮的律所要拿导出结果做什么。";
+async function submitGood() {
+  await page.locator("textarea.code").fill(refSql);
+  const areas = page.locator("main textarea");
+  await areas.nth(1).fill(goodLim);
+  await areas.nth(2).fill("不能。这只说明这一周有点击导出咨询记录的事件");
+  await areas.nth(3).fill("三行只来自两家律所");
+  await page.getByRole("button", { name: /提交查询与说明/ }).click();
+  await page.waitForTimeout(700);
+}
+async function openHint(n) {
+  const btn = page.getByRole("button", { name: new RegExp("打开提示 " + n) });
+  if (await btn.count() && !(await btn.first().isDisabled())) await btn.first().click();
+  await page.waitForTimeout(200);
+}
+await page.locator("textarea.code").fill(refSql);
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(600);
+await openHint(1);
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(500);
+await openHint(2);
+await page.getByRole("button", { name: /提交查询与说明/ }).click();
+await page.waitForTimeout(500);
+await openHint(3);
+const t0 = await page.locator("body").innerText();
+console.log("UNMASTERED_TRUST_BEFORE " + (t0.match(/信任\s*(\d+)/) || [])[1]);
+await submitGood();
+const t1 = await page.locator("body").innerText();
+console.log("UNMASTERED_NAV " + await navText(/1-03/));
+console.log("UNMASTERED_HINT3 " + t1.includes("这一次用了提示 3"));
+console.log("UNMASTERED_SUCCESS " + t1.includes("查询正确，局限说明也按量表交了"));
+console.log("UNMASTERED_TRUST_AFTER " + (t1.match(/信任\s*(\d+)/) || [])[1]);
+await browser.close();

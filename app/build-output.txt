@@ -1,0 +1,13 @@
+
+> qinglan-pm-game-stage1@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 23 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.57 kB │ gzip:  0.40 kB
+dist/assets/index-S2GFOBHE.css    4.31 kB │ gzip:  1.61 kB
+dist/assets/index-CuH0Ly4B.js   145.78 kB │ gzip: 47.18 kB │ map: 311.28 kB
+✓ built in 466ms

@@ -1,0 +1,29 @@
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A attempt=0
+A_STACK 1-06 一页需求说明 写作 · 进行中
+A_STACK_FB 错在哪
+A_WEATHER 1-06 一页需求说明 写作 · 进行中
+A_WEATHER_FB 错在哪
+A_GOOD 1-06 一页需求说明 写作 · 已掌握
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+SKIP_ALREADY_SEEN 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+SKIP_ALREADY_SEEN 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B attempt=3
+B_STACK 1-06 一页需求说明 写作 · 进行中
+B_STACK_FB 错在哪
+B_WEATHER 1-06 一页需求说明 写作 · 进行中
+B_WEATHER_FB 错在哪
+B_GOOD 1-06 一页需求说明 写作 · 已掌握
+SEEN_A true
+SEEN_B true
+CONSOLE_ERRORS NONE

@@ -1,0 +1,14 @@
+LIM1 1-03 查谁在用导出 SQL · 进行中
+LIM2 1-03 查谁在用导出 SQL · 进行中
+LIM3 1-03 查谁在用导出 SQL · 进行中
+LIM4 1-03 查谁在用导出 SQL · 进行中
+LIM_SHORT_ONLY_SHOWS 1-03 查谁在用导出 SQL · 已掌握
+LIM_QUERY_ONLY_SHOWS 1-03 查谁在用导出 SQL · 已掌握
+LIM_SHORT_REASON 1-03 查谁在用导出 SQL · 已掌握
+LIM_GOOD 1-03 查谁在用导出 SQL · 已掌握
+ESSAY1 1-06 一页需求说明 写作 · 进行中
+ESSAY_VERIFY_CONTENT 1-06 一页需求说明 写作 · 已掌握
+ESSAY_PREVIOUS_GOOD 1-06 一页需求说明 写作 · 已掌握
+ESSAY_PREVIOUS_FEEDBACK "对在哪 自评满足掌握条件。 为什么 作文写出了谁和场景、可检查的完成标准，以及标出的假设和验证办法，并且每个维度都有原文依据。 下次怎么做 这页说明可作后续作品集素材。自评分不把项目验收线标成通过。"
+ESSAY_GOOD 1-06 一页需求说明 写作 · 已掌握
+CONSOLE_CLEAN

@@ -1,0 +1,234 @@
+# STATUS
+
+更新时间：2026-12-15 18:52（Asia/Shanghai）
+当前阶段：制作人再次独立抽查 scene-span，未再发现场景跨句漏洞。下一步是专家复核，交接 /project/handoffs/stage1-expert-recheck-scene-span.md 已写好，尚未发出。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-15 18:50 制作人复核：scene-span
+交接：/project/handoffs/stage1-fix-retry-variant-scene-span.md
+复核记录：/project/handoffs/stage1-producer-review-scene-span.md
+
+关键文件时间（Asia/Shanghai）：
+- 退回交接 stage1-fix-retry-variant-scene-span.md：2026-12-15 17:37:32
+- writing.ts：2026-12-15 18:34:22（晚于退回）
+- retry-variants.test.ts：2026-12-15 18:34:44
+- rewriteJudge.ts：2026-12-14 16:21:10（未改）
+- dist/assets/index-D9VJrJsg.js：2026-12-15 18:34:52
+- browser-fix-retry-variant-scene-span-output.txt：2026-12-15 18:37:17
+
+制作人判定（esbuild 编译 writing.ts / rewriteJudge.ts，writingMastery；npx vitest run）：
+- 点名第 1–5 句 mastered false（错在谁和场景，或完成标准）
+- conj（和/以及/的）、破折号/竖线/括号、逗号顿号空格邻近列出：mastered false
+- 合格变体 B（含无「同一位」、当事人重复追问和接待律师要得到…）、变体 A、正题合格与「验证办法看检索结果」：mastered true
+- 17:22 点名五句、更早塞词、天气验证、局限天气塞词：仍拒绝；两句合格局限仍覆盖
+- B4 目标片段拒绝；合格「回看这位当事人上次问过什么」通过；塞词关键词仍拒绝；rewriteJudge 未改坏
+- vitest：13 files / 226 tests passed
+- 浏览器输出逐条 *_MASTERED 与截图一致；GOT 行布尔取反，不以 GOT 当掌握
+- 变体重试：第一次 MAIN，未掌握后进变体（读已有输出）
+
+结论：不退回。可以进入专家复核。本次未安排专家复核或再试玩。不要称为阶段 1 完成。
+
+
+
+## 2026-12-15 18:52 制作人再抽查：scene-span，下一步专家复核
+- 专家复核交接：/project/handoffs/stage1-expert-recheck-scene-span.md（结论应写入 /project/reviews/stage1-expert-recheck-scene-span.md）
+- writing.ts 仍是 2026-12-15 18:34:22，复核后未再改；rewriteJudge.ts 仍是 2026-12-14 16:21:10。本机预览 assets/index-D9VJrJsg.js。
+- 上次退回五句列出题目词作文均不能掌握。16 种邻近写法（逗号、顿号、「和」「以及」「的」、括号、换行，以及「接待律师」在前）均不能掌握。
+- 不用「同一位」的合格变体 B 两句、变体 A 合格作文、正题合格作文仍掌握。照搬正题到变体 B 仍不能掌握。
+- 17:22 点名五句、正题天气验证、关键词堆砌、局限天气塞词仍拒绝；两句合格局限仍覆盖。
+- B4 两段目标片段仍拒绝，合格「回看这位当事人上次问过什么」仍通过。
+- npx vitest run：13 个文件、226 项通过。
+- /project/handoffs/ 最新工程师退回仍是 17:37 的 scene-span，之后没有新的工程师退回。
+- B4 已被专家打回两次（stage1-build-review.md 15:32、stage1-build-recheck.md 15:48）；如果这次再打回 B4，要升级给 Kent。
+- 结论：制作人复核未再发现场景跨句漏洞，下一步是专家复核。尚未联系专家。仍待复核。不要称为阶段 1 完成。
+
+## 接手须知
+- 先读 /project/BRIEF.md。
+- 制作人是唯一向 Kent 汇报的人。
+- 每个 Bot 只改自己的目录。
+- 交接消息只写：文件路径、要对方做什么、完成标准。
+- 没有证据不说“完成”。
+
+## 团队
+| 角色 | Bot | 目录 |
+| --- | --- | --- |
+| 制作人 | Grok Bot | /project/STATUS.md、/project/DECISIONS.md |
+| 课程设计师 | 课程设计师 | /project/curriculum/ |
+| 游戏设计师 | 游戏设计师 | /project/design/ |
+| 工程师 | 工程师 | /project/app/ |
+| 专家评审 | 专家评审 | /project/reviews/ |
+| 试玩测试 | 试玩测试 | /project/qa/ |
+
+群聊：AI产品经理成长游戏（6 人）。
+
+## 阶段 0 交付与负责人
+| 交付物 | 负责人 | 路径 | 状态 |
+| --- | --- | --- | --- |
+| 同类产品调研 | 游戏设计师 | /project/design/competitive-research.md | 第 1 轮通过，仍是草稿 |
+| 能力地图 | 课程设计师 | /project/curriculum/capability-map.md | 第 2 轮内容评审通过，仍是草稿 |
+| 5 章大纲 | 课程设计师 | /project/curriculum/five-chapter-outline.md | 第 2 轮内容评审通过，仍是草稿 |
+| 第 1 章关卡表 | 课程设计师 | /project/curriculum/chapter-1-levels.md | 第 2 轮内容评审通过，仍是草稿 |
+| 游戏设计文档 | 游戏设计师 | /project/design/game-design.md | 编号与最终冻结一致，第 1 轮试玩修改已写入，待试玩第 2 轮 |
+| 验收清单 | 制作人 | /project/acceptance-checklist.md | 初稿已写，待评审后更新 |
+| 内容评审 | 专家评审 | /project/reviews/stage0-review-round2.md | 第 2 轮通过。判题器未实现，C3 不能标通过 |
+| 新手视角问题 | 试玩测试 | /project/qa/stage0-design-issues.md | 第 1 轮已交 |
+| 技术可行性意见 | 工程师 | /project/app/stage0-feasibility.md | 第 1 轮已交，不写代码 |
+
+## 阻塞
+内容评审第 2 轮通过，见 /project/reviews/stage0-review-round2.md。
+试玩第 2 轮已交：Q1–Q11 均为已改。新问题 N1 已接受，裁定见 /project/DECISIONS.md。课程设计师已按 N1 改完解锁表述，已核对。游戏设计师已改设计文档第 9 节，并补了 L3、L10、L12 的后果，制作人已核对与课程表一致。专家评审已复核 N1 和 L3、L10、L12 后果，结论通过，见 /project/reviews/stage0-review-n1.md。试玩测试的 N1 复核已交，N1 通过。两条残留记为阶段 1 界面文案要求，见 /project/DECISIONS.md。阶段 0 设计稿已齐，停下等 Kent 批准。不进入阶段 1，不写代码。游戏设计师同时补 L3、L10、L12 的不同后果。改完并再核对前，不向 Kent 交阶段 0 关口。
+L8、L10–L12 以「最终冻结」和「维持最终冻结」为准：L8 为 3 条，L10 为情境决策 1.A.4、1.B.3，L11 为文档 1.A.3，L12 为情境决策 1.E.4、1.G.1，作品集来源为 L5、L8、L11。
+设计文档第 5 节写了 L1 和 L6 的不同后果，没有逐关写 L10、L12 的后果。阶段 0 汇总时再判断这是否挡关口。
+
+课程现行稿：capability-map.md、five-chapter-outline.md、chapter-1-levels.md。01、02、03 是较早草稿。
+
+
+## 2026-12-14 修订后的阶段 0
+现行简报：/project/BRIEF.md。旧简报：/project/BRIEF-v1-2026-12-13.md。
+关卡清单：/project/curriculum/LEVELS.md。
+裁定：/project/DECISIONS.md「2026-12-14 修订简报与关卡清单」。
+
+| 交付物 | 负责人 | 路径 | 状态 |
+| --- | --- | --- | --- |
+| 关卡清单检查与修改建议 | 课程设计师 | /project/curriculum/levels-review.md | 已指派，未交 |
+| 能力地图 | 课程设计师 | /project/curriculum/capability-map.md | 需按单元、变体题、跳级测验更新 |
+| 第 1 章 36 关设计表 | 课程设计师 | /project/curriculum/chapter-1-levels.md | 现稿是旧的 12 关，需重做 |
+| 游戏设计文档 | 游戏设计师 | /project/design/game-design.md | 需按 36 关和新切片更新 |
+| 验收清单 | 制作人 | /project/acceptance-checklist.md | 阶段 0 核对项待改 |
+| 同类产品调研 | 游戏设计师 | /project/design/competitive-research.md | 沿用第 1 轮通过的草稿 |
+
+交接：/project/handoffs/stage0-v2-curriculum.md、/project/handoffs/stage0-v2-design.md。
+课程和设计交回后，再请专家评审和试玩测试复核。复核前不向 Kent 重交阶段 0 关口。
+
+
+## 阶段 1 切片
+- 工程师交付：/project/app/README.md、/project/app/STAGE1-NOTES.md、/project/app/test-output.txt。
+- 制作人于 2026-12-14 15:27 重跑 vitest：9 个文件、20 项通过。http://127.0.0.1:5173/ 返回 200，监听 127.0.0.1。
+- 内容为清澜科技、清澜助手、面向律所的互联网 AI 法律助手。
+- 工程师写明仍未验证：正式试玩、专家评审、WCAG 2.2 AA、LCP/INP/CLS、断网后完整走通。
+- 已安排试玩：/project/handoffs/stage1-playtest-build.md，结论应写入 /project/qa/stage1-playtest.md。
+- 已安排评审：/project/handoffs/stage1-review-build.md，结论应写入 /project/reviews/stage1-build-review.md。
+- 试玩和评审回来之前，不向 Kent 交阶段 1 关口。
+
+- 专家评审 /project/reviews/stage1-build-review.md：总体打回。B1 1-01 改写只看长度；B2 提示 3 之后没有变体可做且复习被锁；B3 写作依据只核对前 12 个字；B4 复习变体只核对关键词。
+- 制作人核对代码和截图后接受 B1 到 B4。修改交接：/project/handoffs/stage1-fix-build.md。
+- 试玩测试尚未交出 /project/qa/stage1-playtest.md。
+
+- 工程师修改说明：/project/app/STAGE1-NOTES.md。制作人于 15:42 重跑 vitest：11 个文件、37 项通过。
+- 复核交接：/project/handoffs/stage1-recheck-build.md，结论应写入 /project/reviews/stage1-build-recheck.md。
+- 变体题交接：/project/handoffs/stage1-retry-variants-curriculum.md，结论应写入 /project/curriculum/stage1-retry-variants.md。
+
+- 课程设计师已交 /project/curriculum/stage1-retry-variants.md。制作人核对：1-03、1-06、1-12 各有 2 道完整变体。LEVELS.md 的 sha256 仍是 1a3e0ccfea63a2091ea641381efeb26c74e7a836491aa39b29cb4acab0f1a6b5。
+- 制作人用 sqlite3 核对 1-03 两道变体：参考解结果与文中期望一致，所列典型错解结果不同。用本机 Python 核对 1-12 两道变体：参考解保留空条目，两个典型错解结果不同。这不是项目判题器。
+- 已安排专家评审这些变体：/project/handoffs/stage1-retry-variants-review.md，结论应写入 /project/reviews/stage1-retry-variants-review.md。评审通过前，不让工程师把这些变体做进程序。
+- 专家评审的 B1 到 B4 复核文件 /project/reviews/stage1-build-recheck.md 尚未出现。试玩测试的 /project/qa/stage1-playtest.md 尚未出现。
+
+- 复核：/project/reviews/stage1-build-recheck.md。B4 未改：复习变体 B 和 1-01 变体重试会把加长关键词「接待律师律师 / 手机啊啊啊啊啊 / 历史啊啊啊啊啊 / 打开历史啊啊啊」记为完成或掌握。制作人调用 judgeRewrite，变体 B 对这组作答返回 ok true。
+- 这是 B4 的第 2 次打回。再改交接：/project/handoffs/stage1-fix-b4.md。若下一次复核仍打回同一问题，带着分歧交给 Kent。
+- 同一复核确认：1-03、1-06、1-12 用了提示 3 后，浏览器里仍不能再掌握，也没有变体重试。
+
+- 变体评审：/project/reviews/stage1-retry-variants-review.md，总体通过。这是课程草稿评审，不表示切片已接入这些变体。
+- 接入安排：等工程师交回 B4 修改后，再让工程师把 /project/curriculum/stage1-retry-variants.md 接入 1-03、1-06、1-12 的重试。现在不另派，避免和 B4 修改同时改同一程序。
+
+- 工程师交回 B4 再改：/project/app/STAGE1-NOTES.md、/project/app/test-output.txt。制作人重跑 vitest：11 个文件、41 项通过。指定作答「接待律师律师 / 手机啊啊啊啊啊 / 历史啊啊啊啊啊 / 打开历史啊啊啊」在 judgeRewrite 上对变体 B 返回不通过。截图显示复习和变体重试都未完成，合格变体掌握后上方写「1-01 已掌握。」
+- 同一判定仍接受没有写出四项的作答。变体 B：「接待律师律师 / 手机历史的时候 / 历史回复看一下 / 打开历史回复一下」，以及「接待律师 / 手机手机时历史 / 历史历史看回复 / 打开打开历史回复」，均 ok true。变体 A：「接待律师 / 案件材料的时候 / 整理材料一下 / 排好材料一下」也 ok true。
+- 因此这次不交专家复核，避免把仍未改完的 B4 算成下一次复核打回。继续修改交接：/project/handoffs/stage1-fix-b4-again.md。
+- 1-03、1-06、1-12 的重试变体仍不接入，等 B4 改完。
+
+- 试玩测试已交 /project/qa/stage1-playtest.md，写明 15:29 至 15:49 实际玩过。问题 P-1 至 P-8。
+- 制作人核对：当前 judgeRewrite 拒绝 1-01 四个「测试测试」，P-1 不按原样再改。当前 writingMastery 仍接受 1-03「今天天气不错」和 1-06「随便写一句测试。」，P-2、P-3 仍在。P-4 至 P-8 与当前代码和截图相符。
+- 处理交接：/project/handoffs/stage1-playtest-fixes.md。要求先做完 B4 继续修改，再改 P-2 至 P-8。
+
+- 工程师交回 B4：/project/app/STAGE1-NOTES.md。制作人重跑 vitest：11 个文件、49 项通过。点名的「的时候」「时」「一下」作答，judgeRewrite 返回不通过。
+- 仍通过：变体 B「接待律师 / 手机历史的时候测试 / 历史回复看一下测试 / 打开历史回复一下测试」，以及「接待律师 / 手机历史的时候今天 / 看历史回复今天 / 打开历史回复今天」。变体 A「接待律师 / 案件材料的时候测试 / 整理材料一下测试 / 排好材料一下测试」也通过。
+- 继续修改：/project/handoffs/stage1-fix-b4-leftover.md。仍先不交专家复核。
+
+- 工程师交回 P-2 至 P-8：/project/app/STAGE1-NOTES.md。制作人重跑 vitest：12 个文件、57 项通过。点名的天气说明、随便写一句、中文维度名、提示 3 反馈、375px 日期、诊断反馈、诊断离开，截图与说明相符。
+- B4 leftover 未改。rewriteJudge.ts 仍是 15:54:08。关键词后再接「测试」或「今天」仍返回通过。
+- 写作内容检查仍可被关键词通过：「不能证明今天天气不错，这一周」可掌握 1-03 局限说明；「接待律师时完成标准假设验证」可掌握 1-06。
+- 因此暂不安排专家复核和再试玩。继续修改：/project/handoffs/stage1-fix-b4-and-writing-keywords.md。
+
+- 工程师交回 B4 leftover。制作人重跑 vitest：12 个文件、61 项通过。点名的「测试」「今天」三组，judgeRewrite 返回不通过。
+- 仍通过：变体 B「接待律师 / 手机历史的时候外面 / 历史回复看一下问过 / 打开历史回复一下抽查」；变体 A「接待律师 / 案件材料的时候当事人交来 / 整理材料一下按名称 / 排好材料一下抽查」。
+- writing.ts 仍是 15:56:32。「不能证明今天天气不错，这一周」和「接待律师时完成标准假设验证」仍 mastered true。
+- 继续修改：/project/handoffs/stage1-fix-required-words.md。暂不安排专家复核和再试玩。
+
+- 工程师按较早交接交回写作关键词修改。制作人重跑 vitest：12 个文件、63 项通过。点名的「不能证明今天天气不错，这一周」和「接待律师时完成标准假设验证」不能掌握。
+- rewriteJudge.ts 仍是 15:59:42。变体 B「手机历史的时候外面 / 历史回复看一下问过 / 打开历史回复一下抽查」仍通过。
+- 写作补词后仍通过：「不能证明今天天气不错，这一周点击」「不能证明今天天气不错，这一周律所」「接待律师导出抽查假设天气不错今天验证查看请求内容」。
+- 继续修改：/project/handoffs/stage1-fix-required-words-writing.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-required-words.md 交回。制作人重跑 vitest：12 个文件、66 项通过。点名的两组检查用词作答，judgeRewrite 返回不通过，截图一致。
+- 仍通过：变体 B「接待律师 / 手机历史的时候在外面接待 / 历史回复看一下问过什么 / 能打开此前回复」；变体 A「接待律师 / 的时候当事人交来材料 / 一下按名称排好 / 抽查按名称排好」。
+- writing.ts 仍是 16:02:51。「不能证明今天天气不错，这一周点击」「不能证明今天天气不错，这一周律所」「接待律师导出抽查假设天气不错今天验证查看请求内容」仍 mastered true。
+- 继续修改：/project/handoffs/stage1-fix-phrase-stuffing.md。暂不安排专家复核和再试玩。
+
+- 工程师按写作补词交接交回。制作人重跑 vitest：12 个文件、69 项通过。点名的「不能证明今天天气不错，这一周点击」「不能证明今天天气不错，这一周律所」「接待律师导出抽查假设天气不错今天验证查看请求内容」不能掌握，截图一致。
+- rewriteJudge.ts 仍是 16:06:10。变体 B「手机历史的时候在外面接待 / 历史回复看一下问过什么 / 能打开此前回复」和变体 A「的时候当事人交来材料 / 一下按名称排好 / 抽查按名称排好」仍通过。
+- 写作贴上检查短语后仍通过：「不能证明所有律所都要按钮，今天天气不错，只是点击」「接待律师要把导出。抽查内容是。假设导出。验证查看导出」。
+- 继续修改：/project/handoffs/stage1-fix-writing-phrase-stuffing.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-phrase-stuffing.md 交回。制作人重跑 vitest：12 个文件、72 项通过。点名的两组短语作答，judgeRewrite 返回不通过。
+- 仍通过：变体 B「在外面接待情况下 / 这位当事人历史回复看一下 / 手机上当事人能打开此前回复」；变体 A「时当事人交来材料 / 材料按名称排 / 抽查约定排好材料」。
+- 此前合格的变体 B「接待律师在外面用手机时 / 回看这位当事人上次问过什么 / 抽查时能打开此前的历史回复」现在不通过，因为完成标准没有「手机」和「当事人」。
+- writing.ts 仍是 16:08:27。写作贴上检查短语后仍能掌握。
+- 继续修改：/project/handoffs/stage1-fix-stuffing-and-good-b.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-phrase-stuffing.md 交回。制作人重跑 vitest：12 个文件、77 项通过。点名的五组写作作答不能掌握，截图一致。
+- 写作仍通过：「不能证明所有律所都要按钮，今天天气不错，两家律所」「接待律师要把咨询记录。抽查咨询记录。假设检索。验证查看检索」。
+- 此前合格的作文「假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。」现在不能掌握。
+- rewriteJudge.ts 仍是 16:10:28。B4 关键词仍通过，此前合格的变体 B 仍被拒。
+- 继续修改：/project/handoffs/stage1-fix-writing-and-b4-open.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-stuffing-and-good-b.md 交回。制作人重跑 vitest：12 个文件、81 项通过。三组点名关键词变体作答不通过。此前合格的变体 B 重新通过，截图一致。
+- 仍通过：变体 B「在外面用手机时 / 回看这位当事人上次 / 抽查时能打开历史回复」；「在外面接待用手机时 / 回看这位当事人问过 / 抽查时能打开此前的历史回复」。
+- writing.ts 仍是 16:12:18。写作贴短语和此前合格作文被拒的问题仍在。
+- 继续修改：/project/handoffs/stage1-fix-goal-fragments.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-and-b4-open.md 交回。制作人重跑 vitest：12 个文件、87 项通过。五组点名写作作答不能掌握。此前合格的作文重新能掌握，截图一致。
+- 写作仍通过：「不能证明所有律所都要按钮，今天天气不错，只来自两家律所」「接待律师要把导出咨询记录今天天气不错。抽查内容是咨询记录。假设可能天气。验证办法查看是否」。
+- rewriteJudge.ts 仍是 16:15:58。变体 B 目标片段「回看这位当事人上次」「回看这位当事人问过」仍通过。
+- 继续修改：/project/handoffs/stage1-fix-writing-new-phrases.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-goal-fragments.md 交回。制作人重跑 vitest：12 个文件、89 项通过。变体 B 目标「回看这位当事人上次」「回看这位当事人问过」不通过，截图一致。此前合格的变体 B 仍通过。
+- writing.ts 仍是 16:19:15。写作仍通过：「不能证明所有律所都要按钮，今天天气不错，只来自两家律所」「接待律师要把导出咨询记录今天天气不错。抽查内容是咨询记录。假设可能天气。验证办法查看是否」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-new-phrases.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-new-phrases.md 交回。制作人重跑 vitest：12 个文件、96 项通过。点名的四组局限说明和两组作文不能掌握。此前合格的作文仍能掌握。两组变体 B 目标片段仍不通过。
+- 仍能掌握：「不能证明所有律所都要按钮，今天天气不错，只是导出点击」「不能证明所有律所都要按钮，今天天气不错，三行只来自两家律所」「不能证明所有律所都要按钮，随便写一句，这些行只来自部分律所」「不能证明按钮，今天天气不错，这个结果只来自两家律所」「接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法查看这些会话是否包含」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-stuffed-limit.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-stuffed-limit.md 交回。制作人重跑 vitest：12 个文件、105 项通过。点名的四组局限说明和停在「是否包含」的作文不能掌握。短原因说明、合格局限说明、此前合格的作文仍能掌握。变体 B 目标片段仍不通过。
+- 仍能掌握：「不能证明所有律所都要按钮，今天天气不错，因为三行只来自两家律所」「不能证明所有律所都要按钮，随便写一句，所以这些行只来自部分律所」「不能证明所有律所都要按钮，今天天气不错，这只说明导出点击」「不能证明所有律所都要按钮，这只是这一周天气不错导出点击」「接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法天气不错检索结果」。
+- 误拒：「不能证明所有律所都要按钮，只说明这一周有点击导出咨询记录的事件」「不能证明所有律所都要导出按钮。查询只说明这一周有导出咨询记录的点击。」
+- 仍待修改：/project/handoffs/stage1-fix-writing-cause-words.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-cause-words.md 交回。制作人重跑 vitest：12 个文件、115 项通过。点名的四组原因词局限说明不能掌握。「天气不错检索结果」不能掌握。两句短说明重新能掌握。变体 B 目标片段仍不通过。
+- 仍能掌握：「不能证明所有律所都要按钮，今天天气不错的导出，因为三行只来自两家律所」「不能证明所有律所都要按钮，随便写一句律所，所以这些行只来自部分律所」「不能证明所有律所都要按钮，今天天气不错的点击，这只说明这一周有导出点击」「不能证明所有律所都要按钮，今天天气不错按钮，三行只来自两家律所」。作文「验证办法查看天气不错检索结果」也能掌握。
+- 仍待修改：/project/handoffs/stage1-fix-writing-topic-word.md。暂不安排专家复核和再试玩。
+
+- 工程师按 /project/handoffs/stage1-fix-writing-topic-word.md 交回。制作人重跑 vitest：12 个文件、127 项通过。点名的四组题目词局限说明不能掌握。「验证办法查看天气不错检索结果」不能掌握。两句短说明、短原因说明、合格局限说明和此前合格的作文仍能掌握。变体 B 目标片段仍不通过。
+- 仍能掌握：「不能证明所有律所都要按钮，而且今天天气不错，因为三行只来自两家律所」「不能证明所有律所都要按钮，并且今天天气不错，三行只来自两家律所」「不能证明所有律所都要按钮，同时随便写一句，所以这些行只来自部分律所」「不能证明所有律所都要按钮，今天天气不错也不能，因为三行只来自两家律所」「不能证明所有律所都要按钮，今天天气无法判断，这只说明这一周有导出点击」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-connector.md。暂不安排专家复核和再试玩。
+
+- 2026-12-15 制作人复核工程师对 /project/handoffs/stage1-fix-writing-connector.md 的交回。writing.ts 为 2026-12-14 16:43:58。vitest：12 个文件、140 项通过。点名的五组连接词或否定词局限说明不能掌握。题目词四组仍不能掌握。「验证办法查看天气不错检索结果」仍不能掌握。两句短说明、短原因说明、合格局限说明和此前合格的作文仍能掌握。变体 B 目标片段仍拒绝。
+- 仍能掌握：「不能证明所有律所都要按钮，而且不能，因为三行只来自两家律所」「不能证明所有律所都要按钮，并且无法，因为三行只来自两家律所」「不能证明所有律所都要按钮，同时无法，三行只来自两家律所」「不能证明所有律所都要按钮，不能，因为三行只来自两家律所」「不能证明所有律所都要按钮，无法，因为三行只来自两家律所」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-bare-denial.md。暂不安排专家复核和再试玩。不要称为阶段 1 完成。
+
+- 2026-12-15 16:22 制作人复核工程师对 /project/handoffs/stage1-fix-writing-bare-denial.md 的交回。writing.ts 为 16:12:01。vitest：12 个文件、156 项通过。空否定五组不能掌握。连接词五组、题目词四组仍不能掌握。两句短说明、短原因说明、合格局限说明和此前合格的作文仍能掌握。变体 B 目标片段仍拒绝。
+- 仍能掌握：「不能证明所有律所都要按钮，没有说明结果，因为三行只来自两家律所」「不能证明所有律所都要按钮，没有说明结果，这只说明这一周有导出点击」「不能证明所有律所都要按钮，而且没有说明结果，因为三行只来自两家律所」「不能证明所有律所都要按钮，不能证明按钮，因为三行只来自两家律所」。
+- 写出了样本限制却不能掌握：「不能证明所有律所都要按钮，而且三行只来自两家律所。」
+- 仍待修改：/project/handoffs/stage1-fix-writing-empty-middle.md。暂不安排专家复核和再试玩。不要称为阶段 1 完成。
+
+- 2026-12-15 16:31 制作人复核工程师对 /project/handoffs/stage1-fix-writing-empty-middle.md 的交回。writing.ts 为 16:23:37。vitest：12 个文件、174 项通过。点名的四组空中间分句不能掌握。第 5 句「而且三行只来自两家律所」能掌握。此前拒绝的组和合格答案没有回退。
+- 仍能掌握：「不能证明所有律所都要按钮，无法证明所有律所，因为三行只来自两家律所」「不能证明所有律所都要按钮，无法证明所有律所，这只说明这一周有导出点击」「不能证明所有律所都要按钮，不能证明所有律所都要按钮，因为三行只来自两家律所」「不能证明所有律所都要按钮，而且无法证明所有律所，因为三行只来自两家律所」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-repeated-denial.md。暂不安排专家复核和再试玩。不要称为阶段 1 完成。
+
+- 2026-12-15 16:40 制作人复核工程师对 /project/handoffs/stage1-fix-writing-repeated-denial.md 的交回。writing.ts 为 16:30:53。点名的重说否定不能掌握。合格说明和此前拒绝的组没有回退。
+- 仍能掌握：「不能证明所有律所都要按钮，没有说明结果律所要做什么天气，因为三行只来自两家律所」。
+- 本身说出缺什么的说明不作为这次的拒绝对象：「不能证明所有律所都要按钮，没有说明律所要做什么，因为三行只来自两家律所」。
+- 仍待修改：/project/handoffs/stage1-fix-writing-purpose-stuffing.md。暂不安排专家复核和再试玩。不要称为阶段 1 完成。
+
+- 2026-12-15 16:49 制作人复核工程师对 /project/handoffs/stage1-fix-writing-purpose-stuffing.md 的交回。writing.ts 为 16:39:57。vitest：12 个文件、204 项通过。点名的塞词句不能掌握。本身说出缺什么的两句仍能掌握。此前拒绝的组和合格答案没有回退。B4 两组目标片段仍拒绝，合格变体 B 仍通过。
+- 先写了合格限制说明、后面再补无关句子的，仍能掌握。前面已经写出原因，不作为这次退回。
+- 下一步：/project/handoffs/stage1-implement-retry-variants.md，接入已评审通过的重试变体。接入后再安排专家复核和再试玩。不要称为阶段 1 完成。
+
