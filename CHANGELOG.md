@@ -2,6 +2,19 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-16 00:25 — `writing.ts` 改为结构化判定项 + 可枚举反例（判定行为不变）
+
+- 背景：1-03 局限说明和 1-06 作文的判定此前靠一轮轮追加正则与拒绝名单修边界，规则散在条件链里，新增要求只能继续往正则里塞短语。
+- 改动：
+  - `app/src/engine/writing.ts` 重写为三层：词表（`LIMITATION_SPECS`、`ESSAY_SPECS`）→ 判定项（`WRITING_RULES`：`limitation.answers_claim`、`limitation.explains_limit`、`essay.scene`、`essay.checkable`、`essay.assumption`、`essay.verify`、`essay.copy_guard`）→ 反例。
+  - 局限说明改为分句角色模型：回答、重说否定、说明限制、补目的、噪声。只有说明限制的分句、且它前面的分句都不是噪声，才算说明限制。
+  - 作文改为共用判定流水线（场景、完成标准、假设、验证办法、照搬正题），每题一张 `SceneSpec`（单分句条件与相邻分句条件），场景仍按分句判断。
+  - 新增导出 `limitationRuleViolations`、`essayRuleViolations`、`WRITING_RULES` 等；原有 `limitationCoversQuestion`、`essayCoversRequirement`、`writingMastery`、`isValidEvidence` 的签名和返回值不变。
+  - 新增 `app/tests/writing-contract.test.ts`（65 项）：反例表逐条登记题面、输入、应触发的判定项 id，覆盖 7 个判定项、3 个作文题和 2 个局限题；场景分句矩阵用 13 种分隔符枚举；另有一条清单测试要求新增判定项必须先在反例表登记，否则直接失败。
+- 行为：无变化。改动前后用 esbuild 分别打包旧实现和新实现做差分：1,459 条文本（测试里的全部字符串 + `slice.json` + 分隔符/语序组合）× 5 种判定，共 15,390 次比较，0 差异；再用 20,000 条随机拼句 × 5 种判定，共 100,000 次比较，0 差异。
+- 验证：`npx vitest run` 14 个文件、292 项通过（原 227 项全部保留通过，新增 65 项）；`npm run build`（`tsc --noEmit` + `vite build`）通过，产物 `dist/assets/index-v_IlKewc.js`（146.80 kB）；浏览器回归 `app/scripts/browser-offline-console.mjs` 仍为零控制台报错、断网可起页、断网下 1-01 与 1-03（含 sql.js 判题）走通。
+- 未做专家评审和试玩复核，状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
 ## 2026-12-16 00:20 — 修复断网重开白屏与 favicon 404（E3、E4 相关的两个实测缺口）
 
 - 起因：按验收清单 E3（缓存过的关卡断网可玩）和 E4（控制台零报错）实测当前构建，发现两处缺陷。此前 `STATUS.md` 只写「断网后完整走通未验证」，没有具体结论。

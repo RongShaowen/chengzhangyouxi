@@ -73,6 +73,8 @@ npm test
 
 ## 最近一次更新
 
+- 2026-12-16 00:25（Asia/Shanghai）：把 `app/src/engine/writing.ts` 从「一轮轮追加正则和拒绝名单」改为「结构化判定项 + 可枚举反例」契约。判定分三层：词表（`LIMITATION_SPECS`/`ESSAY_SPECS`）、7 个具名判定项（`WRITING_RULES`）、反例表 `app/tests/writing-contract.test.ts`（65 项，含 13 种分隔符的场景矩阵，并强制新增判定项先登记反例）。原有导出函数签名和返回值不变，判定行为经差分验证无变化（15,390 次定向比较 + 100,000 次随机比较，0 差异）。`npx vitest run` 14 个文件、292 项通过（原 227 项全保留），`npm run build` 通过，浏览器回归零控制台报错、断网可起页。状态仍是待复核。不要称为阶段 1 完成。未部署公网。该次未手动提交或推送。
+
 - 2026-12-16 00:20（Asia/Shanghai）：修复两处实测缺口。`app/index.html` 补 favicon 链接，消除每次打开都有的 `favicon.ico` 404 控制台报错（E4 相关）；`app/public/sw.js` 缓存版本升到 `qinglan-stage1-v4`，安装时把 `index.html` 引用的带哈希入口脚本和样式一并缓存，离线导航回退到缓存页，修掉「首次打开后断网刷新白屏」（E3 相关）。新增浏览器核对脚本 `app/scripts/browser-offline-console.mjs` 与输出 `app/browser-offline-console-output.txt`；验证结果为零控制台报错，断网刷新可起页，断网下 1-01、1-03（含 sql.js 判题）可正常走通。`npx vitest run` 13 个文件、227 项通过，`npx vite build` 通过。Pyodide（1-12）未预缓存，需先在线跑过一次再断网。本次未做专家评审和试玩复核，状态仍是待复核。不要称为阶段 1 完成。未部署公网，未提交、未推送。
 
 - 2026-12-15 19:42（Asia/Shanghai）：同步源目录中 followup-role 的复核记录。更新 `DECISIONS.md`、`STATUS.md`、`app/STAGE1-NOTES.md`，新增制作人复核、专家复核请求和试玩复核交接（`handoffs/stage1-producer-review-followup-role.md`、`handoffs/stage1-expert-recheck-followup-role.md`、`handoffs/stage1-playtest-recheck-followup-role.md`）、专家复核记录 `reviews/stage1-expert-recheck-followup-role.md`（第 1 至第 5 项通过），以及 `app/regression-followup-role/` 下 12 份回归日志。源码和测试本次没有变化。本次只是同步，未做复核。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
