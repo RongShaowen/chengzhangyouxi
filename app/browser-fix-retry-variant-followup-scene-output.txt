@@ -26,8 +26,12 @@ SKIP_ALREADY_SEEN 当事人重复追问时的说明
 SKIP_ALREADY_SEEN 当事人重复追问时的说明
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+SKIP_ALREADY_SEEN 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
-TEST_VARIANT_A attempt=3 title=委托进度查询
+TEST_VARIANT_A attempt=4 title=委托进度查询
 A5 1-06 一页需求说明 写作 · 进行中
 A5_FB 错在哪
 A5_MASTERED false

@@ -2,6 +2,20 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-15 19:28 — 同步 5 份浏览器核对输出
+
+- 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-192817/`（副本在 b17efe3 时的完整内容，含 .git，587 个文件与副本逐一比对一致）。
+- 先执行 `git pull --ff-only`：已是最新。
+- 从源目录 `/project` 同步（排除 node_modules、dist、密钥、.env、png/webp 截图；`app/public/icons/` 保留），更新了 5 份浏览器核对输出：
+  - 更新 `app/browser-fix-retry-variant-followup-role-output.txt`：上一版末尾为 `PASS false`，其中 ROLE_REJECTED 和 NEAR_REJECTED 记录为 false；源目录这一版中专家点名的五句（ROLE1–ROLE5）和邻近写法（NEAR1–NEAR6）均为「进行中」、MASTERED false，ROLE_REJECTED 和 NEAR_REJECTED 均为 true，末尾为 `PASS true`。
+  - 更新 `app/browser-fix-retry-variant-followup-scene-output.txt`：新增一段抽到「当事人重复追问时的说明」并跳过（SKIP_ALREADY_SEEN）的记录，变体 A 的尝试次数由 3 变为 4，末尾仍为 `PASS true`。
+  - 更新 `app/browser-fix-retry-variant-scene-span-output.txt`：新增若干跳过已见变体的记录，部分用例顺序和变体标题有变化，末尾仍为 `PASS true`。
+  - 更新 `app/browser-fix-retry-variant-writing-output.txt`：变体 A 的用例移到了变体 B 之后，变体 B 的尝试次数由 3 变为 0，末尾仍为 `CONSOLE_ERRORS NONE`。
+  - 更新 `app/browser-retry-variants-output.txt`：1-03 抽到的变体由「换事件名「下载案件材料」」变为「换日期范围」，1-06 抽到的变体由「委托进度查询」变为「当事人重复追问时的说明」，末尾仍为 `CONSOLE_CLEAN yes`。
+- 源码、测试和项目文档本次没有变化。
+- 更新 `README.md` 的「最近一次更新」。
+- 本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署。
+
 ## 2026-12-15 19:15 — 同步 followup 场景判定的修复、测试和浏览器核对
 
 - 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-191525/`（副本在 8b8162b 时的完整内容，含 .git，256 个文件逐一核对一致）。

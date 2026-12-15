@@ -34,6 +34,18 @@ B_NO_同一位 1-06 一页需求说明 写作 · 已掌握
 B_NO_同一位_MASTERED true
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+B_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+B_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+B_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
 106_VARIANT 当事人重复追问时的说明
 TEST_VARIANT_B_FOLLOWUPGOOD title=当事人重复追问时的说明
 B_GOOD_TEXTAREA 接待律师面对同一位当事人重复追问同一件事时，要得到接上前次内容的说明。抽查一组重复追问，回复指出此前已说明的内容和当前仍缺的事项。假设重复追问时答非所问可能是因为回复没有带上这次对话前面的内容。验证办法是查看这些重复追问的会话，看回复有没有用到前文。
@@ -48,6 +60,14 @@ B_PERIOD 1-06 一页需求说明 写作 · 已掌握
 B_PERIOD_MASTERED true
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_B_SEMI_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_B_SEMI_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
 106_VARIANT 当事人重复追问时的说明
 TEST_VARIANT_B_SEMI_GOOD title=当事人重复追问时的说明
 B_SEMI 1-06 一页需求说明 写作 · 已掌握
@@ -60,8 +80,12 @@ B_COORD_GOOD 1-06 一页需求说明 写作 · 已掌握
 B_COORD_GOOD_MASTERED true
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+SKIP_ALREADY_SEEN 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
-TEST_VARIANT_A attempt=1 title=委托进度查询
+TEST_VARIANT_A attempt=2 title=委托进度查询
 A5 1-06 一页需求说明 写作 · 进行中
 A5_MASTERED false
 A_LEAK1 1-06 一页需求说明 写作 · 进行中
@@ -104,18 +128,30 @@ A_TWO 1-06 一页需求说明 写作 · 已掌握
 A_TWO_MASTERED true
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
-106_VARIANT 当事人重复追问时的说明
-A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
-103_READY 1-03 查谁在用导出 SQL · 已掌握
-106_FIRST_ENTRY MAIN
-106_VARIANT 当事人重复追问时的说明
-A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
-103_READY 1-03 查谁在用导出 SQL · 已掌握
-106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
 TEST_VARIANT_A_LAWYER_ONLY title=委托进度查询
 A_LAWYER_ONLY 1-06 一页需求说明 写作 · 已掌握
 A_LAWYER_ONLY_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
@@ -131,14 +167,30 @@ A_WHEN 1-06 一页需求说明 写作 · 已掌握
 A_WHEN_MASTERED true
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
 TEST_VARIANT_A_COMMA_GOOD title=委托进度查询
 A_COMMA_GOOD 1-06 一页需求说明 写作 · 已掌握
 A_COMMA_GOOD_MASTERED true
-103_READY 1-03 查谁在用导出 SQL · 已掌握
-106_FIRST_ENTRY MAIN
-106_VARIANT 当事人重复追问时的说明
-TEST_VARIANT_A_COORD_GOOD_SKIP 当事人重复追问时的说明
 103_READY 1-03 查谁在用导出 SQL · 已掌握
 106_FIRST_ENTRY MAIN
 106_VARIANT 委托进度查询
