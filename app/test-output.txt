@@ -1,6 +1,47 @@
 
 [1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/workspace/chengzhangyouxi-go5ktd6f/app[39m
 
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects four fields filled with aa
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22maccepts the placeholder examples shown in the UI
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22maccepts the curriculum acceptable direction
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects writing 加个导出按钮 as the requirement
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects 优化体验 as the completion standard
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B filled aa, 手机, 历史, xx is not completed
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B rejects export-context sentences padded with 手机 and 历史
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B rejects 支持在手机查看
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant A rejects keyword-only fields
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mprefers an unused variant
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mwhen both were used, picks the one used longer ago
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22ma new variant attempt starts with fresh hints, so hint 3 does not carry over
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mvariant mastery uses the same line: qualified variant answer passes, aa fails
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mreview variant B rejects padded keywords
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22m1-01 variant retry rejects the same padded keywords
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mqualified variant B rewrite still completes review
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mqualified variant A rewrite still masters the retry
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant B rejects 的时候 / 一下 keyword answers
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant B retry rejects 的时候 / 一下 keyword answers
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant B rejects repeated keyword answers with 时
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant B retry rejects repeated keyword answers with 时
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant A rejects 的时候 / 一下 keyword answers
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant A retry rejects 的时候 / 一下 keyword answers
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mspecified padded keywords stay rejected
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mqualified variant B rewrite still completes review and masters retry
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant B keywords plus 测试
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant B keywords plus 今天
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant A keywords plus 测试
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mqualified variant rewrites still pass
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mreview and retry reject variant B keywords plus 外面、问过、抽查
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mreview and retry reject variant A keywords plus 当事人交来、按名称、抽查
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mqualified variant rewrites still pass after the check-word fix
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mreview and retry reject variant B keywords plus check phrases
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mreview and retry reject variant A keywords plus check phrases
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mqualified variant rewrites still pass after phrase stuffing is rejected
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mreview and retry reject variant B keyword answer
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mreview and retry reject variant A keyword answers
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mpreviously qualified variant B still completes review and masters retry
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mtest qualified variant B and qualified variant A still pass
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 variant B goal fragments[2m > [22mreview and retry reject variant B goals that stop at 上次 or 问过
+ [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 variant B goal fragments[2m > [22mpreviously qualified variant B still passes after goal fragments are rejected
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mP-2 limitation must answer the question[2m > [22mrejects 今天天气不错 even when both evidence boxes quote it
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mP-2 limitation must answer the question[2m > [22maccepts the curriculum limitation explanation
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mP-2 limitation must answer the question[2m > [22mstill rejects a missing limitation
@@ -140,51 +181,6 @@
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mpurpose clause with unrelated words stuffed around it[2m > [22mstill accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mpurpose clause with unrelated words stuffed around it[2m > [22mstill accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
  [32m✓[39m tests/playtest-writing.test.ts[2m > [22mpurpose clause with unrelated words stuffed around it[2m > [22mstill accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects four fields filled with aa
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22maccepts the placeholder examples shown in the UI
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22maccepts the curriculum acceptable direction
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects writing 加个导出按钮 as the requirement
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB1 1-01 rewrite judgement[2m > [22mrejects 优化体验 as the completion standard
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B filled aa, 手机, 历史, xx is not completed
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B rejects export-context sentences padded with 手机 and 历史
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant B rejects 支持在手机查看
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 review variants[2m > [22mvariant A rejects keyword-only fields
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mprefers an unused variant
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mwhen both were used, picks the one used longer ago
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22ma new variant attempt starts with fresh hints, so hint 3 does not carry over
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB2 retry variants for 1-01[2m > [22mvariant mastery uses the same line: qualified variant answer passes, aa fails
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mreview variant B rejects padded keywords
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22m1-01 variant retry rejects the same padded keywords
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mqualified variant B rewrite still completes review
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 padded keywords[2m > [22mqualified variant A rewrite still masters the retry
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant B rejects 的时候 / 一下 keyword answers
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant B retry rejects 的时候 / 一下 keyword answers
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant B rejects repeated keyword answers with 时
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant B retry rejects repeated keyword answers with 时
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mreview variant A rejects 的时候 / 一下 keyword answers
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22m1-01 variant A retry rejects 的时候 / 一下 keyword answers
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mspecified padded keywords stay rejected
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers with 的时候、时、一下[2m > [22mqualified variant B rewrite still completes review and masters retry
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant B keywords plus 测试
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant B keywords plus 今天
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mreview and retry reject variant A keywords plus 测试
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keywords followed by unrelated words[2m > [22mqualified variant rewrites still pass
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mreview and retry reject variant B keywords plus 外面、问过、抽查
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mreview and retry reject variant A keywords plus 当事人交来、按名称、抽查
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check words appended to keywords[2m > [22mqualified variant rewrites still pass after the check-word fix
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mreview and retry reject variant B keywords plus check phrases
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mreview and retry reject variant A keywords plus check phrases
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 check phrases pasted into keywords[2m > [22mqualified variant rewrites still pass after phrase stuffing is rejected
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mreview and retry reject variant B keyword answer
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mreview and retry reject variant A keyword answers
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mpreviously qualified variant B still completes review and masters retry
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 keyword answers that still passed, and the qualified variant B that was rejected[2m > [22mtest qualified variant B and qualified variant A still pass
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 variant B goal fragments[2m > [22mreview and retry reject variant B goals that stop at 上次 or 问过
- [32m✓[39m tests/rewrite.test.ts[2m > [22mB4 variant B goal fragments[2m > [22mpreviously qualified variant B still passes after goal fragments are rejected
- [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mkeeps 1-01 pick rules
- [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mprefers unused variants then the older last-used one
- [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mstartLevelRetry resets hints and records used
- [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mslice content has two variants each and main level is unchanged for first entry
  [32m✓[39m tests/writing-contract.test.ts[2m > [22m写作判定契约：反例表[2m > [22mL1 局限说明 export_button：空文本既没回答能不能证明，也没说明限制
  [32m✓[39m tests/writing-contract.test.ts[2m > [22m写作判定契约：反例表[2m > [22mL2 局限说明 export_button：无关文本不是局限说明
  [32m✓[39m tests/writing-contract.test.ts[2m > [22m写作判定契约：反例表[2m > [22mL3 局限说明 export_button：回答了能不能证明，但没写出结果本身为什么不能这样证明
@@ -252,6 +248,12 @@
  [32m✓[39m tests/writing-contract.test.ts[2m > [22m写作判定契约：场景分句矩阵[2m > [22m正题场景也要写出谁和场景，只排题目词不算
  [32m✓[39m tests/sqlJudge.test.ts[2m > [22mSQL judge[2m > [22m1-03 reference passes and typical wrong solutions are rejected
  [32m✓[39m tests/sqlJudge.test.ts[2m > [22mSQL judge[2m > [22mD0-S2 uses hidden duplicate-user ask row so COUNT(*) wrong answer differs
+ [32m✓[39m tests/progress.test.ts[2m > [22mprogress export/import[2m > [22mround-trips export/import including drafts
+ [32m✓[39m tests/progress.test.ts[2m > [22mautosave then reload[2m > [22mkeeps unsubmitted draft after saveProgress and loadProgress
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mkeeps 1-01 pick rules
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mprefers unused variants then the older last-used one
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mstartLevelRetry resets hints and records used
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22mretry variant picking for 1-03/1-06/1-12[2m > [22mslice content has two variants each and main level is unchanged for first entry
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-03 retry variants: SQL + limitation[2m > [22mvariant A reference passes; typical wrong SQL rejected; good limitation masters
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-03 retry variants: SQL + limitation[2m > [22mvariant B reference passes; export_consult wrong rejected; download limitation masters
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-03 retry variants: SQL + limitation[2m > [22mvariant B rejects export-button-only limitation that ignores download claim support
@@ -268,34 +270,32 @@
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-06 retry variants: writing same mastery line[2m > [22mscene clauses split on any non Han/letter/digit char; dash, bar, bracket lists cannot master
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-06 retry variants: writing same mastery line[2m > [22mlisted 接待律师 joined by conjunction or 的 cannot master; coordinated subjects still can
  [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-06 retry variants: writing same mastery line[2m > [22mfollowup scene needs party repeating and a connected reply in one place
- [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-12 retry variants: python organize[2m > [22mvariant A reference passes; typical wrong rejected; empty row kept[33m 392[2mms[22m[39m
- [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-12 retry variants: python organize[2m > [22mvariant B reference passes; empty first row kept; wrong rejected[33m 341[2mms[22m[39m
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-12 retry variants: python organize[2m > [22mvariant A reference passes; typical wrong rejected; empty row kept[33m 335[2mms[22m[39m
+ [32m✓[39m tests/retry-variants.test.ts[2m > [22m1-12 retry variants: python organize[2m > [22mvariant B reference passes; empty first row kept; wrong rejected[33m 324[2mms[22m[39m
  [32m✓[39m tests/retry-variants.test.ts[2m > [22mhint3 mastery rule unchanged for retry start[2m > [22mstartRetryVariant for 1-01 still clears hint3
- [32m✓[39m tests/progress.test.ts[2m > [22mprogress export/import[2m > [22mround-trips export/import including drafts
- [32m✓[39m tests/progress.test.ts[2m > [22mautosave then reload[2m > [22mkeeps unsubmitted draft after saveProgress and loadProgress
  [32m✓[39m tests/review.test.ts[2m > [22mreview round[2m > [22mrejects the export-topic answer copied onto variant B
  [32m✓[39m tests/review.test.ts[2m > [22mreview round[2m > [22maccepts variant B when the phone history situation is written
  [32m✓[39m tests/review.test.ts[2m > [22mreview round[2m > [22maccepts variant A when materials are ordered
  [32m✓[39m tests/review.test.ts[2m > [22mreview round[2m > [22mrejects variant A when the answer is about phone history
  [32m✓[39m tests/writing.test.ts[2m > [22mwriting self-assessment evidence[2m > [22mrejects empty essay and 见正文
  [32m✓[39m tests/writing.test.ts[2m > [22mwriting self-assessment evidence[2m > [22mrequires evidence excerpt and average >= 4
- [32m✓[39m tests/pythonJudge.test.ts[2m > [22mPython judge[2m > [22m1-12 reference passes and two typical wrong solutions are rejected[33m 368[2mms[22m[39m
- [32m✓[39m tests/pythonJudge.test.ts[2m > [22mPython judge[2m > [22mD0-P2 reference passes and wrong solutions are rejected[33m 318[2mms[22m[39m
- [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mopens only 1-01 at start
- [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mdoes not let skipped levels unlock or count as complete
- [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mfollows 1-01 → 1-03 → 1-06 → 1-12
+ [32m✓[39m tests/pythonJudge.test.ts[2m > [22mPython judge[2m > [22m1-12 reference passes and two typical wrong solutions are rejected[33m 307[2mms[22m[39m
+ [32m✓[39m tests/pythonJudge.test.ts[2m > [22mPython judge[2m > [22mD0-P2 reference passes and wrong solutions are rejected[33m 326[2mms[22m[39m
  [32m✓[39m tests/evidence.test.ts[2m > [22mB3 evidence must be found in full[2m > [22mrejects evidence whose prefix is in the essay but whose tail is not
  [32m✓[39m tests/evidence.test.ts[2m > [22mB3 evidence must be found in full[2m > [22maccepts a full excerpt and a quoted full excerpt
  [32m✓[39m tests/evidence.test.ts[2m > [22mB3 evidence must be found in full[2m > [22mstill rejects 见正文
  [32m✓[39m tests/evidence.test.ts[2m > [22mB3 evidence must be found in full[2m > [22mfake prefix evidence blocks mastery for 1-06 rubric
- [32m✓[39m tests/firstDecision.test.ts[2m > [22mfirst meaningful decision[2m > [22m1-01 opens with three investigation actions and distinct materials
- [32m✓[39m tests/hints.test.ts[2m > [22mthree-level hints[2m > [22mblocks hints before first submit
- [32m✓[39m tests/hints.test.ts[2m > [22mthree-level hints[2m > [22munlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
+ [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mopens only 1-01 at start
+ [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mdoes not let skipped levels unlock or count as complete
+ [32m✓[39m tests/unlock.test.ts[2m > [22mslice unlock order[2m > [22mfollows 1-01 → 1-03 → 1-06 → 1-12
  [32m✓[39m tests/rubricScore.test.ts[2m > [22mdisplayed rubric score defaults[2m > [22muses 4 when draft score is unset
  [32m✓[39m tests/rubricScore.test.ts[2m > [22mdisplayed rubric score defaults[2m > [22mwriting mastery accepts unset scores as displayed 4 with evidence
+ [32m✓[39m tests/hints.test.ts[2m > [22mthree-level hints[2m > [22mblocks hints before first submit
+ [32m✓[39m tests/hints.test.ts[2m > [22mthree-level hints[2m > [22munlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
+ [32m✓[39m tests/firstDecision.test.ts[2m > [22mfirst meaningful decision[2m > [22m1-01 opens with three investigation actions and distinct materials
 
 [2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
 [2m      Tests [22m [1m[32m292 passed[39m[22m[90m (292)[39m
-[2m   Start at [22m 00:16:01
-[2m   Duration [22m 2.70s[2m (transform 393ms, setup 0ms, collect 887ms, tests 1.70s, environment 3ms, prepare 1.35s)[22m
+[2m   Start at [22m 00:19:56
+[2m   Duration [22m 2.49s[2m (transform 387ms, setup 0ms, collect 857ms, tests 1.53s, environment 3ms, prepare 1.32s)[22m
 

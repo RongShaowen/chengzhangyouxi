@@ -1,0 +1,23 @@
+SW_CONTROLLER true
+ONLINE_101 1-01 律所要个导出按钮 决策 · 已掌握
+ONLINE_103 1-03 查谁在用导出 SQL · 已掌握
+ONLINE_106 1-06 一页需求说明 写作 · 已掌握
+ONLINE_112_RESULT_PRESENT true
+ONLINE_112 1-12 用列表整理反馈 Python · 已掌握
+ONLINE_112_FEEDBACK ["对在哪 列表收齐，三类字段分开，空条目正确保留。 为什么 整理方式让事实、用户解释和我方推断可以分开看。 下次怎么做 后续分析时不要把推断当成已核对事实。"]
+CACHE_KEYS ["qinglan-stage1-v4"]
+CACHED_TOTAL 16
+CACHED_PYODIDE 5
+CACHED_SQLJS 4
+OFFLINE_RELOAD_RENDER true
+OFFLINE_101_NAV 1-01 律所要个导出按钮 决策 · 已掌握
+OFFLINE_103_NAV 1-03 查谁在用导出 SQL · 已掌握
+OFFLINE_106_NAV 1-06 一页需求说明 写作 · 已掌握
+OFFLINE_112_WRONG_RESULT_PRESENT true
+OFFLINE_112_WRONG 1-12 用列表整理反馈 Python · 已掌握
+OFFLINE_112_WRONG_FEEDBACK ["错在哪 返回结果不符合要求。得到：[] 为什么 请检查三类字段是否分开、空字符串是否保留且 missing 为真、推断是否误入 fact。 下次怎么做 按 kind 把原文只放进对应字段，空条目不要丢掉。"]
+OFFLINE_112_RESULT_PRESENT true
+OFFLINE_112 1-12 用列表整理反馈 Python · 已掌握
+OFFLINE_112_FEEDBACK ["对在哪 列表收齐，三类字段分开，空条目正确保留。 为什么 整理方式让事实、用户解释和我方推断可以分开看。 下次怎么做 后续分析时不要把推断当成已核对事实。"]
+OFFLINE_CONSOLE_ERRORS []
+CONSOLE_CLEAN yes

@@ -2,6 +2,18 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-16 00:30 — 全切片断网复核、构建产物移出版本库、本次备份
+
+- 备份：`/workspace/github-sync-backups/chengzhangyouxi/backup-20261216-001812.tar.gz`（改动前工作区，排除 `node_modules` 与 `app/dist`，约 17MB）。
+- 新增 `app/scripts/browser-offline-all-levels.mjs` 及输出 `app/browser-offline-all-levels-output.txt`：
+  - 在线依次掌握 1-01 → 1-03 → 1-06 → 1-12（1-12 首次运行时拉取 Pyodide 并写入运行时缓存）。
+  - 断网刷新后重新进入 1-12，先交错误代码 `result = []`，得到反馈「返回结果不符合要求。得到：[]」；再交参考解，得到「列表收齐，三类字段分开，空条目正确保留」。这证明断网下 Pyodide 仍在本机运行并判题，不是读取上次的旧反馈。
+  - 缓存共 16 条，其中 `/pyodide/` 5 条、`/sqljs/` 4 条；全程控制台零报错。
+- 版本库：新增 `.gitignore`（`app/node_modules/`、`app/dist/`），并用 `git rm -r --cached app/dist` 把之前自动存档带进来的构建产物移出版本库（本机文件保留，预览仍可用）。这与 README「本库不包含 `node_modules/`、`dist/`」一致。
+- 文档：README「最近一次更新」补本次内容；本文件记录本次改动。
+- 验证：`npx vitest run` 14 个文件、292 项通过；`npm run build` 通过；全切片断网复核通过（证据见 `app/browser-offline-all-levels-output.txt`）。
+- 状态仍是待复核，不要称为阶段 1 完成。未部署公网。
+
 ## 2026-12-16 00:25 — `writing.ts` 改为结构化判定项 + 可枚举反例（判定行为不变）
 
 - 背景：1-03 局限说明和 1-06 作文的判定此前靠一轮轮追加正则与拒绝名单修边界，规则散在条件链里，新增要求只能继续往正则里塞短语。

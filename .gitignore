@@ -1,0 +1,3 @@
+# 构建产物与依赖不入库（见 README「本库不包含」）
+app/node_modules/
+app/dist/
