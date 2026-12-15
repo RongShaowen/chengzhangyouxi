@@ -1,0 +1,20 @@
+FIRST_LOAD_TITLE 清澜科技 · AI 产品经理成长（阶段 1 切片）
+FIRST_LOAD_HAS_101 true
+HTTP_4XX []
+CONSOLE_ERRORS_FIRST_LOAD []
+CACHE_KEYS ["qinglan-stage1-v4"]
+CACHED_ASSET_JS true
+CACHED_ASSET_CSS true
+CACHED_FAVICON true
+CACHED_COUNT 11
+OFFLINE_RENDER true
+OFFLINE_101 1-01 律所要个导出按钮 决策 · 已掌握
+OFFLINE_101_FEEDBACK ["对在哪 改写对上了 1.A.1：谁、场景、要完成什么、怎样算完成。 为什么 可检查的需求才能验收，而不是“体验更好”。 下次怎么做 提交时再核对四项是否齐全，并标出仍未验证的假设。 人物反应：乔麦觉得要多问一句，但能拿去回复律所。"]
+OFFLINE_103_UNLOCKED true
+OFFLINE_103_NAV 1-03 查谁在用导出 SQL · 已掌握
+OFFLINE_103_MASTERED true
+OFFLINE_103_SQL_RAN true
+OFFLINE_103_FEEDBACK "对在哪 查询正确，局限说明也回答了这个结果不能证明所有律所都要一个导出按钮，并说明了范围或律所数量。 为什么 结果回答了谁在用，说明也指出了不能证明全体律所都要该按钮。 下次怎么做 后面做决定时不要把点击当成全体需求。"
+HTTP_4XX_ALL []
+CONSOLE_ERRORS_ALL []
+CONSOLE_CLEAN yes

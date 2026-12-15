@@ -73,6 +73,8 @@ npm test
 
 ## 最近一次更新
 
+- 2026-12-16 00:20（Asia/Shanghai）：修复两处实测缺口。`app/index.html` 补 favicon 链接，消除每次打开都有的 `favicon.ico` 404 控制台报错（E4 相关）；`app/public/sw.js` 缓存版本升到 `qinglan-stage1-v4`，安装时把 `index.html` 引用的带哈希入口脚本和样式一并缓存，离线导航回退到缓存页，修掉「首次打开后断网刷新白屏」（E3 相关）。新增浏览器核对脚本 `app/scripts/browser-offline-console.mjs` 与输出 `app/browser-offline-console-output.txt`；验证结果为零控制台报错，断网刷新可起页，断网下 1-01、1-03（含 sql.js 判题）可正常走通。`npx vitest run` 13 个文件、227 项通过，`npx vite build` 通过。Pyodide（1-12）未预缓存，需先在线跑过一次再断网。本次未做专家评审和试玩复核，状态仍是待复核。不要称为阶段 1 完成。未部署公网，未提交、未推送。
+
 - 2026-12-15 19:42（Asia/Shanghai）：同步源目录中 followup-role 的复核记录。更新 `DECISIONS.md`、`STATUS.md`、`app/STAGE1-NOTES.md`，新增制作人复核、专家复核请求和试玩复核交接（`handoffs/stage1-producer-review-followup-role.md`、`handoffs/stage1-expert-recheck-followup-role.md`、`handoffs/stage1-playtest-recheck-followup-role.md`）、专家复核记录 `reviews/stage1-expert-recheck-followup-role.md`（第 1 至第 5 项通过），以及 `app/regression-followup-role/` 下 12 份回归日志。源码和测试本次没有变化。本次只是同步，未做复核。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
 
 - 2026-12-15 19:28（Asia/Shanghai）：同步源目录中重新生成的 5 份浏览器核对输出：`app/browser-fix-retry-variant-followup-role-output.txt`（上一版末尾为 `PASS false`，这一版中专家点名的五句和邻近写法均未判为掌握，末尾为 `PASS true`）、`app/browser-fix-retry-variant-followup-scene-output.txt`、`app/browser-fix-retry-variant-scene-span-output.txt`、`app/browser-fix-retry-variant-writing-output.txt`、`app/browser-retry-variants-output.txt`。源码和测试本次没有变化。本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。

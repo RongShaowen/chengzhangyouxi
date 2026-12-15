@@ -2,6 +2,22 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-16 00:20 — 修复断网重开白屏与 favicon 404（E3、E4 相关的两个实测缺口）
+
+- 起因：按验收清单 E3（缓存过的关卡断网可玩）和 E4（控制台零报错）实测当前构建，发现两处缺陷。此前 `STATUS.md` 只写「断网后完整走通未验证」，没有具体结论。
+- 实测证据（修复前，生产构建 `dist/assets/index-B_-kS4Qc.js`，本机 `http://127.0.0.1:5173/`）：
+  - 首次打开后断网刷新：页面空白，`body` 无文本。原因是 Service Worker 首次加载时还没接管页面，带哈希的 `assets/index-*.js`、`assets/index-*.css` 没有进入缓存，`PRECACHE` 里也没有它们。
+  - 每次打开都有一条控制台报错：`Failed to load resource: 404`，URL 为 `favicon.ico`（`index.html` 没有声明图标）。
+- 改动：
+  - `app/index.html`：增加 `<link rel="icon" type="image/png" href="./icons/icon-192.png" />`，消除 favicon 404。
+  - `app/public/sw.js`：缓存版本由 `qinglan-stage1-v3` 升为 `qinglan-stage1-v4`；安装时先缓存原有 `PRECACHE`，再读一次 `index.html`，把其中引用的本地 `.js/.css/.png/...`（即带哈希的入口脚本和样式）一并写入缓存；离线时导航请求回退到缓存的 `index.html`，不再直接返回空页面。
+- 验证：
+  - `npx vitest run`：13 个文件、227 项通过（源码与测试未改，结果与修复前一致）。
+  - `npx vite build`：通过，产物 `dist/assets/index-B_-kS4Qc.js`（147.10 kB）。`dist/index.html` 已含图标链接。
+  - 新增浏览器核对脚本 `app/scripts/browser-offline-console.mjs` 及输出 `app/browser-offline-console-output.txt`：首次在线打开零控制台报错、零 4xx；`qinglan-stage1-v4` 缓存 11 条，含入口 JS、CSS 和图标；断网刷新页面正常起（`OFFLINE_RENDER true`）；断网状态下 1-01 改写判为已掌握、1-03 解锁，`sql.js` 仍在本地运行并给出「查询正确」反馈，1-03 已掌握。
+  - 仍未验证：Pyodide 的 14MB 运行时没有预缓存，1-12 首次断网打开不可用，需先在线跑过一次（运行时缓存）后再断网；WCAG 2.2 AA、LCP/INP/CLS 仍未测。
+- 本次是工程修复，未做专家评审和试玩复核，状态仍是待复核。不要称为阶段 1 完成。未部署公网。未提交、未推送。
+
 ## 2026-12-15 19:42 — 同步 followup-role 的复核记录、交接和回归日志
 
 - 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-194212/`（副本在 afd5060 时的完整内容，含 .git，258 个已跟踪文件逐一比对一致）。
