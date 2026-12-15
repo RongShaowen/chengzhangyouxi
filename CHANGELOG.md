@@ -2,6 +2,18 @@
 
 时间均为 Asia/Shanghai（UTC+8）。
 
+## 2026-12-15 19:15 — 同步 followup 场景判定的修复、测试和浏览器核对
+
+- 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-191525/`（副本在 8b8162b 时的完整内容，含 .git，256 个文件逐一核对一致）。
+- 先执行 `git pull --ff-only`：已是最新。
+- 从源目录 `/project` 同步（排除 node_modules、dist、密钥、.env、png/webp 截图；`app/public/icons/` 保留）：
+  - 更新 `app/src/engine/writing.ts`：针对专家打回的 scene-span 第 1 项（退回交接 `handoffs/stage1-fix-retry-variant-followup-role.md`），变体 B 的 followup 场景改为要求「当事人重复追问」和「接待律师要得到或给出接上前面说明的回复」写在同一处（同一分句或相邻分句连在一起）；只写「接待律师在当事人」「面对当事人」「要回复」「要说明」不算场景。
+  - 更新 `app/tests/retry-variants.test.ts`：新增用例「followup scene needs party repeating and a connected reply in one place」，覆盖专家点名的五句和邻近写法。
+  - 更新 `app/test-output.txt`：记录 13 个测试文件、227 项通过。
+  - 新增 `app/scripts/browser-fix-retry-variant-followup-role.mjs` 和 `app/browser-fix-retry-variant-followup-role-output.txt`：浏览器核对脚本及其输出。该输出末尾为 `PASS false`，其中 EXPECT 期望 A5、B1–B4 为 false，GOT 记录为 true。
+- 更新 `README.md` 的「最近一次更新」。
+- 本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署。
+
 ## 2026-12-15 19:08 — 记录专家打回 scene-span 第 1 项，并加入退回交接
 
 - 改动前备份：`/workspace/github-sync-backups/chengzhangyouxi/20261215-190721/`（副本在 e6451ae 时的完整内容，含 .git）。

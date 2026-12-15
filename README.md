@@ -73,4 +73,4 @@ npm test
 
 ## 最近一次更新
 
-- 2026-12-15 19:08（Asia/Shanghai）：专家复核打回阶段 1 scene-span 第 1 项，制作人独立核对后确认成立。新增退回交接 `handoffs/stage1-fix-retry-variant-followup-role.md` 和专家复核记录 `reviews/stage1-expert-recheck-scene-span.md`，并更新 `STATUS.md`、`DECISIONS.md`。B4 这次通过。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。
+- 2026-12-15 19:15（Asia/Shanghai）：同步源目录中针对专家打回 scene-span 第 1 项的修复。更新 `app/src/engine/writing.ts`（followup 场景要求「当事人重复追问」和「接待律师要得到或给出接上前面说明的回复」写在同一处）、`app/tests/retry-variants.test.ts` 和 `app/test-output.txt`（227 项通过），新增浏览器核对脚本 `app/scripts/browser-fix-retry-variant-followup-role.mjs` 及其输出 `app/browser-fix-retry-variant-followup-role-output.txt`（输出末尾为 `PASS false`）。本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。

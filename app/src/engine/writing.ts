@@ -285,12 +285,37 @@ function essayCoversFollowup(t: string, problems: string[]): string[] {
   const who = /律师|接待|助理|当事人/.test(t);
   const sceneBody = essaySceneBody(t);
   const clauses = essaySceneClauses(sceneBody);
-  // 当事人重复追问可在一个分句；接待律师要得到什么、或接待律师面对/在当事人，必须写在同一个分句里。
-  const partyRepeats = clauses.some((c) => /当事人.{0,24}(重复追问|反复追问|反复问|重复问)/.test(c));
-  const lawyerInScene = clauses.some((c) =>
-    clauseHasLinkedLawyer(c, /(要|想|得).{0,36}(得到|接上|给出|说明|回复)/, 48)
-    || clauseHasLinkedLawyer(c, /(面对|在).{0,36}当事人/, 24));
-  const scene = partyRepeats && lawyerInScene;
+  // 同一处：同一个分句，或相邻分句把「当事人重复追问」和「接待律师要得到或给出接上前面说明的回复」连在一起。
+  // 只写「接待律师在当事人」「面对当事人」「要回复」「要说明」，即使别处有「当事人重复追问」，也不算场景。
+  // 不要求出现「同一位」。
+  const partyRepeats = (c: string) => /当事人.{0,24}(重复追问|反复追问|反复问|重复问)/.test(c);
+  const connectedPrior = "(?:(?:接上|带上|用上|衔接|延续|承接).{0,16}(?:前次|前面|此前|前文|之前|上次|先前)|(?:此前|前面|前次|上次|先前).{0,6}(?:已|已经).{0,4}(?:说明|答过|回答))";
+  const lawyerConnected = (c: string) =>
+    clauseHasLinkedLawyer(
+      c,
+      new RegExp("(?:要|想|得|需要).{0,24}(?:得到|给出|接上|带上|说明|回复|提供|拿到).{0,28}" + connectedPrior),
+      48,
+    )
+    || clauseHasLinkedLawyer(
+      c,
+      new RegExp("(?:要|想|得|需要).{0,16}(?:接上|带上|衔接|延续|承接).{0,16}(?:前次|前面|此前|前文|之前|上次|先前)"),
+      40,
+    );
+  const lawyerWithPartyRepeat = (c: string) =>
+    partyRepeats(c) && clauseHasLinkedLawyer(c, /当事人.{0,24}(?:重复追问|反复追问|反复问|重复问)/, 36);
+  const outcomeContinues = (c: string) =>
+    /^(?:要|想|得|需要)/.test(c)
+    && new RegExp(connectedPrior).test(c)
+    && !/(?:接待律师|律师|助理)/.test(c);
+  let scene = clauses.some((c) => partyRepeats(c) && lawyerConnected(c));
+  for (let i = 0; i + 1 < clauses.length && !scene; i++) {
+    const a = clauses[i];
+    const b = clauses[i + 1];
+    if (partyRepeats(a) && lawyerConnected(b)) scene = true;
+    if (lawyerConnected(a) && partyRepeats(b)) scene = true;
+    if (lawyerWithPartyRepeat(a) && outcomeContinues(b)) scene = true;
+    if (outcomeContinues(a) && lawyerWithPartyRepeat(b)) scene = true;
+  }
   if (!who || !scene) problems.push("作文没有写出谁和场景");
   // 完成标准只看假设之前：回复要指出此前已说明的「什么」或仍缺的「什么」，不能截到「此前」「还缺」。
   const beforeAssumption = t.split(/假设|未验证/)[0];

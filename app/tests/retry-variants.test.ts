@@ -514,6 +514,87 @@ describe("1-06 retry variants: writing same mastery line", () => {
       expect(essayMastery(essay, "followup").mastered).toBe(true);
     }
   });
+
+  it("followup scene needs party repeating and a connected reply in one place", () => {
+    const tailB =
+      "抽查一组重复追问，回复指出此前已说明的内容和当前仍缺的事项。假设重复追问时答非所问可能是因为回复没有带上这次对话前面的内容。验证办法是查看这些重复追问的会话，看回复有没有用到前文。";
+    const named = [
+      "当事人重复追问。接待律师在当事人。",
+      "当事人重复追问，接待律师在当事人。",
+      "当事人重复追问。接待律师面对当事人。",
+      "当事人重复追问。接待律师要回复。",
+      "当事人重复追问。接待律师要说明。",
+    ];
+    for (const head of named) {
+      const essay = head + tailB;
+      expect(essayCoversRequirement(essay, "followup")).toContain("作文没有写出谁和场景");
+      expect(essayMastery(essay, "followup").mastered).toBe(false);
+    }
+    // 邻近写法：换分隔、换语序、把不完整的接待律师分句写进同一句，仍不能靠别处的「重复追问」拼成场景
+    const neighbors = [
+      "当事人重复追问；接待律师在当事人。",
+      "当事人重复追问、接待律师面对当事人。",
+      "当事人重复追问 接待律师要回复。",
+      "当事人重复追问/接待律师/要说明。",
+      "当事人重复追问——接待律师要回复。",
+      "当事人重复追问和接待律师在当事人。",
+      "当事人重复追问和接待律师要回复。",
+      "当事人重复追问以及接待律师要说明。",
+      "接待律师在当事人。当事人重复追问。",
+      "接待律师要说明。当事人重复追问。",
+      "当事人重复追问。接待律师要得到回复。",
+      "当事人重复追问。接待律师要给出说明。",
+      "当事人重复追问。接待律师要得到说明。",
+      "当事人重复追问时，接待律师要给出说明。",
+      "接待律师在当事人重复追问时，要回复。",
+      "接待律师在当事人重复追问时。",
+      "接待律师面对当事人重复追问时。",
+      "当事人重复追问。接待律师在当事人重复追问。",
+      "当事人重复追问。接待律师面对当事人重复追问。",
+      "当事人重复追问，接待律师要说明。",
+      "当事人重复追问；接待律师要回复。",
+    ];
+    for (const head of neighbors) {
+      const essay = head + tailB;
+      expect(essayCoversRequirement(essay, "followup")).toContain("作文没有写出谁和场景");
+      expect(essayMastery(essay, "followup").mastered).toBe(false);
+    }
+
+    const goods = [
+      followupGood,
+      "当事人重复追问同一件事时，接待律师要得到接上前次内容的说明。" + tailB,
+      "当事人重复追问和接待律师要得到接上前次内容的说明。" + tailB,
+      "同一位当事人重复追问同一件事时，接待律师要得到接上前面说明的回复。" + tailB,
+      "接待律师面对同一位当事人重复追问同一件事时，要得到接上前次内容的说明。" + tailB,
+      "接待律师在当事人重复追问同一件事时，要给出接上前次内容的说明。" + tailB,
+      "当事人重复追问。接待律师要得到接上前次内容的说明。" + tailB,
+      "当事人重复追问；接待律师要得到接上前次内容的说明。" + tailB,
+      "当事人重复追问，接待律师要得到接上前次内容的说明。" + tailB,
+      "接待律师要得到接上前次内容的说明。当事人重复追问。" + tailB,
+      "当事人重复追问。接待律师要得到接上前文的回复。" + tailB,
+      "接待律师面对当事人重复追问时，要得到接上前次内容的说明。" + tailB,
+      "当事人重复追问同一件事时，接待律师和助理要得到接上前次内容的说明。" + tailB,
+    ];
+    for (const essay of goods) {
+      expect(essayCoversRequirement(essay, "followup")).toEqual([]);
+      expect(essayMastery(essay, "followup").mastered).toBe(true);
+    }
+
+    expect(essayMastery(progressGood, "progress").mastered).toBe(true);
+    expect(essayCoversRequirement(exportGood)).toEqual([]);
+    expect(essayCoversRequirement(exportGood, "followup").length).toBeGreaterThan(0);
+    expect(essayCoversRequirement(exportGood, "progress").length).toBeGreaterThan(0);
+    expect(
+      essayCoversRequirement(
+        "接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果",
+      ).length,
+    ).toBe(0);
+    expect(
+      essayCoversRequirement(
+        "接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法查看天气不错检索结果",
+      ).length,
+    ).toBeGreaterThan(0);
+  });
 });
 
 describe("1-12 retry variants: python organize", () => {

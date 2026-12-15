@@ -5,49 +5,6 @@
  ✓ tests/review.test.ts > review round > accepts variant B when the phone history situation is written
  ✓ tests/review.test.ts > review round > accepts variant A when materials are ordered
  ✓ tests/review.test.ts > review round > rejects variant A when the answer is about phone history
- ✓ tests/progress.test.ts > progress export/import > round-trips export/import including drafts
- ✓ tests/progress.test.ts > autosave then reload > keeps unsubmitted draft after saveProgress and loadProgress
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects four fields filled with aa
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the placeholder examples shown in the UI
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the curriculum acceptable direction
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects writing 加个导出按钮 as the requirement
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects 优化体验 as the completion standard
- ✓ tests/rewrite.test.ts > B4 review variants > variant B filled aa, 手机, 历史, xx is not completed
- ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects export-context sentences padded with 手机 and 历史
- ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects 支持在手机查看
- ✓ tests/rewrite.test.ts > B4 review variants > variant A rejects keyword-only fields
- ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > prefers an unused variant
- ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > when both were used, picks the one used longer ago
- ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > a new variant attempt starts with fresh hints, so hint 3 does not carry over
- ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > variant mastery uses the same line: qualified variant answer passes, aa fails
- ✓ tests/rewrite.test.ts > B4 padded keywords > review variant B rejects padded keywords
- ✓ tests/rewrite.test.ts > B4 padded keywords > 1-01 variant retry rejects the same padded keywords
- ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant B rewrite still completes review
- ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant A rewrite still masters the retry
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects 的时候 / 一下 keyword answers
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects 的时候 / 一下 keyword answers
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects repeated keyword answers with 时
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects repeated keyword answers with 时
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant A rejects 的时候 / 一下 keyword answers
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant A retry rejects 的时候 / 一下 keyword answers
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > specified padded keywords stay rejected
- ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > qualified variant B rewrite still completes review and masters retry
- ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 测试
- ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 今天
- ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant A keywords plus 测试
- ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > qualified variant rewrites still pass
- ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant B keywords plus 外面、问过、抽查
- ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant A keywords plus 当事人交来、按名称、抽查
- ✓ tests/rewrite.test.ts > B4 check words appended to keywords > qualified variant rewrites still pass after the check-word fix
- ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant B keywords plus check phrases
- ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant A keywords plus check phrases
- ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > qualified variant rewrites still pass after phrase stuffing is rejected
- ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant B keyword answer
- ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant A keyword answers
- ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > previously qualified variant B still completes review and masters retry
- ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > test qualified variant B and qualified variant A still pass
- ✓ tests/rewrite.test.ts > B4 variant B goal fragments > review and retry reject variant B goals that stop at 上次 or 问过
- ✓ tests/rewrite.test.ts > B4 variant B goal fragments > previously qualified variant B still passes after goal fragments are rejected
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > rejects 今天天气不错 even when both evidence boxes quote it
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > accepts the curriculum limitation explanation
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > still rejects a missing limitation
@@ -187,19 +144,62 @@
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects four fields filled with aa
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the placeholder examples shown in the UI
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the curriculum acceptable direction
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects writing 加个导出按钮 as the requirement
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects 优化体验 as the completion standard
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B filled aa, 手机, 历史, xx is not completed
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects export-context sentences padded with 手机 and 历史
+ ✓ tests/rewrite.test.ts > B4 review variants > variant B rejects 支持在手机查看
+ ✓ tests/rewrite.test.ts > B4 review variants > variant A rejects keyword-only fields
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > prefers an unused variant
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > when both were used, picks the one used longer ago
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > a new variant attempt starts with fresh hints, so hint 3 does not carry over
+ ✓ tests/rewrite.test.ts > B2 retry variants for 1-01 > variant mastery uses the same line: qualified variant answer passes, aa fails
+ ✓ tests/rewrite.test.ts > B4 padded keywords > review variant B rejects padded keywords
+ ✓ tests/rewrite.test.ts > B4 padded keywords > 1-01 variant retry rejects the same padded keywords
+ ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant B rewrite still completes review
+ ✓ tests/rewrite.test.ts > B4 padded keywords > qualified variant A rewrite still masters the retry
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant B rejects repeated keyword answers with 时
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant B retry rejects repeated keyword answers with 时
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > review variant A rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > 1-01 variant A retry rejects 的时候 / 一下 keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > specified padded keywords stay rejected
+ ✓ tests/rewrite.test.ts > B4 keyword answers with 的时候、时、一下 > qualified variant B rewrite still completes review and masters retry
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 测试
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant B keywords plus 今天
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > review and retry reject variant A keywords plus 测试
+ ✓ tests/rewrite.test.ts > B4 keywords followed by unrelated words > qualified variant rewrites still pass
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant B keywords plus 外面、问过、抽查
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > review and retry reject variant A keywords plus 当事人交来、按名称、抽查
+ ✓ tests/rewrite.test.ts > B4 check words appended to keywords > qualified variant rewrites still pass after the check-word fix
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant B keywords plus check phrases
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > review and retry reject variant A keywords plus check phrases
+ ✓ tests/rewrite.test.ts > B4 check phrases pasted into keywords > qualified variant rewrites still pass after phrase stuffing is rejected
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant B keyword answer
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > review and retry reject variant A keyword answers
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > previously qualified variant B still completes review and masters retry
+ ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > test qualified variant B and qualified variant A still pass
+ ✓ tests/rewrite.test.ts > B4 variant B goal fragments > review and retry reject variant B goals that stop at 上次 or 问过
+ ✓ tests/rewrite.test.ts > B4 variant B goal fragments > previously qualified variant B still passes after goal fragments are rejected
+ ✓ tests/progress.test.ts > progress export/import > round-trips export/import including drafts
+ ✓ tests/progress.test.ts > autosave then reload > keeps unsubmitted draft after saveProgress and loadProgress
  ✓ tests/sqlJudge.test.ts > SQL judge > 1-03 reference passes and typical wrong solutions are rejected
  ✓ tests/sqlJudge.test.ts > SQL judge > D0-S2 uses hidden duplicate-user ask row so COUNT(*) wrong answer differs
  ✓ tests/pythonJudge.test.ts > Python judge > 1-12 reference passes and two typical wrong solutions are rejected
  ✓ tests/pythonJudge.test.ts > Python judge > D0-P2 reference passes and wrong solutions are rejected
+ ✓ tests/writing.test.ts > writing self-assessment evidence > rejects empty essay and 见正文
+ ✓ tests/writing.test.ts > writing self-assessment evidence > requires evidence excerpt and average >= 4
+ ✓ tests/unlock.test.ts > slice unlock order > opens only 1-01 at start
+ ✓ tests/unlock.test.ts > slice unlock order > does not let skipped levels unlock or count as complete
+ ✓ tests/unlock.test.ts > slice unlock order > follows 1-01 → 1-03 → 1-06 → 1-12
  ✓ tests/evidence.test.ts > B3 evidence must be found in full > rejects evidence whose prefix is in the essay but whose tail is not
  ✓ tests/evidence.test.ts > B3 evidence must be found in full > accepts a full excerpt and a quoted full excerpt
  ✓ tests/evidence.test.ts > B3 evidence must be found in full > still rejects 见正文
  ✓ tests/evidence.test.ts > B3 evidence must be found in full > fake prefix evidence blocks mastery for 1-06 rubric
- ✓ tests/unlock.test.ts > slice unlock order > opens only 1-01 at start
- ✓ tests/unlock.test.ts > slice unlock order > does not let skipped levels unlock or count as complete
- ✓ tests/unlock.test.ts > slice unlock order > follows 1-01 → 1-03 → 1-06 → 1-12
- ✓ tests/writing.test.ts > writing self-assessment evidence > rejects empty essay and 见正文
- ✓ tests/writing.test.ts > writing self-assessment evidence > requires evidence excerpt and average >= 4
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > keeps 1-01 pick rules
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > prefers unused variants then the older last-used one
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > startLevelRetry resets hints and records used
@@ -219,19 +219,18 @@
  ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene is judged by clause; comma, space, slash lists cannot master
  ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > scene clauses split on any non Han/letter/digit char; dash, bar, bracket lists cannot master
  ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > listed 接待律师 joined by conjunction or 的 cannot master; coordinated subjects still can
+ ✓ tests/retry-variants.test.ts > 1-06 retry variants: writing same mastery line > followup scene needs party repeating and a connected reply in one place
  ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant A reference passes; typical wrong rejected; empty row kept
  ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant B reference passes; empty first row kept; wrong rejected
  ✓ tests/retry-variants.test.ts > hint3 mastery rule unchanged for retry start > startRetryVariant for 1-01 still clears hint3
- ✓ tests/hints.test.ts > three-level hints > blocks hints before first submit
- ✓ tests/hints.test.ts > three-level hints > unlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
  ✓ tests/rubricScore.test.ts > displayed rubric score defaults > uses 4 when draft score is unset
  ✓ tests/rubricScore.test.ts > displayed rubric score defaults > writing mastery accepts unset scores as displayed 4 with evidence
+ ✓ tests/hints.test.ts > three-level hints > blocks hints before first submit
+ ✓ tests/hints.test.ts > three-level hints > unlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
  ✓ tests/firstDecision.test.ts > first meaningful decision > 1-01 opens with three investigation actions and distinct materials
 
  Test Files  13 passed (13)
-      Tests  226 passed (226)
-   Start at  18:34:45
-   Duration  755ms (transform 538ms, setup 0ms, collect 1.08s, tests 544ms, environment 2ms, prepare 864ms)
-
- 755ms (transform 538ms, setup 0ms, collect 1.08s, tests 544ms, environment 2ms, prepare 864ms)
+      Tests  227 passed (227)
+   Start at  19:09:36
+   Duration  734ms (transform 568ms, setup 0ms, collect 1.09s, tests 514ms, environment 2ms, prepare 851ms)
 
