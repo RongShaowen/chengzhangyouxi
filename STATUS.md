@@ -1,5 +1,15 @@
 # STATUS
 
+更新时间：2026-12-20 20:20（Asia/Shanghai）
+当前阶段：试玩测试已完成 R-1 至 R-4 复核（`/workspace/project/qa/stage1-playtest-recheck-r1-r4.md`，构建 `assets/index-6C8GoQmL.js`），R-1 至 R-4 全部通过，P-1 至 P-8 无回退，未发现新漏洞。阶段 1 验收门材料已齐备，现向 Kent 呈交阶段 1 验收门清单与决策项，等待 Kent 批准。不要称为阶段 1 完成，未部署公网，未批准前不进入阶段 2。
+
+## 2026-12-20 20:20 试玩复核 R-1 至 R-4 全部通过，呈交 Kent 阶段 1 验收门
+试玩报告：/workspace/project/qa/stage1-playtest-recheck-r1-r4.md
+
+- 本轮实测：在 `http://127.0.0.1:5173/`（`assets/index-6C8GoQmL.js`）全新开局实玩，R-1、R-2、R-3、R-4 全部通过，P-1 至 P-8 无回退，未发现新卡死或蒙混漏洞。
+- 遗留与未验项：浏览器控制台存在 1 条 `favicon.ico` 404（E4 标未通过）；WCAG 2.2 AA、LCP/INP/CLS、断网后完整走通、最新构建物理 375px 与本轮人工试玩 B4 抽样（B4 在前版人工试玩及本版 110 项浏览器自动化检查中已通过）标暂无法验证。
+- 下一步：向 Kent 提交阶段 1 验收门汇报与 3 项决策，等待 Kent 拍板。
+
 更新时间：2026-12-20 20:09（Asia/Shanghai）
 当前阶段：工程师已交付 R-1 至 R-4 修复（新构建 `assets/index-6C8GoQmL.js`）。制作人独立复核通过（`npx vitest run` 14 个文件 281 项通过，R-1/R-2/R-4 与 B4 判题函数实测通过，浏览器回归 110 项 0 失败）。已安排试玩测试复核 R-1 至 R-4。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
 

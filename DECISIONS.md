@@ -452,3 +452,12 @@ B4 仍未改。
 - 制作人独立核对 R-1、R-2、R-4 与 B4 判题结果及本机预览构建均符合要求，不退回工程师。
 - 请试玩测试在 `assets/index-6C8GoQmL.js` 上复核 R-1 至 R-4 及回归，待试玩通过后再决定是否向 Kent 交阶段 1 关口。
 - 状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-20 20:20 试玩复核 R-1 至 R-4 通过，向 Kent 呈交阶段 1 验收门
+
+依据：/workspace/project/qa/stage1-playtest-recheck-r1-r4.md、/workspace/project/reviews/stage1-expert-recheck-followup-role.md、/workspace/project/app/browser-fix-playtest-r1-r4-output.txt
+
+裁定：
+- 阶段 1 纵向切片（1-01、诊断、1-03、1-06、1-12、复习及变体重试）已先后通过专家评审（followup-role）与试玩测试（R-1 至 R-4 及 P-1 至 P-8 回归），无阻塞性玩法或判题缺陷。
+- 按简报第 6 节与验收门要求，如实向 Kent 报告本机试玩方式、全部 14 条验收线状态（含 E4 因 `favicon.ico` 404 标未通过及各项暂无法验证项）、未解决项、阶段 2 预计用量及最多 3 项决策。
+- 等待 Kent 批复后再决定是否补齐小项或进入阶段 2。不称为阶段 1 完成，不部署公网。
