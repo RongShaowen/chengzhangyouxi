@@ -12,7 +12,7 @@ describe("B1 1-01 rewrite judgement", () => {
     expect(judgeRewrite("main", aa).ok).toBe(false);
   });
 
-  it("accepts the placeholder examples shown in the UI", () => {
+  it("R-2: the old placeholder examples used to pass, which is why they were removed from the UI", () => {
     const r = judgeRewrite("main", {
       who: "例如：律所接待律师",
       situation: "例如：要把上周咨询记录交给主办律师核对时",

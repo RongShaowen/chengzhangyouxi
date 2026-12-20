@@ -73,8 +73,5 @@ npm test
 
 ## 最近一次更新
 
-- 2026-12-15 19:42（Asia/Shanghai）：同步源目录中 followup-role 的复核记录。更新 `DECISIONS.md`、`STATUS.md`、`app/STAGE1-NOTES.md`，新增制作人复核、专家复核请求和试玩复核交接（`handoffs/stage1-producer-review-followup-role.md`、`handoffs/stage1-expert-recheck-followup-role.md`、`handoffs/stage1-playtest-recheck-followup-role.md`）、专家复核记录 `reviews/stage1-expert-recheck-followup-role.md`（第 1 至第 5 项通过），以及 `app/regression-followup-role/` 下 12 份回归日志。源码和测试本次没有变化。本次只是同步，未做复核。状态仍是待复核。不要称为阶段 1 完成。未部署公网。
-
-- 2026-12-15 19:28（Asia/Shanghai）：同步源目录中重新生成的 5 份浏览器核对输出：`app/browser-fix-retry-variant-followup-role-output.txt`（上一版末尾为 `PASS false`，这一版中专家点名的五句和邻近写法均未判为掌握，末尾为 `PASS true`）、`app/browser-fix-retry-variant-followup-scene-output.txt`、`app/browser-fix-retry-variant-scene-span-output.txt`、`app/browser-fix-retry-variant-writing-output.txt`、`app/browser-retry-variants-output.txt`。源码和测试本次没有变化。本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。
-
-- 2026-12-15 19:15（Asia/Shanghai）：同步源目录中针对专家打回 scene-span 第 1 项的修复。更新 `app/src/engine/writing.ts`（followup 场景要求「当事人重复追问」和「接待律师要得到或给出接上前面说明的回复」写在同一处）、`app/tests/retry-variants.test.ts` 和 `app/test-output.txt`（227 项通过），新增浏览器核对脚本 `app/scripts/browser-fix-retry-variant-followup-role.mjs` 及其输出 `app/browser-fix-retry-variant-followup-role-output.txt`（输出末尾为 `PASS false`）。本次只是同步，未做复核。阶段 1 仍待复核，不要称为阶段 1 完成。未部署公网。
+- 时间：2026-12-20 20:09（Asia/Shanghai）
+- 摘要：同步试玩复核报告（P-1 至 P-8、1-06 变体 B、B4 均通过）及工程师对新发现 R-1 至 R-4 的修复与 281 项单元测试、110 项浏览器回归（新构建 `assets/index-6C8GoQmL.js`）；当前正由试玩测试复核 R-1 至 R-4，阶段 1 仍待复核，未部署公网。

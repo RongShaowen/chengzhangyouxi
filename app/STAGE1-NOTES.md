@@ -1378,3 +1378,37 @@ B4 没有再改。rewriteJudge.ts 仍是 2026-12-14 16:21:10。/project/curricul
 回归日志：`/project/app/regression-followup-role/`。retry-variants、fix-retry-variant-writing、fix-retry-variant-followup-scene、scene-span、purpose-stuffing、repeated-denial、bare-denial、connector、playtest-fixes-handling 第一次退出码 0。topic-word、b4-goal-fragments 第一次因本地进度未清掉、按钮仍锁定而超时，重跑退出码 0。p5-hint3-handling 前两次同样超时，第三次退出码 0。重跑后的结果与上次一致：第一次进入仍是正题，未掌握后重试进入变体；两组变体 B 目标片段复习和重试仍拒绝，此前合格的变体 B 仍完成复习并掌握重试；P-5 已掌握保持已掌握，未掌握保持进行中，信任不变。
 
 未改 rewriteJudge.ts。未部署公网。仍待复核。不称为阶段 1 完成。
+
+## 试玩复核 R-1 至 R-4 修复（2026-12-20，Asia/Shanghai）
+
+依据：`/workspace/project/handoffs/stage1-fix-playtest-r1-r4.md`、`/workspace/project/qa/stage1-playtest-recheck-followup-role.md`。只改了 `/workspace/project/app/`。
+
+### 改动
+- **R-1** `src/engine/rewriteJudge.ts`：1-01 变体 A 的「在什么情况下」不再要求剥掉关键词后 `rest.length === 0`。仍要求写出「当事人交来/送来/提交/交给…材料」，且不以「时」开头；剥掉交接短语、时间词、角色词和新增的合理补充情境用词表 `SCENE_EXTRA_A`（整理好、接着看、主办律师要接着看一类、这些、需要、收到等，不含「一下」）后必须没有剩余。因此「当事人交来材料、主办律师要接着看时」「接待律师要把当事人交来的案件材料整理好，交给主办律师接着看时」「当事人交来案件材料之后，主办律师要接着查看这些材料时」「当事人交来材料时」通过；关键词壳子、塞测试词/天气词/乱码/「一下」、照抄正题导出场景仍拒绝。复习回合共用同一判定。
+- **R-2** `src/content/slice.json`：1-01 正题四个 placeholder 改为中性提示「写具体角色，不要只写“用户”」「写清这件事在什么场景下发生」「写清对方要完成的具体事项」「写一条别人能抽查的完成标准」。
+- **R-3** `src/main.ts`：1-03、1-06、1-12 在变体重试上掌握时记录 `draft.masteredOnRetry = true`；已掌握且在变体重试上通过时，`activeRetryVariant` 继续返回通过的那道变体。标题显示「1-0x 已掌握 · 通过变体：<变体名>」，提示写明「这一关是在变体重试「…」上通过的。下面的题面和输入框都是这道变体的内容。」刷新、切走再切回保持一致。在正题上直接掌握的关卡仍显示正题。1-01 的变体重试页和「1-01 已掌握。」提示未改。旧存档没有 `masteredOnRetry` 时，用 `lastOk === true` 兜底判断。
+- **R-4** `src/engine/writing.ts`：1-06 变体 B 场景仍不通过，只改反馈文案。同一分句或相邻分句里已写出当事人重复追问，并且接待律师要回复/说明（或「接待律师」单独列出后接「要说明」），但没写接上前次内容时，提示改为「场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」」。「接待律师在当事人」「面对当事人」等仍提示「作文没有写出谁和场景」。
+
+### 测试
+- 新增 `tests/playtest-r1-r4.test.ts`（R-1 通过与拒绝、R-2 placeholder 与照抄不通过、R-4 文案与仍未掌握、合格句仍掌握）。
+- `tests/rewrite.test.ts`：原「accepts the placeholder examples」改名为说明旧示例曾能通过。`tests/retry-variants.test.ts`：只把「要回复/要说明/要得到说明」这一子类的旧文案断言改成新文案，未掌握断言不变。
+- `npx vitest run --reporter=verbose`：14 个文件、281 个测试全部通过（补修单独「当事人交来材料」拒绝后）。输出：`/workspace/project/app/test-output.txt`。
+
+### 构建与预览
+- `npm run build` 成功，输出 `/workspace/project/app/build-output-r1-r4.txt`。新构建脚本：`assets/index-6C8GoQmL.js`。
+- 本机预览 `http://127.0.0.1:5173/`（只监听 127.0.0.1，进程目录 `/workspace/project/app`，服务 `dist`）返回 `./assets/index-6C8GoQmL.js`。
+
+### 浏览器验证
+- 脚本：`/workspace/project/app/scripts/browser-fix-playtest-r1-r4.mjs`（Playwright + 本机 Chrome）。输出：`/workspace/project/app/browser-fix-playtest-r1-r4-output.txt`，110 项检查全部 PASS，FAILED_CHECKS 0。
+- 覆盖：R-1 四句通过、单独「当事人交来材料」「当事人交来案件材料」「接待律师，当事人交来材料」「当事人送来材料」及其他关键词壳子仍拒绝、原合格变体 A 仍通过；R-2 placeholder 文本与照抄被拒；R-3 1-03、1-06、1-12 变体掌握后、刷新后、切走再切回后标题与题面对应变体答案，正题直接掌握仍显示正题，1-01 变体 B 重试掌握后仍显示变体页；R-4 两句「要回复」「要说明」及邻近写法仍未掌握并显示新提示，另外 3 句点名句仍未掌握并保留原文案，不含「同一位」的合格句仍掌握；P-1 至 P-8、B4 复习与 1-01 重试。
+- 截图：`/workspace/project/app/screenshot-fix-r1-r4-*.png`（r1-scene1-mastered、r1-scene2-mastered、r1-keyword-shell-rejected、r2-placeholders、r2-copied-placeholders-rejected、r3-103-variant-mastered、r3-103-after-return、r3-106-variant-mastered、r3-106-after-return、r3-112-variant-mastered、r3-112-after-return、r4-yaohuifu-specific-hint、r4-yaoshuoming-specific-hint、r4-good-without-same-mastered、p1-test-rejected、p3-p4-feedback、p5-hint3-not-mastered、p6-375、b4-retry-good-mastered）。
+- 既有回归脚本日志：`/workspace/project/app/regression-r1-r4/`。旧脚本把截图写到已不存在的 `/project/app/`，运行时改写到 `/workspace/r1r4/legacy-out/`，并用本机 Chrome；脚本本身未改。25 个脚本退出码 0，结果与此前记录一致。
+
+### 留意
+- 控制台只有 `favicon.ico` 404，与本次改动无关。
+- 旧脚本 `scripts/browser-b1-b4.mjs` 里硬编码填入旧 placeholder 答案文本，仍输出 `B1_PLACEHOLDER_MASTERED true`。这是旧答案本身合格，不是界面 placeholder；界面上现在的 placeholder 照抄不能通过。
+- R-1 的补充情境用词是白名单：写出了当事人交来材料，但补充部分用了白名单以外的词（例如「当事人交来材料，律师很忙时」）仍会被判为没写出场景。
+- 补修（2026-12-20 19:53 后，Asia/Shanghai）：按交接第 17 行，单独「当事人交来材料」这类没有情境时间表达的裸词壳子必须拒绝。此前它在修改前就能通过，因为通用情境判断 `CIRCUMSTANCE` 里的「当」会匹配「当事人」二字。现在 1-01 变体 A 的场景另外要求出现「时 / 后 / 之后 / 的时候 / 期间 / 情况下 / 之前 / 以前」等时间表达，「当事人」里的「当」不算（`SCENE_TIME_A`）。单元测试和浏览器脚本都已验证单独「当事人交来材料」被拒绝，四句要求通过的场景仍通过。现有测试和脚本里的合格变体 A 场景都是「当事人交来材料之后」，没有依赖单独「当事人交来材料」通过的用例。
+- 补修后重新验证：`npx vitest run` 14 个文件、281 个测试全部通过；`npm run build` 生成 `assets/index-6C8GoQmL.js`；预览返回同一脚本；浏览器脚本 110 项全部通过。既有回归脚本重跑时，`browser-b4-leftover` 和 `browser-b4-padded` 第一次因等待复习输入框超时，重跑后退出码 0，结果与此前一致。
+
+仍待复核。不要称为阶段 1 完成。未部署公网。

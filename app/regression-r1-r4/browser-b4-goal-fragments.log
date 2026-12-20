@@ -1,0 +1,14 @@
+REVIEW_SCREEN ["复习回合：1-01 目标"]
+TEXTAREAS 4
+REVIEW_FRAG1_DONE false
+REVIEW_FRAG1_FEEDBACK "错在哪 「要完成什么」只写了关键词，没有写出要完成的事 为什么 复习目标仍是 1.A.1：谁、场景、要完成什么、怎样算完成。 下次怎么做 对照变体原话补全四项。"
+REVIEW_FRAG2_DONE false
+REVIEW_PREVIOUS_GOOD_DONE true
+RETRY_B_TITLE ["1-01 重试 · 变体：手机上看历史回复"]
+RETRY_FRAG1_MASTERED false
+RETRY_FRAG2_MASTERED false
+RETRY_PREVIOUS_GOOD_MASTERED true
+NOTICE_PREVIOUS_GOOD true
+RETRY_TEST_GOOD_B_MASTERED true
+NOTICE_TEST_GOOD_B true
+CONSOLE_ERRORS Failed to load resource: the server responded with a status of 404 (Not Found)

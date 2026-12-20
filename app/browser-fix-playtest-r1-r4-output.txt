@@ -1,0 +1,124 @@
+BUILD_ASSET assets/index-6C8GoQmL.js
+== R-2 1-01 正题 placeholder ==
+R2_PLACEHOLDERS ["写具体角色，不要只写“用户”","写清这件事在什么场景下发生","写清对方要完成的具体事项","写一条别人能抽查的完成标准"]
+PASS R2 placeholders are neutral
+PASS R2 placeholders no longer contain old answers
+PASS R2 copying placeholders not mastered :: 1-01 律所要个导出按钮 决策 · 进行中
+PASS R2 1-03 still locked
+R2_FEEDBACK "错在哪 处理方向对了，但改写没有达到要求：「谁」没有写出具体的人，例如律所接待律师；改写没有对上本题：接待律师要把咨询记录导出来，交给主办律师核对 为什么 1.A.1 要求写清谁、场景、要完成什么、怎样算完成，且完成标准可检查。 下次怎么做 对照原话，把四项分别写成完整的一句，完成标准写成别人能检查的一句。 人物反应：乔麦觉得要多问一句，但能拿去回复律所。"
+PASS R2 qualified main rewrite still mastered :: 1-01 律所要个导出按钮 决策 · 已掌握
+== R-1 1-01 变体 A 场景 ==
+PASS R1 pass 「当事人交来材料、主办律师要接着看时」 :: 1-01 重试 · 变体：一键整理案件材料 / 1-01 律所要个导出按钮 决策 · 已掌握
+PASS R1 pass 「当事人交来材料、主办律师要接着看时」 shows 1-01 已掌握。
+PASS R1 pass 「接待律师要把当事人交来的案件材料整理好，交给主办律师接着看时」 :: 1-01 重试 · 变体：一键整理案件材料 / 1-01 律所要个导出按钮 决策 · 已掌握
+PASS R1 pass 「接待律师要把当事人交来的案件材料整理好，交给主办律师接着看时」 shows 1-01 已掌握。
+PASS R1 pass 「当事人交来案件材料之后，主办律师要接着查看这些材料时」 :: 1-01 重试 · 变体：一键整理案件材料 / 1-01 律所要个导出按钮 决策 · 已掌握
+PASS R1 pass 「当事人交来案件材料之后，主办律师要接着查看这些材料时」 shows 1-01 已掌握。
+PASS R1 pass 「当事人交来材料时」 :: 1-01 重试 · 变体：一键整理案件材料 / 1-01 律所要个导出按钮 决策 · 已掌握
+PASS R1 pass 「当事人交来材料时」 shows 1-01 已掌握。
+PASS R1 reject 「当事人交来材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「当事人交来案件材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「接待律师，当事人交来材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「当事人送来材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「整理案件材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「一下」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「时当事人交来材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「的时候当事人交来材料」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「案件材料的时候」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「案件材料的时候测试」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「案件材料的时候当事人交来」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「今天天气不错当事人交来材料时」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「当事人交来材料时测试」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「当事人交来材料一下时」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「当事人交来材料时下雨了」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 
+PASS R1 reject 「要把上周咨询记录交给主办律师核对时」 :: 错在哪 「在什么情况下」只写了关键词，没有写出场景；这道变体不重复正题“导出咨询记录”的情境，请按当前变体的原话改写 为什么 变体和正题用同一条掌握线：要写出谁
+PASS R1 previously qualified variant A still mastered
+== R-3 变体重试掌握后题面与输入框对应 ==
+PASS R3 1-03 first entry is main :: 1-03 查谁在用导出
+PASS R3 1-03 main fail not mastered
+R3_103_VARIANT 1-03 重试 · 变体：换事件名「下载案件材料」
+PASS R3 1-03 variant mastered :: 1-03 查谁在用导出 SQL · 已掌握
+PASS R3 1-03 right after mastery title shows passed variant :: 1-03 已掌握 · 通过变体：换事件名「下载案件材料」
+PASS R3 1-03 right after mastery prompt matches variant answer :: sql=SELECT event_id, firm_id FROM events WHERE event_name = 'download_case_material' AND day >= '2026-03-09' AND day <= '2026-03-15';
+PASS R3 1-03 right after mastery notice
+PASS R3 1-03 after reload title shows passed variant :: 1-03 已掌握 · 通过变体：换事件名「下载案件材料」
+PASS R3 1-03 after reload prompt matches variant answer :: sql=SELECT event_id, firm_id FROM events WHERE event_name = 'download_case_material' AND day >= '2026-03-09' AND day <= '2026-03-15';
+PASS R3 1-03 after reload notice
+PASS R3 1-03 after switching away and back title shows passed variant :: 1-03 已掌握 · 通过变体：换事件名「下载案件材料」
+PASS R3 1-03 after switching away and back prompt matches variant answer :: sql=SELECT event_id, firm_id FROM events WHERE event_name = 'download_case_material' AND day >= '2026-03-09' AND day <= '2026-03-15';
+PASS R3 1-03 after switching away and back notice
+PASS R3 1-06 first entry is main :: 1-06 一页需求说明
+PASS R3 1-06 main fail not mastered
+R3_106_VARIANT 1-06 重试 · 变体：委托进度查询
+PASS R3 1-06 variant mastered :: 1-06 一页需求说明 写作 · 已掌握
+PASS R3 1-06 right after mastery title shows passed variant :: 1-06 已掌握 · 通过变体：委托进度查询
+PASS R3 1-06 right after mastery prompt matches variant essay :: essay=接待律师在当事人询问委托进度时，要用助手查出这份委托现在的进
+PASS R3 1-06 after reload title shows passed variant :: 1-06 已掌握 · 通过变体：委托进度查询
+PASS R3 1-06 after reload prompt matches variant essay :: essay=接待律师在当事人询问委托进度时，要用助手查出这份委托现在的进
+PASS R3 1-06 after switching away and back title shows passed variant :: 1-06 已掌握 · 通过变体：委托进度查询
+PASS R3 1-06 after switching away and back prompt matches variant essay :: essay=接待律师在当事人询问委托进度时，要用助手查出这份委托现在的进
+PASS R3 1-12 first entry is main :: 1-12 用列表整理反馈
+PASS R3 1-12 main fail not mastered :: 1-12 用列表整理反馈 Python · 进行中
+R3_112_VARIANT 1-12 重试 · 变体：整理应用商店评论
+PASS R3 1-12 variant mastered :: 1-12 用列表整理反馈 Python · 已掌握
+PASS R3 1-12 right after mastery title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
+PASS R3 1-12 right after mastery code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 right after mastery notice
+PASS R3 1-12 after reload title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
+PASS R3 1-12 after reload code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 after reload notice
+PASS R3 1-12 after switching away and back title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
+PASS R3 1-12 after switching away and back code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 after switching away and back notice
+PASS R3 1-03 mastered on main shows main title :: 1-03 查谁在用导出
+PASS R3 1-01 mastered on main shows main :: 1-01 律所要个导出按钮
+PASS R3/B4 1-01 variant B retry mastered keeps variant page :: 1-01 重试 · 变体：手机上看历史回复
+PASS R3/B4 1-01 variant page kept after reload :: 1-01 重试 · 变体：手机上看历史回复
+== R-4 1-06 变体 B 提示 ==
+PASS R4 on variant B :: 1-06 重试 · 变体：当事人重复追问时的说明
+PASS R4 named 「当事人重复追问。接待律师在当事人。」 not mastered :: 1-06 一页需求说明 写作 · 进行中
+PASS R4 「当事人重复追问。接待律师在当事人。」 keeps 没有写出谁和场景 :: 错在哪 作文没有写出谁和场景 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 named 「当事人重复追问，接待律师在当事人。」 not mastered :: 1-06 一页需求说明 写作 · 进行中
+PASS R4 「当事人重复追问，接待律师在当事人。」 keeps 没有写出谁和场景 :: 错在哪 作文没有写出谁和场景 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 named 「当事人重复追问。接待律师面对当事人。」 not mastered :: 1-06 一页需求说明 写作 · 进行中
+PASS R4 「当事人重复追问。接待律师面对当事人。」 keeps 没有写出谁和场景 :: 错在哪 作文没有写出谁和场景 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 named 「当事人重复追问。接待律师要回复。」 not mastered :: 1-06 一页需求说明 写作 · 进行中
+PASS R4 「当事人重复追问。接待律师要回复。」 shows specific hint :: 错在哪 场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 named 「当事人重复追问。接待律师要说明。」 not mastered :: 1-06 一页需求说明 写作 · 进行中
+PASS R4 「当事人重复追问。接待律师要说明。」 shows specific hint :: 错在哪 场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 neighbor 「当事人重复追问，接待律师要说明。」 not mastered with specific hint :: 错在哪 场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 neighbor 「当事人重复追问；接待律师要回复。」 not mastered with specific hint :: 错在哪 场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 neighbor 「当事人重复追问/接待律师/要说明。」 not mastered with specific hint :: 错在哪 场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+PASS R4 good sentence without 同一位 mastered :: 1-06 一页需求说明 写作 · 已掌握
+== 既有回归 P-1 至 P-8 ==
+PASS P1 测试测试 not mastered
+PASS P1 1-03 locked
+PASS P8 diagnostic left shows 已离开 :: D0 诊断测验 诊断 · 已离开
+PASS P8 not claimed done
+PASS P7 wrong answer explains 错在哪/为什么/下次怎么做 :: 错在哪：结果和题目要求不一致。得到的 user_id 依次是：u1；u1；u2；u3；u1。为什么：题目只要 event_name 为 ask 的行。没有过滤事件名时，open 的行也会进来。判题用的数据里还有页面样例没有显示的行，所以结果
+PASS P2 weather note not mastered
+PASS P2 1-06 locked
+PASS P6 narrow table scroll hint :: {"scrollable":true,"hint":"日期列在右侧。如果没有一次看全，可以左右滑动这张表，看到完整日期。","hintDisplay":"block"}
+PASS P2 good limitation mastered
+PASS P5 hints 1-3 opened on 1-06 variant :: [true,true,true]
+PASS P5 hint 3 pass on variant not mastered :: 1-06 一页需求说明 写作 · 进行中 / 1-06 重试 · 变体：委托进度查询
+PASS variant retry after hint3 can master without hint3 :: 1-06 一页需求说明 写作 · 已掌握 / 1-06 已掌握 · 通过变体：委托进度查询
+PASS R3 after mastering on variant (post hint3) shows variant :: 1-06 已掌握 · 通过变体：委托进度查询
+PASS P3 nonsense essay not mastered
+PASS P3 1-12 locked
+PASS P3 empty essay not mastered
+PASS P4 feedback uses Chinese dimension names :: 错在哪 作文尚未提交 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文」不算掌握。
+== 既有回归 B4 ==
+PASS B4 review is variant B
+PASS B4 review frag1 rejected
+PASS B4 review frag2 rejected
+PASS B4 review good passes
+PASS B4 retry frag1 not mastered
+PASS B4 retry frag1 feedback :: 错在哪 「要完成什么」只写了关键词，没有写出要完成的事 为什么 变体和正题用同一条掌握线：要写出谁、场景、要完成什么、怎样算完成，完成标准可检查，并对上这道变体。 下次怎么做 对照这道变体的原话，把四项分别写成完整的一句。
+PASS B4 retry frag2 not mastered
+PASS B4 retry good mastered
+PASS B4 retry notice 1-01 已掌握。
+PASS B4 retry A keyword1 not mastered
+PASS B4 retry A keyword2 not mastered
+FAILED_CHECKS 0
+CONSOLE_ERRORS ["Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5173/favicon.ico"]

@@ -275,6 +275,36 @@ function essayCoversProgress(t: string, problems: string[]): string[] {
   return problems;
 }
 
+const FOLLOWUP_MISSING_CONNECTION =
+  "场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」";
+
+/** R-4：只用于选择反馈文案，不改变场景是否通过。
+ * 同一分句或相邻分句里，当事人重复追问与「接待律师要回复/说明/得到回复…」连在一起，但没有写接上前次内容。 */
+function followupMissingConnection(clauses: string[]): boolean {
+  const partyRepeats = (c: string) => /当事人.{0,24}(重复追问|反复追问|反复问|重复问)/.test(c);
+  const connected = /(接上|带上|用上|衔接|延续|承接).{0,16}(前次|前面|此前|前文|之前|上次|先前)|(此前|前面|前次|上次|先前).{0,6}(已|已经).{0,4}(说明|答过|回答)/;
+  const lawyerReply = (c: string) =>
+    !connected.test(c)
+    && clauseHasLinkedLawyer(c, /(?:要|想|得|需要).{0,12}(?:得到|给出|提供|拿到)?\s*(?:回复|说明)/, 24);
+  const danglingReply = (c: string) =>
+    /^(?:要|想|得|需要).{0,8}(?:得到|给出|提供|拿到)?(?:回复|说明)$/.test(c) && !/(?:接待律师|律师|助理)/.test(c);
+  const lawyerListed = (c: string) => /^(?:接待律师|律师|助理)$/.test(c);
+  for (const c of clauses) {
+    if (partyRepeats(c) && lawyerReply(c)) return true;
+  }
+  for (let i = 0; i + 1 < clauses.length; i++) {
+    const a = clauses[i];
+    const b = clauses[i + 1];
+    if ((partyRepeats(a) && lawyerReply(b)) || (lawyerReply(a) && partyRepeats(b))) return true;
+    // 「当事人重复追问/接待律师/要说明」：接待律师单独列出，紧接着只写「要说明」。
+    if (i + 2 < clauses.length) {
+      const c = clauses[i + 2];
+      if (partyRepeats(a) && lawyerListed(b) && danglingReply(c)) return true;
+    }
+  }
+  return false;
+}
+
 function essayCoversFollowup(t: string, problems: string[]): string[] {
   if (rejectsExportCopy(t) && !/重复追问|前文|还缺/.test(t)) {
     problems.push("作文照搬了正题的导出咨询记录，没有对上本变体的重复追问诉求");
@@ -316,7 +346,10 @@ function essayCoversFollowup(t: string, problems: string[]): string[] {
     if (lawyerWithPartyRepeat(a) && outcomeContinues(b)) scene = true;
     if (outcomeContinues(a) && lawyerWithPartyRepeat(b)) scene = true;
   }
-  if (!who || !scene) problems.push("作文没有写出谁和场景");
+  if (!who || !scene) {
+    // R-4：已在同一处写出当事人重复追问和接待律师要回复/说明，只是没写回复或说明要接上前次内容时，指出真正缺的部分。判定仍为未通过。
+    problems.push(followupMissingConnection(clauses) ? FOLLOWUP_MISSING_CONNECTION : "作文没有写出谁和场景");
+  }
   // 完成标准只看假设之前：回复要指出此前已说明的「什么」或仍缺的「什么」，不能截到「此前」「还缺」。
   const beforeAssumption = t.split(/假设|未验证/)[0];
   const checkable = /抽查.{0,48}(重复追问|一组重复)/.test(beforeAssumption)

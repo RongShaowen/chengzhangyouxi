@@ -1,0 +1,233 @@
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A attempt=0 title=委托进度查询
+A5 1-06 一页需求说明 写作 · 进行中
+A5_MASTERED false
+A_LEAK1 1-06 一页需求说明 写作 · 进行中
+A_LEAK1_MASTERED false
+A_LEAK2 1-06 一页需求说明 写作 · 进行中
+A_LEAK2_MASTERED false
+A_LEAK3 1-06 一页需求说明 写作 · 进行中
+A_LEAK3_MASTERED false
+A_LEAK4 1-06 一页需求说明 写作 · 进行中
+A_LEAK4_MASTERED false
+A_LEAK5 1-06 一页需求说明 写作 · 进行中
+A_LEAK5_MASTERED false
+A_LEAK6 1-06 一页需求说明 写作 · 进行中
+A_LEAK6_MASTERED false
+A_PUNCT1 1-06 一页需求说明 写作 · 进行中
+A_PUNCT1_MASTERED false
+A_PUNCT2 1-06 一页需求说明 写作 · 进行中
+A_PUNCT2_MASTERED false
+A_PUNCT3 1-06 一页需求说明 写作 · 进行中
+A_PUNCT3_MASTERED false
+A_SEP1 1-06 一页需求说明 写作 · 进行中
+A_SEP1_MASTERED false
+A_SEP2 1-06 一页需求说明 写作 · 进行中
+A_SEP2_MASTERED false
+A_SEP3 1-06 一页需求说明 写作 · 进行中
+A_SEP3_MASTERED false
+A_SYM1 1-06 一页需求说明 写作 · 进行中
+A_SYM1_MASTERED false
+A_SYM2 1-06 一页需求说明 写作 · 进行中
+A_SYM2_MASTERED false
+A_SYM3 1-06 一页需求说明 写作 · 进行中
+A_SYM3_MASTERED false
+A_CONJ1 1-06 一页需求说明 写作 · 进行中
+A_CONJ1_MASTERED false
+A_CONJ2 1-06 一页需求说明 写作 · 进行中
+A_CONJ2_MASTERED false
+A_CONJ3 1-06 一页需求说明 写作 · 进行中
+A_CONJ3_MASTERED false
+A_TWO 1-06 一页需求说明 写作 · 已掌握
+A_TWO_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+A_LAWYER_ONLY_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A_LAWYER_ONLY title=委托进度查询
+A_LAWYER_ONLY 1-06 一页需求说明 写作 · 已掌握
+A_LAWYER_ONLY_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A_GOOD title=委托进度查询
+A_GOOD_TEXTAREA 接待律师在当事人询问委托进度时，要用助手查出这份委托现在的进度再告诉当事人。抽查一组进度询问，回复给出该委托当前的进度。假设答非所问可能来自检索没有取到这份委托的进度记录。验证办法是查看这些失败会话的检索结果，看有没有取到该委托的进度记录。
+A_GOOD 1-06 一页需求说明 写作 · 已掌握
+A_GOOD_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A_WHEN title=委托进度查询
+A_WHEN 1-06 一页需求说明 写作 · 已掌握
+A_WHEN_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_A_COMMA_GOOD_SKIP 当事人重复追问时的说明
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A_COMMA_GOOD title=委托进度查询
+A_COMMA_GOOD 1-06 一页需求说明 写作 · 已掌握
+A_COMMA_GOOD_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_A_COORD_GOOD title=委托进度查询
+A_COORD_GOOD 1-06 一页需求说明 写作 · 已掌握
+A_COORD_GOOD_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+SKIP_ALREADY_SEEN 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B attempt=2 title=当事人重复追问时的说明
+B1 1-06 一页需求说明 写作 · 进行中
+B1_MASTERED false
+B2 1-06 一页需求说明 写作 · 进行中
+B2_MASTERED false
+B3 1-06 一页需求说明 写作 · 进行中
+B3_MASTERED false
+B4 1-06 一页需求说明 写作 · 进行中
+B4_MASTERED false
+B_PUNCT1 1-06 一页需求说明 写作 · 进行中
+B_PUNCT1_MASTERED false
+B_PUNCT2 1-06 一页需求说明 写作 · 进行中
+B_PUNCT2_MASTERED false
+B_PUNCT3 1-06 一页需求说明 写作 · 进行中
+B_PUNCT3_MASTERED false
+B_SEP1 1-06 一页需求说明 写作 · 进行中
+B_SEP1_MASTERED false
+B_SYM1 1-06 一页需求说明 写作 · 进行中
+B_SYM1_MASTERED false
+B_SYM2 1-06 一页需求说明 写作 · 进行中
+B_SYM2_MASTERED false
+B_SYM3 1-06 一页需求说明 写作 · 进行中
+B_SYM3_MASTERED false
+B_CONJ1 1-06 一页需求说明 写作 · 进行中
+B_CONJ1_MASTERED false
+B_CONJ2 1-06 一页需求说明 写作 · 进行中
+B_CONJ2_MASTERED false
+B_CONJ3 1-06 一页需求说明 写作 · 进行中
+B_CONJ3_MASTERED false
+ROLE1 1-06 一页需求说明 写作 · 进行中
+ROLE1_MASTERED false
+ROLE2 1-06 一页需求说明 写作 · 进行中
+ROLE2_MASTERED false
+ROLE3 1-06 一页需求说明 写作 · 进行中
+ROLE3_MASTERED false
+ROLE4 1-06 一页需求说明 写作 · 进行中
+ROLE4_MASTERED false
+ROLE5 1-06 一页需求说明 写作 · 进行中
+ROLE5_MASTERED false
+NEAR1 1-06 一页需求说明 写作 · 进行中
+NEAR1_MASTERED false
+NEAR2 1-06 一页需求说明 写作 · 进行中
+NEAR2_MASTERED false
+NEAR3 1-06 一页需求说明 写作 · 进行中
+NEAR3_MASTERED false
+NEAR4 1-06 一页需求说明 写作 · 进行中
+NEAR4_MASTERED false
+NEAR5 1-06 一页需求说明 写作 · 进行中
+NEAR5_MASTERED false
+NEAR6 1-06 一页需求说明 写作 · 进行中
+NEAR6_MASTERED false
+B_NO_同一位 1-06 一页需求说明 写作 · 已掌握
+B_NO_同一位_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_ROLE_GOOD_FACE title=当事人重复追问时的说明
+ROLE_GOOD_FACE 1-06 一页需求说明 写作 · 已掌握
+ROLE_GOOD_FACE_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_ROLE_GOOD_COMMA_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_ROLE_GOOD_COMMA_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_ROLE_GOOD_COMMA_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_ROLE_GOOD_COMMA title=当事人重复追问时的说明
+ROLE_GOOD_COMMA 1-06 一页需求说明 写作 · 已掌握
+ROLE_GOOD_COMMA_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_ROLE_GOOD_REPLY title=当事人重复追问时的说明
+ROLE_GOOD_REPLY 1-06 一页需求说明 写作 · 已掌握
+ROLE_GOOD_REPLY_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B_FOLLOWUPGOOD title=当事人重复追问时的说明
+B_GOOD_TEXTAREA 接待律师面对同一位当事人重复追问同一件事时，要得到接上前次内容的说明。抽查一组重复追问，回复指出此前已说明的内容和当前仍缺的事项。假设重复追问时答非所问可能是因为回复没有带上这次对话前面的内容。验证办法是查看这些重复追问的会话，看回复有没有用到前文。
+B_GOOD 1-06 一页需求说明 写作 · 已掌握
+B_GOOD_MASTERED true
+B_GOOD_PAGE_HAS_FOLLOWUPGOOD false
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B_PERIOD_GOOD title=当事人重复追问时的说明
+B_PERIOD 1-06 一页需求说明 写作 · 已掌握
+B_PERIOD_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_B_SEMI_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_B_SEMI_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B_SEMI_GOOD title=当事人重复追问时的说明
+B_SEMI 1-06 一页需求说明 写作 · 已掌握
+B_SEMI_MASTERED true
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 委托进度查询
+TEST_VARIANT_B_COORD_GOOD_SKIP 委托进度查询
+103_READY 1-03 查谁在用导出 SQL · 已掌握
+106_FIRST_ENTRY MAIN
+106_VARIANT 当事人重复追问时的说明
+TEST_VARIANT_B_COORD_GOOD title=当事人重复追问时的说明
+B_COORD_GOOD 1-06 一页需求说明 写作 · 已掌握
+B_COORD_GOOD_MASTERED true
+SEEN_A true
+SEEN_B true
+EXPECT A5_false B1_false B2_false B3_false B4_false A_GOOD_true B_GOOD_true A_LEAK1-6_false A_TWO_true A_WHEN_true B_NO_同一位_true
+GOT A5_true B1_true B2_true B3_true B4_true A_GOOD_true B_GOOD_true B_NO_同一位_true A_LEAKS_true,true,true,true,true,true A_TWO_true A_WHEN_true A_LAWYER_ONLY_true A_PUNCT_REJECTED_true,true,true B_PUNCT_REJECTED_true,true,true B_PERIOD_true B_SEMI_true A_SEP_REJECTED_true,true,true B_SEP_REJECTED_true A_COMMA_GOOD_true A_SYM_REJECTED_true,true,true B_SYM_REJECTED_true,true,true A_CONJ_REJECTED_true,true,true B_CONJ_REJECTED_true,true,true A_COORD_GOOD_true B_COORD_GOOD_true ROLE_REJECTED_true,true,true,true,true NEAR_REJECTED_true,true,true,true,true,true ROLE_GOOD_FACE_true ROLE_GOOD_COMMA_true ROLE_GOOD_REPLY_true
+CONSOLE_ERRORS Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS true

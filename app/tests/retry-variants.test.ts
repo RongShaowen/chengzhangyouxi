@@ -383,7 +383,7 @@ describe("1-06 retry variants: writing same mastery line", () => {
       "当事人重复追问、接待律师、要得到说明。",
       "当事人重复追问：接待律师：要得到说明。",
     ]) {
-      expect(essayCoversRequirement(head + tailB, "followup")).toContain("作文没有写出谁和场景");
+      expect(essayCoversRequirement(head + tailB, "followup")).toContain("场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」"); // R-4：已写出当事人重复追问和接待律师要得到说明，只缺接上前次内容，改用更具体的提示；仍未掌握
       expect(essayMastery(head + tailB, "followup").mastered).toBe(false);
     }
     for (const essay of [
@@ -421,7 +421,7 @@ describe("1-06 retry variants: writing same mastery line", () => {
       expect(essayCoversRequirement(head + tailA, "progress")).toContain("作文没有写出谁和场景");
       expect(essayMastery(head + tailA, "progress").mastered).toBe(false);
     }
-    expect(essayCoversRequirement("当事人重复追问，接待律师，要得到说明。" + tailB, "followup")).toContain("作文没有写出谁和场景");
+    expect(essayCoversRequirement("当事人重复追问，接待律师，要得到说明。" + tailB, "followup")).toContain("场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」"); // R-4：已写出当事人重复追问和接待律师要得到说明，只缺接上前次内容，改用更具体的提示；仍未掌握
     expect(essayMastery("当事人重复追问，接待律师，要得到说明。" + tailB, "followup").mastered).toBe(false);
 
     for (const essay of [
@@ -455,7 +455,7 @@ describe("1-06 retry variants: writing same mastery line", () => {
       const b = ["当事人重复追问", "接待律师", "要得到说明"].join(s) + "。" + tailB;
       expect(essayCoversRequirement(a, "progress")).toContain("作文没有写出谁和场景");
       expect(essayMastery(a, "progress").mastered).toBe(false);
-      expect(essayCoversRequirement(b, "followup")).toContain("作文没有写出谁和场景");
+      expect(essayCoversRequirement(b, "followup")).toContain("场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」"); // R-4：已写出当事人重复追问和接待律师要得到说明，只缺接上前次内容，改用更具体的提示；仍未掌握
       expect(essayMastery(b, "followup").mastered).toBe(false);
     }
     for (const essay of [
@@ -527,7 +527,10 @@ describe("1-06 retry variants: writing same mastery line", () => {
     ];
     for (const head of named) {
       const essay = head + tailB;
-      expect(essayCoversRequirement(essay, "followup")).toContain("作文没有写出谁和场景");
+      // R-4：「接待律师要回复」「接待律师要说明」两句改用更具体的提示；「在当事人」「面对当事人」三句仍提示没有写出谁和场景。仍全部未掌握。
+      const problems = essayCoversRequirement(essay, "followup");
+      if (/接待律师要(回复|说明)/.test(head)) expect(problems).toContain("场景里已写出当事人重复追问和接待律师，但还缺少「回复或说明要接上前次内容」：请写明接待律师要得到或给出接上前次内容的说明或回复，例如「当事人重复追问时，接待律师要得到接上前次内容的说明」");
+      else expect(problems).toContain("作文没有写出谁和场景");
       expect(essayMastery(essay, "followup").mastered).toBe(false);
     }
     // 邻近写法：换分隔、换语序、把不完整的接待律师分句写进同一句，仍不能靠别处的「重复追问」拼成场景
@@ -556,7 +559,10 @@ describe("1-06 retry variants: writing same mastery line", () => {
     ];
     for (const head of neighbors) {
       const essay = head + tailB;
-      expect(essayCoversRequirement(essay, "followup")).toContain("作文没有写出谁和场景");
+      // R-4：邻近写法里「接待律师要回复/说明」一类改用更具体的提示，其余仍提示没有写出谁和场景。仍全部未掌握。
+      const problems = essayCoversRequirement(essay, "followup");
+      if (/接待律师.{0,4}要(得到|给出)?(回复|说明)/.test(head)) expect(problems.join("")).toContain("还缺少「回复或说明要接上前次内容」");
+      else expect(problems).toContain("作文没有写出谁和场景");
       expect(essayMastery(essay, "followup").mastered).toBe(false);
     }
 

@@ -430,3 +430,25 @@ B4 仍未改。
 - 制作人抽查与专家结论一致：点名五句在变体 B 上不再掌握，合格变体仍掌握。当前构建仍是 index-B_-kS4Qc.js。
 - 下一步安排试玩测试复核当前构建。试玩回来之前，不向 Kent 交阶段 1 关口。
 - 状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-20 19:08 试玩复核确认 P-1 至 P-8 / 1-06 变体 B / B4 通过，退回工程师修复新发现的 R-1 至 R-4
+
+依据：/workspace/project/qa/stage1-playtest-recheck-followup-role.md
+退回交接：/workspace/project/handoffs/stage1-fix-playtest-r1-r4.md
+
+裁定：
+- 试玩测试在恢复后的持久目录 `/workspace/project/`（构建 `assets/index-B_-kS4Qc.js`）上实测确认：P-1 至 P-8 不再成立，1-06 变体 B 与 B4 通过。
+- 制作人核对 `rewriteJudge.ts` 与 `slice.json` 源码确认 R-1（1-01 变体 A `rest.length === 0` 误拒完整场景句）和 R-2（1-01 正题 placeholder 给出完整可过关答案）为真实阻塞缺陷，同时一并修复 R-3（变体掌握后题面与作答错配）与 R-4（1-06 变体 B 缺“接上前次内容”时提示更具体）。
+- 退回工程师处理，仅改 `/workspace/project/app/`。修完并复核前不向 Kent 交阶段 1 关口。
+- 状态仍是待复核。不要称为阶段 1 完成。未部署公网。
+
+## 2026-12-20 20:09 制作人独立复核 R-1 至 R-4 修复通过，交试玩测试复核
+
+依据：/workspace/project/app/STAGE1-NOTES.md、/workspace/project/app/browser-fix-playtest-r1-r4-output.txt
+试玩交接：/workspace/project/handoffs/stage1-playtest-recheck-r1-r4.md
+
+裁定：
+- 工程师在 `/workspace/project/app/` 完成 R-1 至 R-4 修复，新构建 `assets/index-6C8GoQmL.js`，`npx vitest run` 14 个文件 281 项全部通过。
+- 制作人独立核对 R-1、R-2、R-4 与 B4 判题结果及本机预览构建均符合要求，不退回工程师。
+- 请试玩测试在 `assets/index-6C8GoQmL.js` 上复核 R-1 至 R-4 及回归，待试玩通过后再决定是否向 Kent 交阶段 1 关口。
+- 状态仍是待复核。不要称为阶段 1 完成。未部署公网。

@@ -1,0 +1,19 @@
+REVIEW_PADDED_DONE false
+REVIEW_PADDED_FEEDBACK "错在哪 「在什么情况下」只写了关键词，没有写出场景；「要完成什么」只写了关键词，没有写出要完成的事；「怎样算完成」只写了关键词，没有写出完成标准 为什么 复习目标仍是 1.A.1：谁、场景、要完成什么、怎样算完成。 下次怎么做 对照变体原话补全四项。"
+REVIEW_TIME_B_DONE false
+REVIEW_TIME_B_FEEDBACK "错在哪 「在什么情况下」只写了关键词，没有写出场景；「要完成什么」只写了关键词，没有写出要完成的事；「怎样算完成」只写了关键词，没有写出完成标准 为什么 复习目标仍是 1.A.1：谁、场景、要完成什么、怎样算完成。 下次怎么做 对照变体原话补全四项。"
+REVIEW_REPEAT_B_DONE false
+REVIEW_GOOD_B_DONE true
+REVIEW_GOOD_A_DONE true
+REVIEW_TIME_A_DONE false
+AA_MASTERED false
+RETRY_TITLE ["1-01 重试 · 变体：手机上看历史回复"]
+RETRY_PADDED_MASTERED false
+RETRY_TIME_B_MASTERED false
+RETRY_TIME_B_103 1-03 查谁在用导出 SQL · 未解锁
+RETRY_REPEAT_B_MASTERED false
+RETRY_PADDED_103 1-03 查谁在用导出 SQL · 未解锁
+RETRY_GOOD_MASTERED true
+NOTICE_STILL_UNMASTERED false
+NOTICE_MASTERED true
+CONSOLE_ERRORS Failed to load resource: the server responded with a status of 404 (Not Found)

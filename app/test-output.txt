@@ -1,10 +1,8 @@
 
- RUN  v2.1.9 /project/app
+ RUN  v2.1.9 /workspace/project/app
 
- ✓ tests/review.test.ts > review round > rejects the export-topic answer copied onto variant B
- ✓ tests/review.test.ts > review round > accepts variant B when the phone history situation is written
- ✓ tests/review.test.ts > review round > accepts variant A when materials are ordered
- ✓ tests/review.test.ts > review round > rejects variant A when the answer is about phone history
+ ✓ tests/progress.test.ts > progress export/import > round-trips export/import including drafts
+ ✓ tests/progress.test.ts > autosave then reload > keeps unsubmitted draft after saveProgress and loadProgress
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > rejects 今天天气不错 even when both evidence boxes quote it
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > accepts the curriculum limitation explanation
  ✓ tests/playtest-writing.test.ts > P-2 limitation must answer the question > still rejects a missing limitation
@@ -144,8 +142,62 @@
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录。抽查咨询记录。假设当事人需要记录。验证办法看检索结果
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些会话是否包含咨询记录。
  ✓ tests/playtest-writing.test.ts > purpose clause with unrelated words stuffed around it > still accepts essay: 接待律师要把导出咨询记录交给主办律师核对。抽查时导出的内容是咨询记录。假设是当事人需要这些记录。验证办法是查看这些请求里是否包含咨询记录。
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人交来材料、主办律师要接着看时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「接待律师要把当事人交来的案件材料整理好，交给主办律师接着看时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人交来案件材料之后，主办律师要接着查看这些材料时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人交来材料时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人交来材料之后」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人送来案件材料时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人提交材料后」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「当事人交来的材料需要按名称整理时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review pass situation 「接待律师收到当事人交来的材料，主办律师要接着看时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来案件材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「接待律师，当事人交来材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人送来材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料，主办律师要接着看」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「整理案件材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「一下」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「案件材料的时候」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「时当事人交来材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「的时候当事人交来材料」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「案件材料的时候测试」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「案件材料的时候当事人交来」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「今天天气不错当事人交来材料时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料时今天天气不错」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料时测试」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料哈哈哈时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料啊啊啊时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料一下时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料时下雨了」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料abc时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料123时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「当事人交来材料，随便写点别的东西时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > retry and review still reject situation 「要把上周咨询记录交给主办律师核对时」
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > a full scene sentence does not rescue keyword goal or done
+ ✓ tests/playtest-r1-r4.test.ts > R-1 1-01 变体 A 场景允许合理补充情境 > variant B situation boundary is unchanged
+ ✓ tests/playtest-r1-r4.test.ts > R-2 1-01 正题 placeholder 不给答案 > placeholders are neutral format hints
+ ✓ tests/playtest-r1-r4.test.ts > R-2 1-01 正题 placeholder 不给答案 > copying the four placeholders verbatim does not pass
+ ✓ tests/playtest-r1-r4.test.ts > R-2 1-01 正题 placeholder 不给答案 > a real qualified main rewrite still passes
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师要回复。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师要说明。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问，接待律师要说明。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问；接待律师要回复。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「接待律师要说明。当事人重复追问。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师要得到回复。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师要给出说明。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问/接待律师/要说明。」仍未掌握，并提示缺少接上前次内容
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师在当事人。」仍未掌握，仍提示没有写出谁和场景
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问，接待律师在当事人。」仍未掌握，仍提示没有写出谁和场景
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师面对当事人。」仍未掌握，仍提示没有写出谁和场景
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「当事人重复追问。接待律师。」仍未掌握，仍提示没有写出谁和场景
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 「接待律师要重复追问当事人。」仍未掌握，仍提示没有写出谁和场景
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 合格句「当事人重复追问同一件事时，接待律师要得到接上前次内容的说明。」仍掌握
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 合格句「同一位当事人重复追问同一件事时，接待律师要得到接上前面说明的回复。」仍掌握
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 合格句「当事人重复追问。接待律师要得到接上前次内容的说明。」仍掌握
+ ✓ tests/playtest-r1-r4.test.ts > R-4 1-06 变体 B 缺少接上前次内容时提示更具体 > 合格句「接待律师面对当事人重复追问时，要得到接上前次内容的说明。」仍掌握
  ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects four fields filled with aa
- ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the placeholder examples shown in the UI
+ ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > R-2: the old placeholder examples used to pass, which is why they were removed from the UI
  ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > accepts the curriculum acceptable direction
  ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects writing 加个导出按钮 as the requirement
  ✓ tests/rewrite.test.ts > B1 1-01 rewrite judgement > rejects 优化体验 as the completion standard
@@ -185,21 +237,19 @@
  ✓ tests/rewrite.test.ts > B4 keyword answers that still passed, and the qualified variant B that was rejected > test qualified variant B and qualified variant A still pass
  ✓ tests/rewrite.test.ts > B4 variant B goal fragments > review and retry reject variant B goals that stop at 上次 or 问过
  ✓ tests/rewrite.test.ts > B4 variant B goal fragments > previously qualified variant B still passes after goal fragments are rejected
- ✓ tests/progress.test.ts > progress export/import > round-trips export/import including drafts
- ✓ tests/progress.test.ts > autosave then reload > keeps unsubmitted draft after saveProgress and loadProgress
  ✓ tests/sqlJudge.test.ts > SQL judge > 1-03 reference passes and typical wrong solutions are rejected
  ✓ tests/sqlJudge.test.ts > SQL judge > D0-S2 uses hidden duplicate-user ask row so COUNT(*) wrong answer differs
  ✓ tests/pythonJudge.test.ts > Python judge > 1-12 reference passes and two typical wrong solutions are rejected
  ✓ tests/pythonJudge.test.ts > Python judge > D0-P2 reference passes and wrong solutions are rejected
  ✓ tests/writing.test.ts > writing self-assessment evidence > rejects empty essay and 见正文
  ✓ tests/writing.test.ts > writing self-assessment evidence > requires evidence excerpt and average >= 4
+ ✓ tests/review.test.ts > review round > rejects the export-topic answer copied onto variant B
+ ✓ tests/review.test.ts > review round > accepts variant B when the phone history situation is written
+ ✓ tests/review.test.ts > review round > accepts variant A when materials are ordered
+ ✓ tests/review.test.ts > review round > rejects variant A when the answer is about phone history
  ✓ tests/unlock.test.ts > slice unlock order > opens only 1-01 at start
  ✓ tests/unlock.test.ts > slice unlock order > does not let skipped levels unlock or count as complete
  ✓ tests/unlock.test.ts > slice unlock order > follows 1-01 → 1-03 → 1-06 → 1-12
- ✓ tests/evidence.test.ts > B3 evidence must be found in full > rejects evidence whose prefix is in the essay but whose tail is not
- ✓ tests/evidence.test.ts > B3 evidence must be found in full > accepts a full excerpt and a quoted full excerpt
- ✓ tests/evidence.test.ts > B3 evidence must be found in full > still rejects 见正文
- ✓ tests/evidence.test.ts > B3 evidence must be found in full > fake prefix evidence blocks mastery for 1-06 rubric
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > keeps 1-01 pick rules
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > prefers unused variants then the older last-used one
  ✓ tests/retry-variants.test.ts > retry variant picking for 1-03/1-06/1-12 > startLevelRetry resets hints and records used
@@ -223,14 +273,18 @@
  ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant A reference passes; typical wrong rejected; empty row kept
  ✓ tests/retry-variants.test.ts > 1-12 retry variants: python organize > variant B reference passes; empty first row kept; wrong rejected
  ✓ tests/retry-variants.test.ts > hint3 mastery rule unchanged for retry start > startRetryVariant for 1-01 still clears hint3
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > rejects evidence whose prefix is in the essay but whose tail is not
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > accepts a full excerpt and a quoted full excerpt
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > still rejects 见正文
+ ✓ tests/evidence.test.ts > B3 evidence must be found in full > fake prefix evidence blocks mastery for 1-06 rubric
  ✓ tests/rubricScore.test.ts > displayed rubric score defaults > uses 4 when draft score is unset
  ✓ tests/rubricScore.test.ts > displayed rubric score defaults > writing mastery accepts unset scores as displayed 4 with evidence
  ✓ tests/hints.test.ts > three-level hints > blocks hints before first submit
  ✓ tests/hints.test.ts > three-level hints > unlocks level 1 after first submit, 2 after view+submit, 3 after view+submit
  ✓ tests/firstDecision.test.ts > first meaningful decision > 1-01 opens with three investigation actions and distinct materials
 
- Test Files  13 passed (13)
-      Tests  227 passed (227)
-   Start at  19:09:36
-   Duration  734ms (transform 568ms, setup 0ms, collect 1.09s, tests 514ms, environment 2ms, prepare 851ms)
+ Test Files  14 passed (14)
+      Tests  281 passed (281)
+   Start at  19:53:35
+   Duration  691ms (transform 461ms, setup 0ms, collect 938ms, tests 470ms, environment 2ms, prepare 813ms)
 

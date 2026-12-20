@@ -865,7 +865,14 @@ function activeRetryVariant(levelId: string): any | null {
   const lp = state.levels[levelId];
   const draft = lp.draft as any;
   const level = (content.levels as any)[levelId];
-  if (!draft.retry?.active || !draft.retry.current || !level.retryVariants) return null;
+  if (!draft.retry?.current || !level.retryVariants) return null;
+  // R-3：变体重试通过后 retry.active 置为 false，但输入框仍是该变体的作答。
+  // 已掌握且这次是在变体重试上通过时，继续展示通过的那道变体，避免正题题面配变体答案。
+  const masteredOnVariant =
+    !!lp.mastered &&
+    !draft.retry.active &&
+    (draft.masteredOnRetry === true || (draft.masteredOnRetry === undefined && draft.lastOk === true));
+  if (!draft.retry.active && !masteredOnVariant) return null;
   return level.retryVariants.find((v: any) => v.id === draft.retry.current) || null;
 }
 
@@ -873,7 +880,9 @@ function retryNotice(levelId: string, variantTitle: string, mastered: boolean): 
   return el("p", {
     className: "notice",
     text:
-      (mastered ? levelId + " 已掌握。" : levelId + " 还没有掌握。") +
+      (mastered
+        ? levelId + " 已掌握：这一关是在变体重试「" + variantTitle + "」上通过的。下面的题面和输入框都是这道变体的内容。"
+        : levelId + " 还没有掌握。") +
       "按规则，重试从 " +
       levelId +
       " 的变体里抽，不再做正题。当前变体：「" +
@@ -943,7 +952,9 @@ function renderLevel103() {
     "div",
     { className: "card stack" },
     el("h1", {
-      text: isRetry ? "1-03 重试 · 变体：" + variant.title : "1-03 " + level.title,
+      text: isRetry
+        ? (lp.mastered ? "1-03 已掌握 · 通过变体：" : "1-03 重试 · 变体：") + variant.title
+        : "1-03 " + level.title,
     }),
     isRetry ? retryNotice("1-03", variant.title, lp.mastered) : null,
     lp.usedHint3OnMasteryAttempt
@@ -1116,6 +1127,7 @@ function renderLevel103() {
             if (attemptOk) {
               if (!wasMastered) applyMetrics({ trust: 2 });
               if (isRetry && draft.retry) draft.retry.active = false;
+              draft.masteredOnRetry = isRetry;
               fb = {
                 wrong:
                   "查询正确，局限说明也回答了这个结果不能证明" +
@@ -1248,7 +1260,9 @@ function renderLevel106() {
       "div",
       { className: "card stack" },
       el("h1", {
-        text: isRetry ? "1-06 重试 · 变体：" + variant.title : "1-06 " + level.title,
+        text: isRetry
+        ? (lp.mastered ? "1-06 已掌握 · 通过变体：" : "1-06 重试 · 变体：") + variant.title
+        : "1-06 " + level.title,
       }),
       isRetry ? retryNotice("1-06", variant.title, lp.mastered) : null,
       lp.usedHint3OnMasteryAttempt
@@ -1297,6 +1311,7 @@ function renderLevel106() {
             if (m.attemptMastered) {
               if (!wasMastered) applyMetrics({ trust: 2 });
               if (isRetry && draft.retry) draft.retry.active = false;
+              draft.masteredOnRetry = isRetry;
               fb = {
                 wrong: "自评满足掌握条件。",
                 why: "作文写出了谁和场景、可检查的完成标准，以及标出的假设和验证办法，并且每个维度都有原文依据。",
@@ -1381,7 +1396,9 @@ function renderLevel112() {
       "div",
       { className: "card stack" },
       el("h1", {
-        text: isRetry ? "1-12 重试 · 变体：" + variant.title : "1-12 " + level.title,
+        text: isRetry
+        ? (lp.mastered ? "1-12 已掌握 · 通过变体：" : "1-12 重试 · 变体：") + variant.title
+        : "1-12 " + level.title,
       }),
       isRetry ? retryNotice("1-12", variant.title, lp.mastered) : null,
       lp.usedHint3OnMasteryAttempt
@@ -1430,6 +1447,7 @@ function renderLevel112() {
               if (m.attemptMastered) {
                 if (!wasMastered) applyMetrics({ trust: 2 });
                 if (isRetry && draft.retry) draft.retry.active = false;
+                draft.masteredOnRetry = isRetry;
                 fb = {
                   wrong: "列表收齐，三类字段分开，空条目正确保留。",
                   why: "整理方式让事实、用户解释和我方推断可以分开看。",

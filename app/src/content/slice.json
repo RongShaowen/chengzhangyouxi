@@ -147,22 +147,22 @@
           {
             "id": "who",
             "label": "谁",
-            "placeholder": "例如：律所接待律师"
+            "placeholder": "写具体角色，不要只写“用户”"
           },
           {
             "id": "situation",
             "label": "在什么情况下",
-            "placeholder": "例如：要把上周咨询记录交给主办律师核对时"
+            "placeholder": "写清这件事在什么场景下发生"
           },
           {
             "id": "goal",
             "label": "要完成什么",
-            "placeholder": "例如：拿到约定范围内的咨询记录"
+            "placeholder": "写清对方要完成的具体事项"
           },
           {
             "id": "done",
             "label": "怎样算完成",
-            "placeholder": "例如：抽查时导出内容是咨询记录而不是收费说明"
+            "placeholder": "写一条别人能抽查的完成标准"
           }
         ]
       },
