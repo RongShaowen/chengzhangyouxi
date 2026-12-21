@@ -168,3 +168,8 @@
 - 同步内容：同步专家评审单元 2 第 2 轮通过报告（`reviews/stage2-unit2-review-r2.md`）、单元 2 工程交接（`handoffs/stage2-unit2-eng.md`）、单元 3 课程与设计启动交接（`handoffs/stage2-unit3-curriculum.md`、`handoffs/stage2-unit3-design.md`）及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-163029/`。
 - 状态：阶段 2 单元 2 放行进入工程实现，同时并行启动单元 3（1-13 至 1-18 + U3-SKIP）课程与设计，试玩测试实机复核单元 1 中；未部署公网。
+
+## 2026-12-21 16:34（Asia/Shanghai）
+- 同步内容：同步游戏设计师交付的阶段 2 单元 3 流程设计（`design/stage2-unit3-flow.md`，待专家评审）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-163424/`。
+- 状态：等待课程设计师交回单元 3 题库后一并送专家评审；同时试玩测试实机复核单元 1、工程师实现单元 2 中；未部署公网。
