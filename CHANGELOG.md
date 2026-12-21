@@ -118,3 +118,8 @@
 - 同步内容：同步工程师阶段 2 底座与 E4 修复交付（`app/STAGE2-PREP.md`、6 单元/跳级底座代码、301 项单测与 48 + 110 项浏览器验证报告）及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-154701/`。
 - 状态：阶段 2 底座与 E4 修复已完成（0 报错、0 404），单元 1 课程与设计按专家意见修订中，未部署公网。
+
+## 2026-12-21 15:49（Asia/Shanghai）
+- 同步内容：同步游戏设计师修订后的 `design/stage2-unit1-flow.md`（落实 D-1 至 D-6 及制作人 4 项口径裁定，待专家第 2 轮复核）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-154908/`。
+- 状态：等待课程设计师交回 `curriculum/stage2-unit1-items.md` 修订稿后一并送专家评审复核；未部署公网。
