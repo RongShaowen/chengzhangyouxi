@@ -173,3 +173,8 @@
 - 同步内容：同步游戏设计师交付的阶段 2 单元 3 流程设计（`design/stage2-unit3-flow.md`，待专家评审）。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-163424/`。
 - 状态：等待课程设计师交回单元 3 题库后一并送专家评审；同时试玩测试实机复核单元 1、工程师实现单元 2 中；未部署公网。
+
+## 2026-12-21 16:36（Asia/Shanghai）
+- 同步内容：同步试玩测试阶段 2 单元 1 实机报告（`qa/stage2-unit1-playtest.md`，结论：通过，0 阻断、0 报错、0 404）及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-163639/`。
+- 状态：阶段 2 单元 1 闭环通过（专家评审 + 工程实现 + 实机试玩）；工程师实现单元 2 中，单元 3 题库编写中；未部署公网。
