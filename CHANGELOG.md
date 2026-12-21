@@ -128,3 +128,8 @@
 - 同步内容：同步课程设计师修订后的 `curriculum/stage2-unit1-items.md`（落实 C-1 至 C-8、补齐 U1-SKIP-B 完整重考套）、专家第 2 轮复核交接 `handoffs/stage2-unit1-expert-recheck.md` 及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-155338/`。
 - 状态：阶段 2 单元 1 课程与设计修订稿已齐备，进入专家评审第 2 轮复核；未部署公网。
+
+## 2026-12-21 15:57（Asia/Shanghai）
+- 同步内容：同步专家评审第 2 轮通过报告（`reviews/stage2-unit1-review-r2.md`）、单元 1 工程实现交接（`handoffs/stage2-unit1-eng.md`）、单元 2 课程与设计启动交接（`handoffs/stage2-unit2-curriculum.md`、`handoffs/stage2-unit2-design.md`）及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-155736/`。
+- 状态：阶段 2 单元 1 放行进入工程实现，同时并行启动单元 2（1-07 至 1-12 + U2-SKIP）课程与设计；未部署公网。

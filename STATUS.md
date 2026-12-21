@@ -1,5 +1,14 @@
 # STATUS
 
+更新时间：2026-12-21 15:57（Asia/Shanghai）
+当前阶段：专家评审第 2 轮放行阶段 2 单元 1（结论：通过）。已并行派发：① 工程师实现单元 1（含 `sqlJudge.ts` 排序比对、`chapterUnlock.ts` 按序号解锁与存档迁移）；② 课程设计师与游戏设计师并行启动单元 2（1-07 至 1-12 + U2-SKIP）。未部署公网。
+
+## 2026-12-21 15:57 单元 1 第 2 轮专家评审通过，放行工程实现并并行启动单元 2
+- 复核报告：`/workspace/project/reviews/stage2-unit1-review-r2.md`（通过；8/8 SQL、30/30 错解、5/5 决策防蒙混、D-1..D-6 全部通过）
+- 单元 1 工程交接：`/workspace/project/handoffs/stage2-unit1-eng.md`
+- 单元 2 课程交接：`/workspace/project/handoffs/stage2-unit2-curriculum.md`
+- 单元 2 设计交接：`/workspace/project/handoffs/stage2-unit2-design.md`
+
 更新时间：2026-12-21 15:54（Asia/Shanghai）
 当前阶段：课程设计师与游戏设计师均已交回阶段 2 单元 1 修订稿，已转交专家评审进行第 2 轮复核；工程师已完成底座与 E4 修复。未部署公网。
 
