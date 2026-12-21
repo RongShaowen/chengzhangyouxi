@@ -98,3 +98,8 @@
 - 同步内容：新增试玩测试 R-1 至 R-4 复核通过报告（`qa/stage1-playtest-recheck-r1-r4.md`，构建 `assets/index-6C8GoQmL.js`），更新 `STATUS.md` 与 `DECISIONS.md`，准备向 Kent 呈交阶段 1 验收门。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261220-202013/`。
 - 状态：阶段 1 验收门待 Kent 批复，未部署公网。
+
+## 2026-12-21 15:32（Asia/Shanghai）
+- 同步内容：记录 Kent 批准阶段 1 验收门并直接启动阶段 2 的三项拍板（`STATUS.md`、`DECISIONS.md`），新增阶段 2 单元 1 课程、设计与工程底座三份开工交接文件（`handoffs/stage2-unit1-curriculum.md`、`handoffs/stage2-unit1-design.md`、`handoffs/stage2-eng-prep.md`）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-153202/`。
+- 状态：阶段 1 已获 Kent 批准，阶段 2 单元 1 已开工，未部署公网。

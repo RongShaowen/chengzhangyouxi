@@ -1,5 +1,19 @@
 # STATUS
 
+更新时间：2026-12-21 15:32（Asia/Shanghai）
+当前阶段：Kent 已批准阶段 1 验收门并指令直接进入阶段 2（第 1 章 36 关 + Boss 关，按单元推进）。已启动阶段 2 单元 1（接住第一个需求：1-01 至 1-06 + U1-SKIP）及工程底座准备。未部署公网。
+
+## 2026-12-21 15:32 Kent 批准阶段 1 验收门，启动阶段 2 单元 1
+交接文件：
+- /workspace/project/handoffs/stage2-unit1-curriculum.md（课程设计师：1-02、1-04、1-05 正题+2变体及单元 1 跳级测验）
+- /workspace/project/handoffs/stage2-unit1-design.md（游戏设计师：第 1 章 6 单元导航、单元 1 剧情数值、跳级测验交互）
+- /workspace/project/handoffs/stage2-eng-prep.md（工程师：关闭 E4 `favicon.ico` 404、搭建阶段 2 单元与跳级测验/导入导出底座）
+
+- Kent 三项拍板：
+  1. 批准阶段 1，直接进入阶段 2。
+  2. 真人试玩（G3，SUS ≥80）等阶段 2 完成第 1 章后再安排。
+  3. GitHub 同步例行保持暂停，每次改动由制作人手动按四项硬规则（备份、更新记录、git、README）推送。
+
 更新时间：2026-12-20 20:20（Asia/Shanghai）
 当前阶段：试玩测试已完成 R-1 至 R-4 复核（`/workspace/project/qa/stage1-playtest-recheck-r1-r4.md`，构建 `assets/index-6C8GoQmL.js`），R-1 至 R-4 全部通过，P-1 至 P-8 无回退，未发现新漏洞。阶段 1 验收门材料已齐备，现向 Kent 呈交阶段 1 验收门清单与决策项，等待 Kent 批准。不要称为阶段 1 完成，未部署公网，未批准前不进入阶段 2。
 
