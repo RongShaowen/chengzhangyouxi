@@ -1,5 +1,13 @@
 # STATUS
 
+更新时间：2026-12-21 16:21（Asia/Shanghai）
+当前阶段：专家评审完成阶段 2 单元 2 第 1 轮评审（需修改，共 4 处必改项）；制作人已裁定第 7 节登记项并退回课程与设计并行修订；试玩测试正在实机复核单元 1。未部署公网。
+
+## 2026-12-21 16:21 单元 2 第 1 轮专家评审需修改（4 处必改），裁定口径并退回修订
+- 评审报告：`/workspace/project/reviews/stage2-unit2-review.md`
+- 课程退回：`/workspace/project/handoffs/stage2-unit2-fix-curriculum.md`（U2-C-1、U2-C-2 及 S1..S3）
+- 设计退回：`/workspace/project/handoffs/stage2-unit2-fix-design.md`（U2-D-1、U2-D-2 及 S1）
+
 更新时间：2026-12-21 16:19（Asia/Shanghai）
 当前阶段：工程师已完成阶段 2 单元 1 工程实现（322/322 单测、36/36 Playwright E2E、0 报错/0 404），已派发试玩测试进行实机试玩；专家评审正在评审单元 2。未部署公网。
 

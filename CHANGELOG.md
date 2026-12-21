@@ -148,3 +148,8 @@
 - 同步内容：同步工程师阶段 2 单元 1 完整工程实现（`app/STAGE2-UNIT1.md`、`unit1-new.json`、`migration.ts`、`skipGrading.ts`、`unit1Views.ts`、322 项单测与 36 项 E2E 验证报告）、试玩交接（`handoffs/stage2-unit1-playtest.md`）及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-161849/`。
 - 状态：阶段 2 单元 1 已进入试玩测试实机复核，单元 2 正在专家评审第 1 轮；未部署公网。
+
+## 2026-12-21 16:20（Asia/Shanghai）
+- 同步内容：同步专家评审阶段 2 单元 2 第 1 轮报告（`reviews/stage2-unit2-review.md`）、制作人裁定（`DECISIONS.md`、`STATUS.md`）及课程与设计修订交接（`handoffs/stage2-unit2-fix-curriculum.md`、`handoffs/stage2-unit2-fix-design.md`）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-162027/`。
+- 状态：阶段 2 单元 2 仅 4 处必改项退回修订中，试玩测试正在实机复核单元 1；未部署公网。
