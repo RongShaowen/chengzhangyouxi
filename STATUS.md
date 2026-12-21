@@ -1,5 +1,13 @@
 # STATUS
 
+更新时间：2026-12-21 16:28（Asia/Shanghai）
+当前阶段：阶段 2 单元 2 课程与设计修订稿已齐备，送交专家评审第 2 轮复核；试玩测试正在实机复核单元 1。未部署公网。
+
+## 2026-12-21 16:28 单元 2 修订齐备，送专家评审第 2 轮复核
+- 课程修订：`/workspace/project/curriculum/stage2-unit2-items.md`（U2-C-1/C-2/S1..S3 已改并重测）
+- 设计修订：`/workspace/project/design/stage2-unit2-flow.md`（U2-D-1/D-2/S1 与第 7 节确定规则已改）
+- 复核交接：`/workspace/project/handoffs/stage2-unit2-expert-recheck.md`
+
 更新时间：2026-12-21 16:21（Asia/Shanghai）
 当前阶段：专家评审完成阶段 2 单元 2 第 1 轮评审（需修改，共 4 处必改项）；制作人已裁定第 7 节登记项并退回课程与设计并行修订；试玩测试正在实机复核单元 1。未部署公网。
 
