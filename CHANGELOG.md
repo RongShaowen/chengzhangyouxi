@@ -153,3 +153,8 @@
 - 同步内容：同步专家评审阶段 2 单元 2 第 1 轮报告（`reviews/stage2-unit2-review.md`）、制作人裁定（`DECISIONS.md`、`STATUS.md`）及课程与设计修订交接（`handoffs/stage2-unit2-fix-curriculum.md`、`handoffs/stage2-unit2-fix-design.md`）。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-162027/`。
 - 状态：阶段 2 单元 2 仅 4 处必改项退回修订中，试玩测试正在实机复核单元 1；未部署公网。
+
+## 2026-12-21 16:22（Asia/Shanghai）
+- 同步内容：同步游戏设计师修订后的 `design/stage2-unit2-flow.md`（落实 U2-D-1、U2-D-2、U2-D-S1 及第 7 节已裁定规则记录，待专家复核）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-162246/`。
+- 状态：等待课程设计师交回单元 2 修订稿后一并送专家第 2 轮复核；试玩测试实机复核单元 1 中；未部署公网。
