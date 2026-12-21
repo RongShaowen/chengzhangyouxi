@@ -1,5 +1,13 @@
 # STATUS
 
+更新时间：2026-12-21 16:10（Asia/Shanghai）
+当前阶段：阶段 2 单元 2 课程与设计均已交付，已合并转交专家评审（第 1 轮）；工程师正在实现单元 1。未部署公网。
+
+## 2026-12-21 16:10 单元 2 课程与设计齐备，送专家评审第 1 轮
+- 课程题库：`/workspace/project/curriculum/stage2-unit2-items.md`（24 题，含 11 SQL / 8 决策 / 5 Python 及 U2-SKIP 首套与套 B）
+- 流程设计：`/workspace/project/design/stage2-unit2-flow.md`
+- 评审交接：`/workspace/project/handoffs/stage2-unit2-expert-review.md`
+
 更新时间：2026-12-21 15:57（Asia/Shanghai）
 当前阶段：专家评审第 2 轮放行阶段 2 单元 1（结论：通过）。已并行派发：① 工程师实现单元 1（含 `sqlJudge.ts` 排序比对、`chapterUnlock.ts` 按序号解锁与存档迁移）；② 课程设计师与游戏设计师并行启动单元 2（1-07 至 1-12 + U2-SKIP）。未部署公网。
 

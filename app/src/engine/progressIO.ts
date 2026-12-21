@@ -1,5 +1,6 @@
 import type { ProgressState } from "../types";
 import { PROGRESS_SCHEMA_VERSION } from "../types";
+import { migrateStage1Progress, needsStage2Unit1Migration } from "./migration";
 
 export const PROGRESS_FORMAT = "qinglan-pm-progress";
 
@@ -16,7 +17,7 @@ function bad(msg: string): never {
   throw new Error("进度文件结构损坏：" + msg);
 }
 
-/** 导出为规范 JSON：带格式标识与结构版本，同时保留阶段 1 的全部字段（version: 1）。 */
+/** 导出为规范 JSON：带格式标识与结构版本，同时保留阶段 1 的全部字段（version: 1）与阶段 2 迁移/跳级字段。 */
 export function exportProgress(state: ProgressState): string {
   const out = {
     format: PROGRESS_FORMAT,
@@ -31,11 +32,11 @@ export function exportProgress(state: ProgressState): string {
 
 /**
  * 导入进度。接受：
- * - 阶段 1 旧版导出（没有 format / schemaVersion，version: 1）
- * - 阶段 2 导出（format: qinglan-pm-progress，schemaVersion ≤ 2）
+ * - 阶段 1 旧版导出（没有 format / schemaVersion，version: 1），导入后自动执行阶段 2 单元 1 迁移；
+ * - 阶段 2 导出（format: qinglan-pm-progress，schemaVersion ≤ 2），若尚未迁移同样执行同一套迁移；
  * 非法 JSON 或结构损坏时抛出带中文说明的错误；调用方不替换当前进度。
  */
-export function importProgress(raw: string): ProgressState {
+export function importProgress(raw: string, nowIso?: string): ProgressState {
   let data: unknown;
   try {
     data = JSON.parse(raw);
@@ -94,7 +95,7 @@ export function importProgress(raw: string): ProgressState {
       if (!/^U[1-6]-SKIP$/.test(id)) bad("跳级测验编号无效：" + id + "。当前进度没有改变。");
       if (!isObj(rec)) bad("跳级测验 " + id + " 的记录不是对象。当前进度没有改变。");
       if (!SKIP_STATUSES.includes(String(rec.status))) bad("跳级测验 " + id + " 的状态无效。当前进度没有改变。");
-      for (const k of ["drafts", "submittedAnswers", "results"]) {
+      for (const k of ["drafts", "submittedAnswers", "results", "activeQuestionMap", "carriedOver"]) {
         if (rec[k] !== undefined && !isObj(rec[k])) bad("跳级测验 " + id + " 的 " + k + " 不是对象。当前进度没有改变。");
       }
     }
@@ -103,11 +104,15 @@ export function importProgress(raw: string): ProgressState {
   const { format: _f, exportedAt: _e, ...rest } = data;
   void _f;
   void _e;
-  const state = rest as unknown as ProgressState;
-  state.schemaVersion = PROGRESS_SCHEMA_VERSION;
+  let state = rest as unknown as ProgressState;
   state.skipTests = (state.skipTests as ProgressState["skipTests"]) || {};
   for (const lp of Object.values(state.levels)) {
     lp.draft ||= {};
+  }
+  if (needsStage2Unit1Migration(state)) {
+    state = migrateStage1Progress(state, nowIso).state;
+  } else {
+    state.schemaVersion = PROGRESS_SCHEMA_VERSION;
   }
   return state;
 }

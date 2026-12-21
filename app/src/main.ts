@@ -4,7 +4,10 @@ import { judgeRewrite } from "./engine/rewriteJudge";
 import {
   startRetryVariant,
   startLevelRetry,
+  VARIANTS_102,
   VARIANTS_103,
+  VARIANTS_104,
+  VARIANTS_105,
   VARIANTS_106,
   VARIANTS_112,
   type RetryState,
@@ -12,8 +15,10 @@ import {
 import {
   defaultProgress,
   emptyHintState,
+  emptyLevelProgress,
   type HintState,
   type FeedbackBlocks,
+  type Metrics,
   type ProgressState,
 } from "./types";
 import {
@@ -23,25 +28,27 @@ import {
   importProgress,
   downloadText,
 } from "./engine/store";
-import { SLICE_ORDER, statusesFor } from "./engine/unlock";
 import {
   CHAPTER1_UNITS,
+  CHAPTER1_LEVEL_ORDER,
   CHAPTER1_BOSS,
+  getLevelContent,
   getReviewedSkipQuiz,
-
 } from "./content/registry";
-import { chapterView, skipEntryState } from "./engine/chapterUnlock";
+import { chapterView, chapterProgressCount, skipEntryState } from "./engine/chapterUnlock";
+import { migrationNoticeText } from "./engine/migration";
 import {
   enterSkipTest,
   leaveSkipTest,
-  saveSkipDraft,
-  submitSkipQuestion,
-  restoreSkipAnswer,
   skipStatusLabel,
   passedSkipUnits,
-  type SkipGrader,
-  type SkipQuestionDef,
 } from "./engine/skipTest";
+import {
+  renderLevel102View,
+  renderLevel104Or105View,
+  renderSkipTestView,
+  type ViewContext,
+} from "./ui/unit1Views";
 import {
   canOpenHint,
   markHintOpened,
@@ -79,15 +86,21 @@ let lastMetricFlash: Partial<Record<keyof ProgressState["metrics"], number>> = {
 
 function masteredMap(): Record<string, boolean> {
   const m: Record<string, boolean> = {};
-  for (const id of SLICE_ORDER) m[id] = !!state.levels[id]?.mastered;
+  for (const id of CHAPTER1_LEVEL_ORDER) m[id] = !!state.levels[id]?.mastered;
   return m;
 }
 
 function applyStatuses() {
-  const st = statusesFor(masteredMap());
-  for (const id of SLICE_ORDER) {
-    if (!state.levels[id]) continue;
-    state.levels[id].status = state.levels[id].mastered ? "mastered" : st[id];
+  const view = chapterView(masteredMap(), passedSkipUnits(state));
+  for (const id of CHAPTER1_LEVEL_ORDER) {
+    if (!state.levels[id]) state.levels[id] = emptyLevelProgress("locked");
+    const st = view.levels[id];
+    state.levels[id].status =
+      st === "mastered"
+        ? "mastered"
+        : st === "open" || st === "skip-completed"
+          ? "open"
+          : "locked";
   }
 }
 
@@ -180,6 +193,49 @@ function diagnosticSqlFail(item: any, values: unknown[][]): string {
   return "错在哪：查询结果和题目要求不一致。得到：" + got + "。为什么：返回的行或数量没有对上题目。下次怎么做：对照题目要的字段和过滤条件再查一次。";
 }
 
+function clampMetric(key: keyof Metrics, value: number): number {
+  if (key === "trust" || key === "morale" || key === "techDebt") {
+    return Math.max(0, Math.min(100, value));
+  }
+  return value;
+}
+
+/** 按关结算（flow.md 4.2）：每关只保留一笔结算，掌握前按基线替换不叠加，掌握后固定不再改。 */
+function settleLevelMetrics(levelId: string, delta: Partial<Metrics>, isMastery: boolean) {
+  const lp = state.levels[levelId];
+  if (!lp || lp.settledOnMastery) return;
+  if (!lp.baselineMetrics) lp.baselineMetrics = { ...state.metrics };
+  lastMetricFlash = {};
+  const next: Metrics = { ...lp.baselineMetrics };
+  for (const [k, v] of Object.entries(delta || {})) {
+    const key = k as keyof Metrics;
+    if (typeof v !== "number" || !(key in next)) continue;
+    next[key] = clampMetric(key, next[key] + v);
+    lastMetricFlash[key] = v;
+  }
+  state.metrics = next;
+  if (isMastery) lp.settledOnMastery = true;
+}
+
+/** 单元 1 跳级通过汇总结算（flow.md 5.8）：补足到 unit1StartMetrics 信任 +8、士气 +2，不扣现金。 */
+function settleUnit1SkipMetrics() {
+  const rec = state.skipTests?.["U1-SKIP"];
+  if (!rec || rec.status !== "passed" || rec.metricsSettled) return;
+  const start = state.unit1StartMetrics || (content.metrics as Metrics);
+  const targetTrust = clampMetric("trust", start.trust + 8);
+  const targetMorale = clampMetric("morale", start.morale + 2);
+  lastMetricFlash = {};
+  if (state.metrics.trust < targetTrust) {
+    lastMetricFlash.trust = targetTrust - state.metrics.trust;
+    state.metrics.trust = targetTrust;
+  }
+  if (state.metrics.morale < targetMorale) {
+    lastMetricFlash.morale = targetMorale - state.metrics.morale;
+    state.metrics.morale = targetMorale;
+  }
+  rec.metricsSettled = true;
+}
+
 function markMastered(levelId: string, usedHint3: boolean) {
   const lp = state.levels[levelId];
   if (masteryBlockedByHint3(usedHint3)) {
@@ -197,6 +253,7 @@ function markMastered(levelId: string, usedHint3: boolean) {
   lp.mastered = true;
   lp.status = "mastered";
   lp.usedHint3OnMasteryAttempt = false;
+  if (!lp.masteredAt) lp.masteredAt = new Date().toISOString();
   applyStatuses();
   return { mastered: true, attemptMastered: true, note: "已记为掌握。" };
 }
@@ -290,31 +347,55 @@ const TYPE_LABEL: Record<string, string> = { decision: "决策", sql: "SQL", pyt
  * 第 1 章单元总览（阶段 2 底座）。只展示，不改变阶段 1 的导航与解锁。
  * 跳级测验：题库未评审交付时只显示“尚未开放”，不放假题。
  */
+function viewCtx(): ViewContext {
+  return {
+    state,
+    el,
+    feedbackCard,
+    hintPanel,
+    activeRetryVariant,
+    retryNotice,
+    startPendingRetry,
+    markMastered,
+    settleLevelMetrics,
+    settleUnit1SkipMetrics,
+    persist,
+    render,
+  };
+}
+
 function chapterPanel() {
-  const view = chapterView(masteredMap(), passedSkipUnits(state));
+  const mMap = masteredMap();
+  const skipUnits = passedSkipUnits(state);
+  const view = chapterView(mMap, skipUnits);
+  const prog = chapterProgressCount(mMap, skipUnits);
   const box = el(
     "details",
     { className: "notice chapter-overview", id: "chapter-overview" },
-    el("summary", {}, el("strong", { text: "第 1 章 · 6 个单元总览" })),
+    el("summary", {}, el("strong", { text: "第 1 章 · 6 个单元总览（" + prog.completed + " / " + prog.total + " 关）" })),
     el("p", {
       className: "muted",
-      text: "按单元推进。尚未交付的关卡标为“待交付”，不记为已完成。单元跳级测验在正式题库评审通过前不开放。",
+      text: "按单元逐关开放。尚未交付的单元标为「尚未交付 · 下一单元」，绝不显示为已完成。",
     }),
   );
   for (const u of CHAPTER1_UNITS) {
     const us = view.units[u.id];
+    const deliveryText = us.status === "not-delivered" ? "尚未交付 · 下一单元" : "已开放";
     const unitLabel =
       us.status === "completed"
-        ? us.completedBy === "skip" ? "已完成（跳级）" : "已完成"
-        : us.status === "open" ? "进行中" : us.status === "locked" ? "未解锁" : "待交付";
+        ? us.completedBy === "skip" ? "已完成（跳级测验通过）" : "已完成（6 关全部掌握）"
+        : us.status === "open"
+          ? "进行中：已掌握 " + u.levels.filter((l) => mMap[l.id]).length + " / 6"
+          : us.status === "locked" ? "未打开：先完成单元 " + (u.unit - 1) : "尚未交付 · 下一单元";
     const ul = el("ul", { className: "muted chapter-levels" });
     for (const l of u.levels) {
       const st = view.levels[l.id];
       const label =
-        st === "mastered" ? "已掌握"
-          : st === "skip-completed" ? "跳级完成"
-            : st === "not-delivered" ? "待交付"
-              : st === "open" ? "已开放" : "未解锁";
+        st === "mastered"
+          ? us.status === "not-delivered" ? "已掌握（阶段 1 切片保留），单元 " + u.unit + " 交付后继续有效" : "已掌握"
+          : st === "skip-completed" ? "跳级通过（视同完成）"
+            : st === "not-delivered" ? "尚未交付"
+              : st === "open" ? "可进入" : "未打开：先掌握上一关";
       ul.append(el("li", { "data-level": l.id, text: l.id + " " + l.title + "（" + (TYPE_LABEL[l.type] || l.type) + "）· " + label }));
     }
     const quiz = getReviewedSkipQuiz(u.skipTestId);
@@ -322,15 +403,37 @@ function chapterPanel() {
     const rec = state.skipTests?.[u.skipTestId];
     const skipLine = el("p", { className: "muted skip-entry", "data-skip": u.skipTestId });
     if (entry === "not-open") {
-      skipLine.textContent = u.skipTestId + " 单元跳级测验 · 尚未开放（题库待评审交付）";
-    } else {
-      skipLine.textContent = u.skipTestId + " 单元跳级测验 · " + (entry === "locked" ? "暂不可进入" : skipStatusLabel(rec));
-      if (entry === "available" && rec?.status !== "passed") {
+      skipLine.textContent = u.skipTestId + " 单元跳级测验 · 尚未开放";
+    } else if (entry === "completed") {
+      skipLine.textContent = u.skipTestId + " 单元跳级测验 · " + (rec?.status === "passed" ? "已通过 · 查看成绩" : "本单元已完成");
+      if (rec?.status === "passed") {
         skipLine.append(
           " ",
           el("button", {
             className: "btn secondary",
-            text: rec && rec.status !== "not_started" ? "继续跳级测验" : "开始跳级测验",
+            text: "查看成绩",
+            onClick: async () => {
+              state.currentScreen = u.skipTestId;
+              await persist();
+              render();
+            },
+          }),
+        );
+      }
+    } else {
+      skipLine.textContent = u.skipTestId + " 单元跳级测验 · " + (entry === "locked" ? "暂不可进入" : skipStatusLabel(rec));
+      if (entry === "available") {
+        const btnText =
+          rec?.status === "failed"
+            ? "再试跳级测验（换一套新题）"
+            : rec && rec.status !== "not_started"
+              ? "继续跳级测验"
+              : "跳级测验";
+        skipLine.append(
+          " ",
+          el("button", {
+            className: "btn secondary",
+            text: btnText,
             onClick: async () => {
               enterSkipTest(state, quiz!);
               state.currentScreen = u.skipTestId;
@@ -343,78 +446,20 @@ function chapterPanel() {
     }
     box.append(
       el("div", { className: "chapter-unit", "data-unit": u.id },
-        el("strong", { text: "单元 " + u.unit + " " + u.title + " · " + unitLabel }),
+        el("strong", { text: "单元 " + u.unit + " " + u.title + " · " + deliveryText }),
+        us.status !== "not-delivered" ? el("p", { className: "muted", text: unitLabel }) : null,
         ul,
         skipLine,
       ),
     );
   }
   box.append(el("p", { className: "muted", "data-boss": CHAPTER1_BOSS.id, text: CHAPTER1_BOSS.id + " Boss 关 · 预留（单元 6 完成后进入）" }));
+  box.append(el("p", { className: "muted", text: "后测未开放：Boss 1 还没有达到 80%。通过 Boss 1 后开放后测。" }));
   return box;
 }
 
-/** 跳级测验界面：仅在对应题库已评审交付时可达；无提示。判题器在题库交付时接入。 */
-const skipGraders: Record<string, SkipGrader> = {};
-
 function renderSkipTest(skipId: string): HTMLElement {
-  const quiz = getReviewedSkipQuiz(skipId);
-  const root = el("section", { className: "stack" });
-  if (!quiz) {
-    root.append(el("div", { className: "card", text: skipId + " 单元跳级测验尚未开放（题库待评审交付）。" }));
-    return root;
-  }
-  const rec = enterSkipTest(state, quiz);
-  root.append(
-    el("div", { className: "card stack" },
-      el("h1", { text: quiz.id + " " + quiz.title }),
-      el("p", { className: "notice", text: "跳级测验不提供提示，也不提供 AI 帮助。每一道题都达到掌握线才记为通过。可以中途保存，下次继续。" }),
-      el("p", { className: "status-text", "data-skip-status": rec.status, text: "状态：" + skipStatusLabel(rec) }),
-    ),
-  );
-  for (const q of quiz.questions as SkipQuestionDef[]) {
-    const answer = restoreSkipAnswer(rec, q.id);
-    const ta = el("textarea", { rows: "4", "data-skip-question": q.id }) as HTMLTextAreaElement;
-    ta.value = String(answer.answer ?? "");
-    ta.addEventListener("input", () => {
-      saveSkipDraft(state, quiz, q.id, { answer: ta.value });
-      persist();
-    });
-    const r = rec.results[q.id];
-    const grader = skipGraders[q.id];
-    root.append(
-      el("div", { className: "card stack" },
-        el("h2", { text: (TYPE_LABEL[q.type] || q.type) + " · " + q.id }),
-        el("p", { text: q.prompt }),
-        ta,
-        !!grader && rec.status !== "passed"
-          ? el("button", {
-              className: "btn",
-              text: "提交本题",
-              onClick: async () => {
-                const unit = CHAPTER1_UNITS.find((u) => u.skipTestId === skipId);
-                await submitSkipQuestion(state, quiz, q.id, { answer: ta.value }, grader, unit?.skipRequiredTypes || []);
-                await persist();
-                render();
-              },
-            })
-          : el("p", { className: "muted", text: "本题判题尚未接入。" }),
-        r?.submitted ? el("p", { className: "status-text", "data-tone": r.passed ? "ok" : "warn", text: r.passed ? "本题已通过。" : "本题未通过。" + (r.reason || "") }) : null,
-      ),
-    );
-  }
-  root.append(
-    el("button", {
-      className: "btn secondary",
-      text: "保存并离开",
-      onClick: async () => {
-        leaveSkipTest(state, quiz);
-        state.currentScreen = "1-01";
-        await persist();
-        render();
-      },
-    }),
-  );
-  return root;
+  return renderSkipTestView(viewCtx(), skipId);
 }
 
 /** 从跳级测验界面切到别的界面时，进行中的跳级测验记为“已离开”，草稿保留。 */
@@ -426,13 +471,23 @@ function markSkipLeftIfLeaving(nextScreen: string) {
 }
 
 function nav() {
+  const mMap = masteredMap();
+  const skipUnits = passedSkipUnits(state);
+  const view = chapterView(mMap, skipUnits);
+  const prog = chapterProgressCount(mMap, skipUnits);
+  const u1Rec = state.skipTests?.["U1-SKIP"];
+  const u1Done = view.units["U1"]?.status === "completed";
+
   const list = el("ul", { className: "list" });
   const items: { id: string; title: string; kind: string }[] = [
     { id: "1-01", title: "律所要个导出按钮", kind: "决策" },
     { id: "D0", title: "诊断测验", kind: "诊断" },
+    { id: "1-02", title: "五个追问挖场景", kind: "决策" },
     { id: "1-03", title: "查谁在用导出", kind: "SQL" },
+    { id: "1-04", title: "筛出抱怨的律所", kind: "SQL" },
+    { id: "1-05", title: "排序找重度用户", kind: "SQL" },
     { id: "1-06", title: "一页需求说明", kind: "写作" },
-    { id: "1-12", title: "用列表整理反馈", kind: "Python" },
+    { id: "U1-SKIP", title: "单元 1 跳级测验", kind: "跳级" },
     { id: "review", title: "复习回合", kind: "复习" },
   ];
   for (const it of items) {
@@ -454,14 +509,26 @@ function nav() {
           ? "可进入"
           : "需先掌握 1-01";
       disabled = !state.levels["1-01"].mastered;
+    } else if (it.id === "U1-SKIP") {
+      status = u1Rec?.status === "passed"
+        ? "已通过"
+        : u1Done
+          ? "本单元已完成"
+          : skipStatusLabel(u1Rec);
+      disabled = u1Done && u1Rec?.status !== "passed";
     } else {
-      const lp = state.levels[it.id];
+      const lp = state.levels[it.id] || emptyLevelProgress("locked");
+      const vSt = view.levels[it.id];
       status = lp.mastered
         ? "已掌握"
-        : lp.status === "open"
-          ? "进行中"
-          : "未解锁";
-      disabled = lp.status === "locked";
+        : vSt === "skip-completed"
+          ? "跳级通过"
+          : lp.usedHint3OnMasteryAttempt
+            ? "借助提示 3 完成"
+            : vSt === "open"
+              ? "可进入"
+              : "未解锁";
+      disabled = vSt === "locked" || vSt === "not-delivered";
     }
     const badgeClass =
       status.includes("掌握") || status.includes("已完成")
@@ -497,11 +564,33 @@ function nav() {
 
   const skipped = chapterPanel();
 
+  const showMigrationNotice =
+    state.migration?.stage2Unit1Done === true && state.migration.noticeDismissed === false;
+  const migrationBanner = showMigrationNotice
+    ? el(
+        "div",
+        { className: "notice stack", id: "migration-notice", role: "status" },
+        el("p", { text: migrationNoticeText(state) }),
+        el("button", {
+          className: "btn secondary",
+          id: "dismiss-migration-btn",
+          text: "我知道了",
+          onClick: async () => {
+            if (state.migration) state.migration.noticeDismissed = true;
+            await persist();
+            render();
+          },
+        }),
+      )
+    : null;
+
   return el(
     "aside",
     { className: "card nav" },
     el("h2", { text: content.meta.company + " · " + content.meta.product }),
     el("p", { className: "muted", text: content.meta.business }),
+    el("p", { className: "muted", id: "chapter-progress", text: "第 1 章 " + prog.completed + " / " + prog.total + " 关" }),
+    migrationBanner,
     list,
     skipped,
     importNotice ? el("p", { className: "status-text", id: "import-notice", "data-tone": importNotice.ok ? "ok" : "warn", role: "status", text: importNotice.text }) : null,
@@ -1004,7 +1093,10 @@ function renderDiagnostic() {
 
 
 function variantIdsFor(levelId: string): readonly string[] {
+  if (levelId === "1-02") return VARIANTS_102;
   if (levelId === "1-03") return VARIANTS_103;
+  if (levelId === "1-04") return VARIANTS_104;
+  if (levelId === "1-05") return VARIANTS_105;
   if (levelId === "1-06") return VARIANTS_106;
   if (levelId === "1-12") return VARIANTS_112;
   return [];
@@ -1013,7 +1105,7 @@ function variantIdsFor(levelId: string): readonly string[] {
 function activeRetryVariant(levelId: string): any | null {
   const lp = state.levels[levelId];
   const draft = lp.draft as any;
-  const level = (content.levels as any)[levelId];
+  const level = getLevelContent<any>(levelId) || (content.levels as any)[levelId];
   if (!draft.retry?.current || !level.retryVariants) return null;
   // R-3：变体重试通过后 retry.active 置为 false，但输入框仍是该变体的作答。
   // 已掌握且这次是在变体重试上通过时，继续展示通过的那道变体，避免正题题面配变体答案。
@@ -1044,7 +1136,8 @@ function startPendingRetry(levelId: string): HTMLElement | null {
   const lp = state.levels[levelId];
   const draft = lp.draft as any;
   if (lp.mastered || !draft.pendingRetry) return null;
-  const variants = ((content.levels as any)[levelId].retryVariants || []) as { title: string }[];
+  const levelObj = getLevelContent<any>(levelId) || (content.levels as any)[levelId];
+  const variants = (levelObj?.retryVariants || []) as { title: string }[];
   const titles = variants.map((v) => "「" + v.title + "」").join("或");
   return el(
     "div",
@@ -1059,6 +1152,9 @@ function startPendingRetry(levelId: string): HTMLElement | null {
         draft.limitation = "";
         draft.essay = "";
         draft.code = undefined;
+        draft.selections = {};
+        draft.lastStepResults = undefined;
+        draft.lastPreview = undefined;
         for (const key of Object.keys(draft)) {
           if (key.startsWith("lim_") || key.startsWith("s_") || key.startsWith("e_")) delete draft[key];
         }
@@ -1729,7 +1825,7 @@ function render() {
   applyStatuses();
   app.replaceChildren();
   const top = el("header", { className: "topbar" },
-    el("div", { className: "brand", text: "清澜科技 · 阶段 1 切片（待试玩评审，不称为完成）" }),
+    el("div", { className: "brand", text: "清澜科技 · 第 1 章 单元 1（待专家/试玩复核，不称为阶段 2 完成）" }),
     metricBar(),
   );
   const main = el("main", { className: "layout" }, nav());
@@ -1747,8 +1843,17 @@ function render() {
     case "D0":
       body = renderDiagnostic();
       break;
+    case "1-02":
+      body = renderLevel102View(viewCtx());
+      break;
     case "1-03":
       body = renderLevel103();
+      break;
+    case "1-04":
+      body = renderLevel104Or105View(viewCtx(), "1-04");
+      break;
+    case "1-05":
+      body = renderLevel104Or105View(viewCtx(), "1-05");
       break;
     case "1-06":
       body = renderLevel106();

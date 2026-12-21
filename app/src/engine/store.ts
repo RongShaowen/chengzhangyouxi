@@ -2,6 +2,7 @@ import { get as idbGet, set as idbSet, del as idbDel } from "idb-keyval";
 import type { ProgressState } from "../types";
 import { defaultProgress } from "../types";
 import content from "../content/slice.json";
+import { migrateStage1Progress, needsStage2Unit1Migration } from "./migration";
 export { exportProgress, importProgress, downloadText } from "./progressIO";
 
 export const PROGRESS_KEY = "qinglan-pm-stage1-progress";
@@ -43,11 +44,16 @@ export function resetProgressBackend() {
   backend = idbBackend;
 }
 
-export async function loadProgress(): Promise<ProgressState> {
+export async function loadProgress(nowIso?: string): Promise<ProgressState> {
   try {
     const saved = await backend.get(PROGRESS_KEY);
     if (saved && saved.version === 1) {
       if (!saved.skipTests) saved.skipTests = {};
+      if (needsStage2Unit1Migration(saved)) {
+        const { state: migrated } = migrateStage1Progress(saved, nowIso);
+        await backend.set(PROGRESS_KEY, migrated);
+        return migrated;
+      }
       return saved;
     }
   } catch {

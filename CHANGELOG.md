@@ -138,3 +138,8 @@
 - 同步内容：同步游戏设计师交付的阶段 2 单元 2 流程设计（`design/stage2-unit2-flow.md`，待专家评审）及顺手清理后的 `design/stage2-unit1-flow.md`（S-1 至 S-5）。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-160338/`。
 - 状态：等待课程设计师交回单元 2 题库后一并送专家评审，同时工程师正在实现单元 1；未部署公网。
+
+## 2026-12-21 16:09（Asia/Shanghai）
+- 同步内容：同步课程设计师交付的阶段 2 单元 2 题库（`curriculum/stage2-unit2-items.md`，24 题含 U2-SKIP 首套与套 B）、单元 2 专家评审交接（`handoffs/stage2-unit2-expert-review.md`）及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-160933/`。
+- 状态：阶段 2 单元 2 进入专家评审第 1 轮，同时工程师正在实现单元 1；未部署公网。
