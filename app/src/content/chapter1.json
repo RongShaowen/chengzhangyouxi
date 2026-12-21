@@ -1,0 +1,285 @@
+{
+  "chapter": 1,
+  "title": "第 1 章 · 初级 AI PM",
+  "source": "curriculum/chapter-1-levels.md（单元与关卡标题）、design/game-design.md 4.1/4.2（单元顺序解锁与跳级测验）",
+  "units": [
+    {
+      "unit": 1,
+      "id": "U1",
+      "title": "接住第一个需求",
+      "levels": [
+        {
+          "id": "1-01",
+          "type": "decision",
+          "title": "律所要个导出按钮"
+        },
+        {
+          "id": "1-02",
+          "type": "decision",
+          "title": "五个追问挖场景"
+        },
+        {
+          "id": "1-03",
+          "type": "sql",
+          "title": "查谁在用导出"
+        },
+        {
+          "id": "1-04",
+          "type": "sql",
+          "title": "筛出抱怨的律所"
+        },
+        {
+          "id": "1-05",
+          "type": "sql",
+          "title": "排序找重度用户"
+        },
+        {
+          "id": "1-06",
+          "type": "writing",
+          "title": "一页需求说明"
+        }
+      ],
+      "skipTest": {
+        "id": "U1-SKIP",
+        "requiredTypes": [
+          "decision",
+          "sql",
+          "writing"
+        ]
+      }
+    },
+    {
+      "unit": 2,
+      "id": "U2",
+      "title": "用数据说话",
+      "levels": [
+        {
+          "id": "1-07",
+          "type": "sql",
+          "title": "每天多少对话"
+        },
+        {
+          "id": "1-08",
+          "type": "sql",
+          "title": "按律所分组"
+        },
+        {
+          "id": "1-09",
+          "type": "sql",
+          "title": "对话连上委托"
+        },
+        {
+          "id": "1-10",
+          "type": "decision",
+          "title": "指标下跌先查什么"
+        },
+        {
+          "id": "1-11",
+          "type": "decision",
+          "title": "指出哪个指标不能代表成功"
+        },
+        {
+          "id": "1-12",
+          "type": "python",
+          "title": "用列表整理反馈"
+        }
+      ],
+      "skipTest": {
+        "id": "U2-SKIP",
+        "requiredTypes": [
+          "sql",
+          "decision",
+          "python"
+        ]
+      }
+    },
+    {
+      "unit": 3,
+      "id": "U3",
+      "title": "第一次用户访谈",
+      "levels": [
+        {
+          "id": "1-13",
+          "type": "decision",
+          "title": "挑对访谈对象"
+        },
+        {
+          "id": "1-14",
+          "type": "decision",
+          "title": "改掉诱导性问题"
+        },
+        {
+          "id": "1-15",
+          "type": "python",
+          "title": "循环给反馈打标签"
+        },
+        {
+          "id": "1-16",
+          "type": "python",
+          "title": "字典统计高频问题"
+        },
+        {
+          "id": "1-17",
+          "type": "decision",
+          "title": "用计数判断个例还是共性"
+        },
+        {
+          "id": "1-18",
+          "type": "writing",
+          "title": "访谈纪要与洞察"
+        }
+      ],
+      "skipTest": {
+        "id": "U3-SKIP",
+        "requiredTypes": [
+          "decision",
+          "python",
+          "writing"
+        ]
+      }
+    },
+    {
+      "unit": 4,
+      "id": "U4",
+      "title": "看懂大模型",
+      "levels": [
+        {
+          "id": "1-19",
+          "type": "decision",
+          "title": "从日志判断胡说出在哪一步"
+        },
+        {
+          "id": "1-20",
+          "type": "decision",
+          "title": "上下文与成本"
+        },
+        {
+          "id": "1-21",
+          "type": "sql",
+          "title": "抽出答错的对话"
+        },
+        {
+          "id": "1-22",
+          "type": "sql",
+          "title": "找问题最多的问题类型"
+        },
+        {
+          "id": "1-23",
+          "type": "python",
+          "title": "调用模拟模型接口"
+        },
+        {
+          "id": "1-24",
+          "type": "writing",
+          "title": "第一版系统提示词"
+        }
+      ],
+      "skipTest": {
+        "id": "U4-SKIP",
+        "requiredTypes": [
+          "decision",
+          "sql",
+          "python",
+          "writing"
+        ]
+      }
+    },
+    {
+      "unit": 5,
+      "id": "U5",
+      "title": "做个原型",
+      "levels": [
+        {
+          "id": "1-25",
+          "type": "decision",
+          "title": "原型验证哪个假设"
+        },
+        {
+          "id": "1-26",
+          "type": "python",
+          "title": "封装问答函数"
+        },
+        {
+          "id": "1-27",
+          "type": "python",
+          "title": "读写 JSON"
+        },
+        {
+          "id": "1-28",
+          "type": "sql",
+          "title": "子查询挑测试样本"
+        },
+        {
+          "id": "1-29",
+          "type": "sql",
+          "title": "给对话分层"
+        },
+        {
+          "id": "1-30",
+          "type": "writing",
+          "title": "可用性测试脚本"
+        }
+      ],
+      "skipTest": {
+        "id": "U5-SKIP",
+        "requiredTypes": [
+          "decision",
+          "python",
+          "sql",
+          "writing"
+        ]
+      }
+    },
+    {
+      "unit": 6,
+      "id": "U6",
+      "title": "上线第一个功能",
+      "levels": [
+        {
+          "id": "1-31",
+          "type": "decision",
+          "title": "砍需求保工期"
+        },
+        {
+          "id": "1-32",
+          "type": "sql",
+          "title": "上线后留存"
+        },
+        {
+          "id": "1-33",
+          "type": "sql",
+          "title": "漏斗哪步流失"
+        },
+        {
+          "id": "1-34",
+          "type": "python",
+          "title": "处理接口超时"
+        },
+        {
+          "id": "1-35",
+          "type": "python",
+          "title": "用 pandas 清洗日志"
+        },
+        {
+          "id": "1-36",
+          "type": "decision",
+          "title": "半夜出错：回滚还是热修"
+        }
+      ],
+      "skipTest": {
+        "id": "U6-SKIP",
+        "requiredTypes": [
+          "decision",
+          "sql",
+          "python"
+        ]
+      }
+    }
+  ],
+  "boss": {
+    "id": "BOSS1",
+    "type": "boss",
+    "title": "大客户要流失：查数、定位、给方案并写 PRD",
+    "reserved": true
+  }
+}

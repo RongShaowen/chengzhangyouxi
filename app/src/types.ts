@@ -1,3 +1,5 @@
+import type { SkipTestRecord } from "./engine/skipTest";
+
 export type Metrics = {
   users: number;
   revenue: number;
@@ -48,7 +50,13 @@ export type ProgressState = {
   levels: Record<string, LevelProgress>;
   currentScreen: string;
   updatedAt: string;
+  /** 阶段 2 起新增（可选）：进度结构版本。阶段 1 导出没有此字段，导入时按 1 处理。 */
+  schemaVersion?: number;
+  /** 阶段 2 起新增（可选）：单元跳级测验草稿与结果，键为 U1-SKIP…U6-SKIP。 */
+  skipTests?: Record<string, SkipTestRecord>;
 };
+
+export const PROGRESS_SCHEMA_VERSION = 2;
 
 export function emptyHintState(): HintState {
   return { submissions: 0, unlockedLevel: 0, highestViewed: 0, usedHint3: false };

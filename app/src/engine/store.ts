@@ -46,7 +46,10 @@ export function resetProgressBackend() {
 export async function loadProgress(): Promise<ProgressState> {
   try {
     const saved = await backend.get(PROGRESS_KEY);
-    if (saved && saved.version === 1) return saved;
+    if (saved && saved.version === 1) {
+      if (!saved.skipTests) saved.skipTests = {};
+      return saved;
+    }
   } catch {
     /* fall through */
   }

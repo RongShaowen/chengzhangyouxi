@@ -1,5 +1,13 @@
 # STATUS
 
+更新时间：2026-12-21 15:39（Asia/Shanghai）
+当前阶段：阶段 2 单元 1 课程题库（`stage2-unit1-items.md`）与流程设计（`stage2-unit1-flow.md`）均已交回，已合并送专家评审；工程师仍在做阶段 2 底座与 E4 修复。未部署公网。
+
+## 2026-12-21 15:39 单元 1 课程与设计到齐，送专家评审
+- 课程交付：`/workspace/project/curriculum/stage2-unit1-items.md`（1-02、1-04、1-05 各 1 正题 + 2 变体，及 U1-SKIP 三题型跳级测验；7 道 SQL 题及 21 个典型错解已在 sqlite3 实跑验证）。
+- 设计交付：`/workspace/project/design/stage2-unit1-flow.md`（第 1 章 6 单元导航与解锁框架、单元 1 剧情数值、跳级测验交互规范，第 7 节含 4 处待评审定夺项）。
+- 评审交接：`/workspace/project/handoffs/stage2-unit1-expert-review.md`，已通知专家评审合并核对。
+
 更新时间：2026-12-21 15:32（Asia/Shanghai）
 当前阶段：Kent 已批准阶段 1 验收门并指令直接进入阶段 2（第 1 章 36 关 + Boss 关，按单元推进）。已启动阶段 2 单元 1（接住第一个需求：1-01 至 1-06 + U1-SKIP）及工程底座准备。未部署公网。
 

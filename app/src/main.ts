@@ -23,7 +23,25 @@ import {
   importProgress,
   downloadText,
 } from "./engine/store";
-import { SLICE_ORDER, SKIPPED_IN_SLICE, statusesFor } from "./engine/unlock";
+import { SLICE_ORDER, statusesFor } from "./engine/unlock";
+import {
+  CHAPTER1_UNITS,
+  CHAPTER1_BOSS,
+  getReviewedSkipQuiz,
+
+} from "./content/registry";
+import { chapterView, skipEntryState } from "./engine/chapterUnlock";
+import {
+  enterSkipTest,
+  leaveSkipTest,
+  saveSkipDraft,
+  submitSkipQuestion,
+  restoreSkipAnswer,
+  skipStatusLabel,
+  passedSkipUnits,
+  type SkipGrader,
+  type SkipQuestionDef,
+} from "./engine/skipTest";
 import {
   canOpenHint,
   markHintOpened,
@@ -56,6 +74,7 @@ import {
 const app = document.getElementById("app")!;
 let state: ProgressState;
 const pythonRunner = new PythonRunner("./pyodide/");
+let importNotice: { ok: boolean; text: string } | null = null;
 let lastMetricFlash: Partial<Record<keyof ProgressState["metrics"], number>> = {};
 
 function masteredMap(): Record<string, boolean> {
@@ -265,6 +284,147 @@ function metricBar() {
   return wrap;
 }
 
+const TYPE_LABEL: Record<string, string> = { decision: "决策", sql: "SQL", python: "Python", writing: "写作", rubric: "量表" };
+
+/**
+ * 第 1 章单元总览（阶段 2 底座）。只展示，不改变阶段 1 的导航与解锁。
+ * 跳级测验：题库未评审交付时只显示“尚未开放”，不放假题。
+ */
+function chapterPanel() {
+  const view = chapterView(masteredMap(), passedSkipUnits(state));
+  const box = el(
+    "details",
+    { className: "notice chapter-overview", id: "chapter-overview" },
+    el("summary", {}, el("strong", { text: "第 1 章 · 6 个单元总览" })),
+    el("p", {
+      className: "muted",
+      text: "按单元推进。尚未交付的关卡标为“待交付”，不记为已完成。单元跳级测验在正式题库评审通过前不开放。",
+    }),
+  );
+  for (const u of CHAPTER1_UNITS) {
+    const us = view.units[u.id];
+    const unitLabel =
+      us.status === "completed"
+        ? us.completedBy === "skip" ? "已完成（跳级）" : "已完成"
+        : us.status === "open" ? "进行中" : us.status === "locked" ? "未解锁" : "待交付";
+    const ul = el("ul", { className: "muted chapter-levels" });
+    for (const l of u.levels) {
+      const st = view.levels[l.id];
+      const label =
+        st === "mastered" ? "已掌握"
+          : st === "skip-completed" ? "跳级完成"
+            : st === "not-delivered" ? "待交付"
+              : st === "open" ? "已开放" : "未解锁";
+      ul.append(el("li", { "data-level": l.id, text: l.id + " " + l.title + "（" + (TYPE_LABEL[l.type] || l.type) + "）· " + label }));
+    }
+    const quiz = getReviewedSkipQuiz(u.skipTestId);
+    const entry = skipEntryState(u, view, !!quiz);
+    const rec = state.skipTests?.[u.skipTestId];
+    const skipLine = el("p", { className: "muted skip-entry", "data-skip": u.skipTestId });
+    if (entry === "not-open") {
+      skipLine.textContent = u.skipTestId + " 单元跳级测验 · 尚未开放（题库待评审交付）";
+    } else {
+      skipLine.textContent = u.skipTestId + " 单元跳级测验 · " + (entry === "locked" ? "暂不可进入" : skipStatusLabel(rec));
+      if (entry === "available" && rec?.status !== "passed") {
+        skipLine.append(
+          " ",
+          el("button", {
+            className: "btn secondary",
+            text: rec && rec.status !== "not_started" ? "继续跳级测验" : "开始跳级测验",
+            onClick: async () => {
+              enterSkipTest(state, quiz!);
+              state.currentScreen = u.skipTestId;
+              await persist();
+              render();
+            },
+          }),
+        );
+      }
+    }
+    box.append(
+      el("div", { className: "chapter-unit", "data-unit": u.id },
+        el("strong", { text: "单元 " + u.unit + " " + u.title + " · " + unitLabel }),
+        ul,
+        skipLine,
+      ),
+    );
+  }
+  box.append(el("p", { className: "muted", "data-boss": CHAPTER1_BOSS.id, text: CHAPTER1_BOSS.id + " Boss 关 · 预留（单元 6 完成后进入）" }));
+  return box;
+}
+
+/** 跳级测验界面：仅在对应题库已评审交付时可达；无提示。判题器在题库交付时接入。 */
+const skipGraders: Record<string, SkipGrader> = {};
+
+function renderSkipTest(skipId: string): HTMLElement {
+  const quiz = getReviewedSkipQuiz(skipId);
+  const root = el("section", { className: "stack" });
+  if (!quiz) {
+    root.append(el("div", { className: "card", text: skipId + " 单元跳级测验尚未开放（题库待评审交付）。" }));
+    return root;
+  }
+  const rec = enterSkipTest(state, quiz);
+  root.append(
+    el("div", { className: "card stack" },
+      el("h1", { text: quiz.id + " " + quiz.title }),
+      el("p", { className: "notice", text: "跳级测验不提供提示，也不提供 AI 帮助。每一道题都达到掌握线才记为通过。可以中途保存，下次继续。" }),
+      el("p", { className: "status-text", "data-skip-status": rec.status, text: "状态：" + skipStatusLabel(rec) }),
+    ),
+  );
+  for (const q of quiz.questions as SkipQuestionDef[]) {
+    const answer = restoreSkipAnswer(rec, q.id);
+    const ta = el("textarea", { rows: "4", "data-skip-question": q.id }) as HTMLTextAreaElement;
+    ta.value = String(answer.answer ?? "");
+    ta.addEventListener("input", () => {
+      saveSkipDraft(state, quiz, q.id, { answer: ta.value });
+      persist();
+    });
+    const r = rec.results[q.id];
+    const grader = skipGraders[q.id];
+    root.append(
+      el("div", { className: "card stack" },
+        el("h2", { text: (TYPE_LABEL[q.type] || q.type) + " · " + q.id }),
+        el("p", { text: q.prompt }),
+        ta,
+        !!grader && rec.status !== "passed"
+          ? el("button", {
+              className: "btn",
+              text: "提交本题",
+              onClick: async () => {
+                const unit = CHAPTER1_UNITS.find((u) => u.skipTestId === skipId);
+                await submitSkipQuestion(state, quiz, q.id, { answer: ta.value }, grader, unit?.skipRequiredTypes || []);
+                await persist();
+                render();
+              },
+            })
+          : el("p", { className: "muted", text: "本题判题尚未接入。" }),
+        r?.submitted ? el("p", { className: "status-text", "data-tone": r.passed ? "ok" : "warn", text: r.passed ? "本题已通过。" : "本题未通过。" + (r.reason || "") }) : null,
+      ),
+    );
+  }
+  root.append(
+    el("button", {
+      className: "btn secondary",
+      text: "保存并离开",
+      onClick: async () => {
+        leaveSkipTest(state, quiz);
+        state.currentScreen = "1-01";
+        await persist();
+        render();
+      },
+    }),
+  );
+  return root;
+}
+
+/** 从跳级测验界面切到别的界面时，进行中的跳级测验记为“已离开”，草稿保留。 */
+function markSkipLeftIfLeaving(nextScreen: string) {
+  const cur = state.currentScreen;
+  if (!/^U[1-6]-SKIP$/.test(cur) || cur === nextScreen) return;
+  const quiz = getReviewedSkipQuiz(cur);
+  if (quiz) leaveSkipTest(state, quiz);
+}
+
 function nav() {
   const list = el("ul", { className: "list" });
   const items: { id: string; title: string; kind: string }[] = [
@@ -319,6 +479,7 @@ function nav() {
             disabled,
             "aria-current": state.currentScreen === it.id ? "true" : "false",
             onClick: async () => {
+              markSkipLeftIfLeaving(it.id);
               state.currentScreen = it.id;
               await persist();
               render();
@@ -334,25 +495,7 @@ function nav() {
     );
   }
 
-  const skipped = el(
-    "div",
-    { className: "notice" },
-    el("strong", { text: "本切片未包含的中间关" }),
-    el("p", {
-      className: "muted",
-      text: "下列关卡属于对应单元，阶段 1 未交付，不挡住下一关已交付的关，也不记为已完成。",
-    }),
-  );
-  const ul = el("ul", { className: "muted" });
-  for (const id of SKIPPED_IN_SLICE) {
-    const meta = (content.meta.skippedLevels as any)[id];
-    ul.append(
-      el("li", {
-        text: id + "（单元 " + meta.unit + "）" + meta.title,
-      }),
-    );
-  }
-  skipped.append(ul);
+  const skipped = chapterPanel();
 
   return el(
     "aside",
@@ -361,6 +504,7 @@ function nav() {
     el("p", { className: "muted", text: content.meta.business }),
     list,
     skipped,
+    importNotice ? el("p", { className: "status-text", id: "import-notice", "data-tone": importNotice.ok ? "ok" : "warn", role: "status", text: importNotice.text }) : null,
     el(
       "div",
       { className: "row" },
@@ -384,14 +528,19 @@ function nav() {
       onChange: async (ev: Event) => {
         const file = (ev.target as HTMLInputElement).files?.[0];
         if (!file) return;
+        const input = ev.target as HTMLInputElement;
         try {
           const text = await file.text();
-          state = importProgress(text);
+          const next = importProgress(text);
+          state = next;
+          importNotice = { ok: true, text: "进度已导入。" };
           await persist();
-          render();
         } catch (e) {
-          alert("导入失败：" + (e instanceof Error ? e.message : String(e)));
+          // 导入失败：保持当前进度不变
+          importNotice = { ok: false, text: "导入失败：" + (e instanceof Error ? e.message : String(e)) };
         }
+        input.value = "";
+        render();
       },
     }),
   );
@@ -1060,7 +1209,7 @@ function renderLevel103() {
       limTa,
       el("p", {
         className: "muted",
-        text: "这是自评，尚未独立核对。已提交说明、每个维度摘出原文、均分 ≥4/5 时，这次自评就算这一次对说明的判定。",
+        text: "这是自评：提交时结合自评量表与本机内容规则校验，不经由 AI 评分。量表分数默认是 4 分，但默认分数本身不算通过；已提交说明、每个维度摘出原文、均分 ≥4/5，并且局限说明内容通过本机规则校验时，这次自评才算这一次对说明的判定。",
       }),
       rubricBox,
       el("button", {
@@ -1587,6 +1736,14 @@ function render() {
   const panel = el("div", { className: "stack" });
   let body: HTMLElement;
   switch (state.currentScreen) {
+    case "U1-SKIP":
+    case "U2-SKIP":
+    case "U3-SKIP":
+    case "U4-SKIP":
+    case "U5-SKIP":
+    case "U6-SKIP":
+      body = renderSkipTest(state.currentScreen);
+      break;
     case "D0":
       body = renderDiagnostic();
       break;
@@ -1620,6 +1777,7 @@ async function boot() {
   if (!state.levels["1-01"]) {
     state = defaultProgress(content.metrics as any);
   }
+  if (!state.skipTests) state.skipTests = {};
   applyStatuses();
   // Open directly into 1-01, no welcome page
   if (!state.currentScreen) state.currentScreen = "1-01";

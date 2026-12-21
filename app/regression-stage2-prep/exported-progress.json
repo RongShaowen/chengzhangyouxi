@@ -1,0 +1,98 @@
+{
+  "format": "qinglan-pm-progress",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-21T07:38:19.045Z",
+  "version": 1,
+  "company": "清澜科技",
+  "product": "清澜助手",
+  "metrics": {
+    "users": 1200,
+    "revenue": 8,
+    "trust": 60,
+    "morale": 65,
+    "techDebt": 30,
+    "cash": 18
+  },
+  "firstDecisionDone": true,
+  "diagnosticDone": true,
+  "diagnosticDraft": {},
+  "reviewDone": false,
+  "reviewDraft": {},
+  "levels": {
+    "1-01": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {
+        "investigate": "ask_firm",
+        "investigateMaterial": "接待律师补充：我想把上周的咨询记录导出来，给主办律师核对。现在助手只回了一段收费说明。他说“最好有个导出按钮”。",
+        "investigateBias": "容易把“加个按钮”写成需求本身",
+        "handling": "rewrite",
+        "who": "律所接待律师",
+        "situation": "要把上周咨询记录交给主办律师核对时",
+        "goal": "拿到约定范围内的咨询记录",
+        "done": "抽查时导出内容是咨询记录而不是收费说明",
+        "lastOk": true,
+        "masteryNote": "已记为掌握。",
+        "mainSubmitted": true
+      },
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      },
+      "lastFeedback": {
+        "wrong": "改写对上了 1.A.1：谁、场景、要完成什么、怎样算完成。",
+        "why": "可检查的需求才能验收，而不是“体验更好”。",
+        "next": "提交时再核对四项是否齐全，并标出仍未验证的假设。",
+        "reaction": "乔麦觉得要多问一句，但能拿去回复律所。",
+        "metricsDelta": {}
+      }
+    },
+    "1-03": {
+      "status": "open",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {
+        "lim_cannot_prove_score": 4,
+        "lim_scope_score": 4,
+        "sql": "SELECT event_id FROM events -- 导出前草稿"
+      },
+      "hints": {
+        "submissions": 0,
+        "unlockedLevel": 0,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    },
+    "1-06": {
+      "status": "locked",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 0,
+        "unlockedLevel": 0,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    },
+    "1-12": {
+      "status": "locked",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 0,
+        "unlockedLevel": 0,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    }
+  },
+  "currentScreen": "1-03",
+  "updatedAt": "2026-12-21T07:38:16.900Z",
+  "skipTests": {},
+  "firstDecisionChoice": "ask_firm"
+}

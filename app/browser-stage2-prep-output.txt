@@ -1,0 +1,66 @@
+== 首页与 favicon ==
+PASS home HTTP 200 :: 200
+BUILD_ASSET assets/index-DMvRlOz1.js
+PASS index references favicon.ico
+FAVICON_STATUS 200 image/x-icon bytes=390
+PASS favicon.ico HTTP 200
+FAVICON_REQUESTS []
+FAIL browser requested favicon and got 200
+PASS home shows 1-01 first decision
+== 章节总览（阶段 2 底座） ==
+PASS overview lists 6 units
+PASS overview lists 36 levels :: 36
+SKIP_ENTRIES ["U1-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）","U2-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）","U3-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）","U4-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）","U5-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）","U6-SKIP 单元跳级测验 · 尚未开放（题库待评审交付）"]
+PASS 6 skip tests shown as 尚未开放
+PASS no skip test start button
+PASS Boss reserved
+PASS 1-02 shown 待交付
+== 核心流程 1-01 → D0 → 1-03 → 1-06 → 1-12 ==
+PASS D0 reachable after first decision
+PASS 1-01 main mastered :: 1-01 律所要个导出按钮 决策 · 已掌握
+PASS 1-03 opened :: 1-03 查谁在用导出 SQL · 进行中
+NOTE_103 这是自评：提交时结合自评量表与本机内容规则校验，不经由 AI 评分。量表分数默认是 4 分，但默认分数本身不算通过；已提交说明、每个维度摘出原文、均分 ≥4/5，并且局限说明内容通过本机规则校验时，这次自评才算这一次对说明的判定。
+PASS 1-03 note mentions 结合自评量表与本机内容规则校验
+PASS 1-03 note mentions 不经由 AI 评分
+PASS 1-03 note no longer says 尚未独立核对
+PASS 1-03 nonsense limitation with default scores still rejected :: 错在哪 查询通过，但局限说明未达标：局限说明没有回答这个结果能不能证明所有律所都要一个导出按钮；局限说明没有说明这个结果为什么不能证明所有律所都要按钮 为什么 不能只因查询跑通就当作已经说明数字不能证明什么。 下次怎么做 补写说明，并在每个
+PASS 1-03 qualified mastered :: 1-03 查谁在用导出 SQL · 已掌握
+NOTE_106 这是自评：提交时结合自评量表与本机内容规则校验，不经由 AI 评分。量表分数默认是 4 分，但默认分数本身不算通过；作品已提交、每个计分维度都摘出文中对应原文、量表均分 ≥4/5，并且作文内容通过本机规则校验时，这次自评才算这一次的判定。自评分不把项目验收线标成通过。
+PASS 1-06 note mentions 结合自评量表与本机内容规则校验
+PASS 1-06 note mentions 不经由 AI 评分
+PASS 1-06 note no longer says 尚未独立核对
+PASS 1-06 nonsense essay with default scores still rejected :: 错在哪 作文没有写出谁和场景；作文没有写出可检查的完成标准；作文没有标出未验证的假设；作文没有写出验证办法 为什么 没有独立评分时，必须作文已提交、每个维度摘出原文、均分 ≥4/5。 下次怎么做 按量表补写依据后重交。只给分数或只写「见正文
+PASS 1-06 qualified mastered :: 1-06 一页需求说明 写作 · 已掌握 / 对在哪 自评满足掌握条件。 为什么 作文写出了谁和场景、可检查的完成标准，以及标出的假设和验证办法，并且每个维度都有原文依据。 下次怎么做 这页说明可作后续作品集素材。自评分不把项目验收线标成通过。
+PASS 1-12 starter replaced
+PASS 1-12 main mastered :: 1-12 用列表整理反馈 Python · 已掌握 / 对在哪 列表收齐，三类字段分开，空条目正确保留。 为什么 整理方式让事实、用户解释和我方推断可以分开看。 下次怎么做 后续分析时不要把推断当成已核对事实。
+== 复习回合 ==
+PASS review completed :: review 复习回合 复习 · 已完成
+== 变体重试（1-01 变体 A） ==
+PASS 1-01 variant A retry mastered :: 1-01 重试 · 变体：一键整理案件材料
+== 1-03 / 1-06 变体重试页面文案 ==
+PASS 1-03 retry page is variant :: 1-03 重试 · 变体：换日期范围
+PASS 1-03 retry note updated
+PASS 1-06 retry page is variant :: 1-06 重试 · 变体：当事人重复追问时的说明
+NOTE_106_RETRY 这是自评：提交时结合自评量表与本机内容规则校验，不经由 AI 评分。量表分数默认是 4 分，但默认分数本身不算通过；作品已提交、每个计分维度都摘出文中对应原文、量表均分 ≥4/5，并且作文内容通过本机规则校验时，这次自评才算这一次的判定。自评分不把项目验收线标成通过。
+PASS 1-06 retry note updated
+== 进度导出 / 导入（E3） ==
+EXPORT_KEYS ["format","schemaVersion","exportedAt","version","company","product","metrics","firstDecisionDone","diagnosticDone","diagnosticDraft","reviewDone","reviewDraft","levels","currentScreen","updatedAt","skipTests","firstDecisionChoice"]
+PASS export has format and schemaVersion
+PASS export keeps 1-01 mastered and 1-03 draft
+PASS export includes skipTests object
+PASS after reset 1-01 not mastered
+PASS import valid export succeeds :: 进度已导入。
+PASS import restores 1-01 mastered :: 1-01 律所要个导出按钮 决策 · 已掌握
+PASS import restores 1-03 draft
+PASS imported progress persists after reload
+PASS import legacy stage-1 export succeeds :: 进度已导入。
+PASS legacy import restores draft
+PASS invalid JSON rejected with Chinese message :: 导入失败：进度文件不是合法的 JSON，无法导入。当前进度没有改变。
+PASS damaged structure rejected with Chinese message :: 导入失败：进度文件结构损坏：缺少关卡 1-03 的进度。当前进度没有改变。
+PASS non-object JSON rejected :: 导入失败：进度文件不是进度对象，无法导入。当前进度没有改变。
+PASS failed imports do not change progress
+PASS UI still shows progress after failed imports
+PASS 375px no horizontal overflow
+RESPONSES 60 requests; non-2xx: []
+FAILED_CHECKS 1
+CONSOLE_CLEAN

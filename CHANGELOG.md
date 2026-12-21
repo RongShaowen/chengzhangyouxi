@@ -103,3 +103,8 @@
 - 同步内容：记录 Kent 批准阶段 1 验收门并直接启动阶段 2 的三项拍板（`STATUS.md`、`DECISIONS.md`），新增阶段 2 单元 1 课程、设计与工程底座三份开工交接文件（`handoffs/stage2-unit1-curriculum.md`、`handoffs/stage2-unit1-design.md`、`handoffs/stage2-eng-prep.md`）。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-153202/`。
 - 状态：阶段 1 已获 Kent 批准，阶段 2 单元 1 已开工，未部署公网。
+
+## 2026-12-21 15:39（Asia/Shanghai）
+- 同步内容：同步阶段 2 单元 1 课程题库（`curriculum/stage2-unit1-items.md`）、流程设计（`design/stage2-unit1-flow.md`）、专家评审交接（`handoffs/stage2-unit1-expert-review.md`）及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-153906/`。
+- 状态：阶段 2 单元 1 课程与设计已送专家评审，工程底座准备中，未部署公网。
