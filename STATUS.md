@@ -1,5 +1,13 @@
 # STATUS
 
+更新时间：2026-12-21 15:54（Asia/Shanghai）
+当前阶段：课程设计师与游戏设计师均已交回阶段 2 单元 1 修订稿，已转交专家评审进行第 2 轮复核；工程师已完成底座与 E4 修复。未部署公网。
+
+## 2026-12-21 15:54 单元 1 课程与设计修订齐备，送专家评审第 2 轮复核
+- 课程修订：`/workspace/project/curriculum/stage2-unit1-items.md`（C-1 至 C-8 已改，含新增 U1-SKIP-B 完整重考套及 8 道 SQL 题 sqlite3 实测）
+- 设计修订：`/workspace/project/design/stage2-unit1-flow.md`（D-1 至 D-6 与 4 项裁定已落实）
+- 复核交接：`/workspace/project/handoffs/stage2-unit1-expert-recheck.md`
+
 更新时间：2026-12-21 15:47（Asia/Shanghai）
 当前阶段：工程师已完成阶段 2 底座与 E4 `favicon.ico` 修复（`app/STAGE2-PREP.md`，301 项单测全过、48 + 110 项浏览器验证 0 报错/0 404）；单元 1 课程与设计按专家第 1 轮评审意见修订中。未部署公网。
 

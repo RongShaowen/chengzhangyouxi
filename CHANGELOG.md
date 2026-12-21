@@ -123,3 +123,8 @@
 - 同步内容：同步游戏设计师修订后的 `design/stage2-unit1-flow.md`（落实 D-1 至 D-6 及制作人 4 项口径裁定，待专家第 2 轮复核）。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-154908/`。
 - 状态：等待课程设计师交回 `curriculum/stage2-unit1-items.md` 修订稿后一并送专家评审复核；未部署公网。
+
+## 2026-12-21 15:53（Asia/Shanghai）
+- 同步内容：同步课程设计师修订后的 `curriculum/stage2-unit1-items.md`（落实 C-1 至 C-8、补齐 U1-SKIP-B 完整重考套）、专家第 2 轮复核交接 `handoffs/stage2-unit1-expert-recheck.md` 及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-155338/`。
+- 状态：阶段 2 单元 1 课程与设计修订稿已齐备，进入专家评审第 2 轮复核；未部署公网。
