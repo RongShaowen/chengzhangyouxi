@@ -75,8 +75,8 @@ export function chapterView(
         levels[l.id] = "locked";
         continue;
       }
-      const pos = CHAPTER1_LEVEL_ORDER.indexOf(l.id);
-      const unlocked = pos === 0 || completed(CHAPTER1_LEVEL_ORDER[pos - 1]);
+      const idxInUnit = u.levels.findIndex((x) => x.id === l.id);
+      const unlocked = u.levels.slice(0, idxInUnit).every((prev) => completed(prev.id));
       levels[l.id] = unlocked ? "open" : "locked";
     }
 

@@ -276,14 +276,15 @@ export function createU1SkipGrader(getSqlStatic: () => Promise<SqlJsStatic>): Sk
         score: Number(answer["s_" + dim.id] ?? 0),
         evidence: String(answer["e_" + dim.id] ?? ""),
       }));
-      const wm = writingMastery(essay, scores, rubric.map((r) => r.id));
-      if (wm.ok) {
+      const wm = writingMastery({ essay, scores, rubricIds: rubric.map((r) => r.id) });
+      const avg = scores.length ? scores.reduce((a, b) => a + b.score, 0) / scores.length : 0;
+      if (wm.mastered) {
         return {
           passed: true,
           selfAssessed: true,
-          reason: "量表均分 " + wm.average.toFixed(1) + "/5，4 个维度均已引用正文整段原文。（" + SELF_ASSESSMENT_NOTICE + "）",
+          reason: "量表均分 " + avg.toFixed(1) + "/5，4 个维度均已引用正文整段原文。（" + SELF_ASSESSMENT_NOTICE + "）",
           feedback: {
-            wrong: "写作与自评依据已达到掌握线（均分 " + wm.average.toFixed(1) + "/5）。" + SELF_ASSESSMENT_NOTICE + "。",
+            wrong: "写作与自评依据已达到掌握线（均分 " + avg.toFixed(1) + "/5）。" + SELF_ASSESSMENT_NOTICE + "。",
             why: "四个维度都引用了正文整段原文，且自评均分 ≥4/5。",
             next: "继续完成其余题型。",
           },

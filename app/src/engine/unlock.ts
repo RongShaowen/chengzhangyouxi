@@ -34,8 +34,7 @@ export function isUnlocked(
   if (i < 0) return false;
   if (unit1SkipPassed) return true;
   if (i === 0) return true;
-  const prev = UNIT1_ORDER[i - 1];
-  return !!mastered[prev];
+  return UNIT1_ORDER.slice(0, i).every((prev) => !!mastered[prev]);
 }
 
 export function statusesFor(

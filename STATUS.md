@@ -1,5 +1,12 @@
 # STATUS
 
+更新时间：2026-12-21 16:19（Asia/Shanghai）
+当前阶段：工程师已完成阶段 2 单元 1 工程实现（322/322 单测、36/36 Playwright E2E、0 报错/0 404），已派发试玩测试进行实机试玩；专家评审正在评审单元 2。未部署公网。
+
+## 2026-12-21 16:19 单元 1 工程实现交付，转交试玩测试实机复核
+- 工程交付：`/workspace/project/app/STAGE2-UNIT1.md`（`npx vitest run` 16 文件 322/322 passed；浏览器 E2E 36/36 passed，0 报错/0 404）
+- 试玩交接：`/workspace/project/handoffs/stage2-unit1-playtest.md`
+
 更新时间：2026-12-21 16:10（Asia/Shanghai）
 当前阶段：阶段 2 单元 2 课程与设计均已交付，已合并转交专家评审（第 1 轮）；工程师正在实现单元 1。未部署公网。
 

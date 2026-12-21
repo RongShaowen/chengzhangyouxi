@@ -4,6 +4,7 @@
 import type { FeedbackBlocks, Metrics, ProgressState } from "../types";
 import { CHAPTER1_UNITS, getLevelContent, getReviewedSkipQuiz } from "../content/registry";
 import {
+  getSkipRecord,
   enterSkipTest,
   leaveSkipTest,
   saveSkipDraft,
@@ -425,7 +426,10 @@ export function renderSkipTestView(ctx: ViewContext, skipId: string): HTMLElemen
     return root;
   }
 
-  const rec = enterSkipTest(state, quiz);
+  const rec = getSkipRecord(state, quiz);
+  if (rec.status === "not_started" || rec.status === "left") {
+    enterSkipTest(state, quiz);
+  }
   const unit = CHAPTER1_UNITS.find((u) => u.skipTestId === skipId);
   const requiredTypes = unit?.skipRequiredTypes || [];
   const activeSlots = getActiveSkipQuestions(quiz, rec);
@@ -652,8 +656,8 @@ export function renderSkipTestView(ctx: ViewContext, skipId: string): HTMLElemen
         sqlTa,
         el("label", { text: String(q.limitationPrompt || "数字局限说明：") }),
         limTa,
-        !locked
-          ? el(
+        ...(!locked
+          ? [el(
               "div",
               { className: "row" },
               el("button", {
@@ -693,8 +697,8 @@ export function renderSkipTestView(ctx: ViewContext, skipId: string): HTMLElemen
                   ctx.render();
                 },
               }),
-            )
-          : null,
+            )]
+          : []),
         preview,
       );
     } else if (q.type === "writing") {

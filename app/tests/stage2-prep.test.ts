@@ -63,18 +63,19 @@ describe("第 1 章单元注册与加载底座", () => {
     expect(unitOfLevel("1-06")?.unit).toBe(1);
   });
 
-  it("阶段 1 已交付关卡内容仍可从注册表加载，未交付关卡标为未交付", () => {
-    expect(deliveredLevels()).toEqual(["1-01", "1-03", "1-06", "1-12"]);
-    for (const id of STAGE1_DELIVERED_LEVELS) {
+  it("单元 1 全部 6 关及遗留 1-12 已从注册表加载，单元 2 未交付关卡标为未交付", () => {
+    expect(deliveredLevels()).toEqual(["1-01", "1-02", "1-03", "1-04", "1-05", "1-06", "1-12"]);
+    for (const id of [...STAGE1_DELIVERED_LEVELS, "1-02", "1-04", "1-05"]) {
       expect(isLevelDelivered(id)).toBe(true);
       expect(getLevelContent<any>(id)?.id ?? id).toBeTruthy();
     }
-    for (const id of ["1-02", "1-04", "1-05", "1-07"]) expect(isLevelDelivered(id)).toBe(false);
-    expect([...SLICE_ORDER]).toEqual([...STAGE1_DELIVERED_LEVELS]);
+    for (const id of ["1-07", "1-08", "1-13"]) expect(isLevelDelivered(id)).toBe(false);
+    expect([...SLICE_ORDER]).toEqual(["1-01", "1-02", "1-03", "1-04", "1-05", "1-06"]);
   });
 
-  it("跳级测验题库未评审交付时不可用；未登记或未评审不返回题库", () => {
-    for (const id of SKIP_TEST_IDS) expect(getReviewedSkipQuiz(id)).toBeUndefined();
+  it("跳级测验题库已评审交付（U1-SKIP）可用；未登记或未评审（U2-SKIP…U6-SKIP）不返回题库", () => {
+    expect(getReviewedSkipQuiz("U1-SKIP")?.questions).toHaveLength(3);
+    for (const id of SKIP_TEST_IDS.slice(1)) expect(getReviewedSkipQuiz(id)).toBeUndefined();
     const fake: SkipQuizDef = { id: "U1-SKIP", unit: 1, title: "测试", questions: [
       { id: "q1", type: "decision", prompt: "x" },
       { id: "q2", type: "sql", prompt: "x" },
@@ -107,16 +108,14 @@ describe("第 1 章单元解锁视图", () => {
     }
   });
 
-  it("未交付关卡为 not-delivered；新交付关卡按前一关解锁", () => {
+  it("单元 1 按序号顺序解锁，未交付单元关卡为 not-delivered", () => {
     const view = chapterView({ "1-01": true });
-    expect(view.levels["1-02"]).toBe("not-delivered");
-    const delivered = (id: string) => ["1-01", "1-02", "1-03", "1-04", "1-05", "1-06", "1-12"].includes(id);
-    const v2 = chapterView({ "1-01": true }, [], delivered);
-    expect(v2.levels["1-02"]).toBe("open");
-    expect(v2.levels["1-03"]).toBe("open"); // 阶段 1 切片顺序不变
-    const v3 = chapterView({}, [], delivered);
+    expect(view.levels["1-02"]).toBe("open");
+    expect(view.levels["1-03"]).toBe("locked");
+    expect(view.levels["1-07"]).toBe("not-delivered");
+    const v3 = chapterView({});
     expect(v3.levels["1-02"]).toBe("locked");
-    const v4 = chapterView({ "1-01": true, "1-02": true }, [], delivered);
+    const v4 = chapterView({ "1-01": true, "1-02": true });
     expect(v4.levels["1-03"]).toBe("open");
   });
 
@@ -126,7 +125,8 @@ describe("第 1 章单元解锁视图", () => {
     expect(view.levels["1-01"]).toBe("mastered");
     expect(view.levels["1-03"]).toBe("skip-completed");
     expect(view.levels["1-06"]).toBe("skip-completed");
-    expect(view.levels["1-12"]).toBe("open");
+    expect(view.units["U2"].status).toBe("not-delivered");
+    expect(view.levels["1-12"]).toBe("not-delivered");
   });
 
   it("Boss 只在单元 6 完成后打开；跳级入口在题库未交付时为未开放", () => {
@@ -135,7 +135,7 @@ describe("第 1 章单元解锁视图", () => {
     const view = chapterView({});
     expect(skipEntryState(CHAPTER1_UNITS[0], view, false)).toBe("not-open");
     expect(skipEntryState(CHAPTER1_UNITS[0], view, true)).toBe("available");
-    expect(skipEntryState(CHAPTER1_UNITS[1], view, true)).toBe("locked");
+    expect(skipEntryState(CHAPTER1_UNITS[1], view, true)).toBe("not-open");
   });
 });
 
@@ -284,13 +284,18 @@ describe("进度导入/导出（E3）", () => {
     expect(back.metrics).toEqual(s.metrics);
   });
 
-  it("向下兼容阶段 1 旧版导出（无 format / schemaVersion / skipTests）", () => {
+  it("向下兼容阶段 1 旧版导出（无 format / schemaVersion / skipTests），导入后自动迁移", () => {
     const s = rich();
     delete s.skipTests;
+    delete s.schemaVersion;
+    delete s.migration;
     const legacy = JSON.stringify(s, null, 2);
     expect(JSON.parse(legacy).schemaVersion).toBeUndefined();
     const back = importProgress(legacy);
-    expect(back.levels).toEqual(s.levels);
+    expect(back.levels["1-01"].mastered).toBe(true);
+    expect(back.levels["1-01"].draft).toEqual(s.levels["1-01"].draft);
+    expect(back.levels["1-03"].draft).toEqual(s.levels["1-03"].draft);
+    expect(back.migration?.stage2Unit1Done).toBe(true);
     expect(back.skipTests).toEqual({});
     expect(back.schemaVersion).toBe(2);
     expect(back.firstDecisionChoice).toBe("ask_firm");

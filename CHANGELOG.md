@@ -143,3 +143,8 @@
 - 同步内容：同步课程设计师交付的阶段 2 单元 2 题库（`curriculum/stage2-unit2-items.md`，24 题含 U2-SKIP 首套与套 B）、单元 2 专家评审交接（`handoffs/stage2-unit2-expert-review.md`）及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-160933/`。
 - 状态：阶段 2 单元 2 进入专家评审第 1 轮，同时工程师正在实现单元 1；未部署公网。
+
+## 2026-12-21 16:18（Asia/Shanghai）
+- 同步内容：同步工程师阶段 2 单元 1 完整工程实现（`app/STAGE2-UNIT1.md`、`unit1-new.json`、`migration.ts`、`skipGrading.ts`、`unit1Views.ts`、322 项单测与 36 项 E2E 验证报告）、试玩交接（`handoffs/stage2-unit1-playtest.md`）及 `STATUS.md`。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-161849/`。
+- 状态：阶段 2 单元 1 已进入试玩测试实机复核，单元 2 正在专家评审第 1 轮；未部署公网。

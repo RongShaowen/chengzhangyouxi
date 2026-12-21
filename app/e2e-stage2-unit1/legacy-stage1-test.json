@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "company": "清澜科技",
+  "product": "清澜助手",
+  "metrics": {
+    "users": 1200,
+    "revenue": 8,
+    "trust": 64,
+    "morale": 65,
+    "techDebt": 30,
+    "cash": 18
+  },
+  "firstDecisionDone": true,
+  "firstDecisionChoice": "ask_firm",
+  "diagnosticDone": true,
+  "diagnosticDraft": {},
+  "reviewDone": true,
+  "reviewDraft": {},
+  "reviewVariantId": "B",
+  "levels": {
+    "1-01": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    },
+    "1-03": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    },
+    "1-06": {
+      "status": "open",
+      "mastered": false,
+      "usedHint3OnMasteryAttempt": true,
+      "draft": {
+        "essay": "阶段1草稿"
+      },
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 3,
+        "highestViewed": 3,
+        "usedHint3": true
+      }
+    },
+    "1-12": {
+      "status": "mastered",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    },
+    "review": {
+      "status": "open",
+      "mastered": true,
+      "usedHint3OnMasteryAttempt": false,
+      "draft": {},
+      "hints": {
+        "submissions": 1,
+        "unlockedLevel": 1,
+        "highestViewed": 0,
+        "usedHint3": false
+      }
+    }
+  },
+  "currentScreen": "1-06",
+  "updatedAt": "2026-12-18T10:00:00.000Z"
+}
