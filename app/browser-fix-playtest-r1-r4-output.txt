@@ -1,4 +1,4 @@
-BUILD_ASSET assets/index-6C8GoQmL.js
+BUILD_ASSET assets/index-DMvRlOz1.js
 == R-2 1-01 正题 placeholder ==
 R2_PLACEHOLDERS ["写具体角色，不要只写“用户”","写清这件事在什么场景下发生","写清对方要完成的具体事项","写一条别人能抽查的完成标准"]
 PASS R2 placeholders are neutral
@@ -59,16 +59,16 @@ PASS R3 1-06 after switching away and back title shows passed variant :: 1-06 �
 PASS R3 1-06 after switching away and back prompt matches variant essay :: essay=接待律师在当事人询问委托进度时，要用助手查出这份委托现在的进
 PASS R3 1-12 first entry is main :: 1-12 用列表整理反馈
 PASS R3 1-12 main fail not mastered :: 1-12 用列表整理反馈 Python · 进行中
-R3_112_VARIANT 1-12 重试 · 变体：整理应用商店评论
+R3_112_VARIANT 1-12 重试 · 变体：整理工单标题列表
 PASS R3 1-12 variant mastered :: 1-12 用列表整理反馈 Python · 已掌握
-PASS R3 1-12 right after mastery title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
-PASS R3 1-12 right after mastery code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 right after mastery title shows passed variant :: 1-12 已掌握 · 通过变体：整理工单标题列表
+PASS R3 1-12 right after mastery code box keeps variant answer :: items = [     {         "text": "",     
 PASS R3 1-12 right after mastery notice
-PASS R3 1-12 after reload title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
-PASS R3 1-12 after reload code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 after reload title shows passed variant :: 1-12 已掌握 · 通过变体：整理工单标题列表
+PASS R3 1-12 after reload code box keeps variant answer :: items = [     {         "text": "",     
 PASS R3 1-12 after reload notice
-PASS R3 1-12 after switching away and back title shows passed variant :: 1-12 已掌握 · 通过变体：整理应用商店评论
-PASS R3 1-12 after switching away and back code box keeps variant answer :: items = [     {         "text": "评论写着：问委
+PASS R3 1-12 after switching away and back title shows passed variant :: 1-12 已掌握 · 通过变体：整理工单标题列表
+PASS R3 1-12 after switching away and back code box keeps variant answer :: items = [     {         "text": "",     
 PASS R3 1-12 after switching away and back notice
 PASS R3 1-03 mastered on main shows main title :: 1-03 查谁在用导出
 PASS R3 1-01 mastered on main shows main :: 1-01 律所要个导出按钮
@@ -101,9 +101,9 @@ PASS P2 1-06 locked
 PASS P6 narrow table scroll hint :: {"scrollable":true,"hint":"日期列在右侧。如果没有一次看全，可以左右滑动这张表，看到完整日期。","hintDisplay":"block"}
 PASS P2 good limitation mastered
 PASS P5 hints 1-3 opened on 1-06 variant :: [true,true,true]
-PASS P5 hint 3 pass on variant not mastered :: 1-06 一页需求说明 写作 · 进行中 / 1-06 重试 · 变体：委托进度查询
-PASS variant retry after hint3 can master without hint3 :: 1-06 一页需求说明 写作 · 已掌握 / 1-06 已掌握 · 通过变体：委托进度查询
-PASS R3 after mastering on variant (post hint3) shows variant :: 1-06 已掌握 · 通过变体：委托进度查询
+PASS P5 hint 3 pass on variant not mastered :: 1-06 一页需求说明 写作 · 进行中 / 1-06 重试 · 变体：当事人重复追问时的说明
+PASS variant retry after hint3 can master without hint3 :: 1-06 一页需求说明 写作 · 已掌握 / 1-06 已掌握 · 通过变体：当事人重复追问时的说明
+PASS R3 after mastering on variant (post hint3) shows variant :: 1-06 已掌握 · 通过变体：当事人重复追问时的说明
 PASS P3 nonsense essay not mastered
 PASS P3 1-12 locked
 PASS P3 empty essay not mastered
@@ -121,4 +121,4 @@ PASS B4 retry notice 1-01 已掌握。
 PASS B4 retry A keyword1 not mastered
 PASS B4 retry A keyword2 not mastered
 FAILED_CHECKS 0
-CONSOLE_ERRORS ["Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5173/favicon.ico"]
+CONSOLE_CLEAN

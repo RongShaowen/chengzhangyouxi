@@ -1,7 +1,7 @@
 {
   "format": "qinglan-pm-progress",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-21T07:38:19.045Z",
+  "exportedAt": "2026-12-21T07:43:47.914Z",
   "version": 1,
   "company": "清澜科技",
   "product": "清澜助手",
@@ -92,7 +92,7 @@
     }
   },
   "currentScreen": "1-03",
-  "updatedAt": "2026-12-21T07:38:16.900Z",
+  "updatedAt": "2026-12-21T07:43:45.782Z",
   "skipTests": {},
   "firstDecisionChoice": "ask_firm"
 }

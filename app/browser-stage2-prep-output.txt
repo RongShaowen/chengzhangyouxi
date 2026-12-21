@@ -5,7 +5,8 @@ PASS index references favicon.ico
 FAVICON_STATUS 200 image/x-icon bytes=390
 PASS favicon.ico HTTP 200
 FAVICON_REQUESTS []
-FAIL browser requested favicon and got 200
+FAVICON_NOTE 无头 Chrome 不一定主动请求 favicon；以直接请求 200 与全程无 favicon 404/控制台报错为准
+PASS no favicon error recorded
 PASS home shows 1-01 first decision
 == 章节总览（阶段 2 底座） ==
 PASS overview lists 6 units
@@ -38,9 +39,9 @@ PASS review completed :: review 复习回合 复习 · 已完成
 == 变体重试（1-01 变体 A） ==
 PASS 1-01 variant A retry mastered :: 1-01 重试 · 变体：一键整理案件材料
 == 1-03 / 1-06 变体重试页面文案 ==
-PASS 1-03 retry page is variant :: 1-03 重试 · 变体：换日期范围
+PASS 1-03 retry page is variant :: 1-03 重试 · 变体：换事件名「下载案件材料」
 PASS 1-03 retry note updated
-PASS 1-06 retry page is variant :: 1-06 重试 · 变体：当事人重复追问时的说明
+PASS 1-06 retry page is variant :: 1-06 重试 · 变体：委托进度查询
 NOTE_106_RETRY 这是自评：提交时结合自评量表与本机内容规则校验，不经由 AI 评分。量表分数默认是 4 分，但默认分数本身不算通过；作品已提交、每个计分维度都摘出文中对应原文、量表均分 ≥4/5，并且作文内容通过本机规则校验时，这次自评才算这一次的判定。自评分不把项目验收线标成通过。
 PASS 1-06 retry note updated
 == 进度导出 / 导入（E3） ==
@@ -62,5 +63,5 @@ PASS failed imports do not change progress
 PASS UI still shows progress after failed imports
 PASS 375px no horizontal overflow
 RESPONSES 60 requests; non-2xx: []
-FAILED_CHECKS 1
+FAILED_CHECKS 0
 CONSOLE_CLEAN

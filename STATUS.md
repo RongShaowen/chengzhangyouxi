@@ -1,5 +1,14 @@
 # STATUS
 
+更新时间：2026-12-21 15:46（Asia/Shanghai）
+当前阶段：专家评审已完成阶段 2 单元 1 第 1 轮合并评审（结论：需修改）。制作人已裁定 4 处待定夺项，并将 C-1 至 C-8 退回课程设计师、D-1 至 D-6 退回游戏设计师并行修订。未部署公网。
+
+## 2026-12-21 15:46 专家评审第 1 轮需修改，制作人裁定 4 项口径并退回修订
+- 评审报告：`/workspace/project/reviews/stage2-unit1-review.md`
+- 课程退回：`/workspace/project/handoffs/stage2-unit1-fix-curriculum.md`（C-1 至 C-8）
+- 设计退回：`/workspace/project/handoffs/stage2-unit1-fix-design.md`（D-1 至 D-6）
+- 工程备注（待单元 1 接入时一并落实）：`sqlJudge.ts` 需支持按顺序比对；`chapterUnlock.ts` 需从阶段 1 切片解锁恢复为按序号解锁。
+
 更新时间：2026-12-21 15:39（Asia/Shanghai）
 当前阶段：阶段 2 单元 1 课程题库（`stage2-unit1-items.md`）与流程设计（`stage2-unit1-flow.md`）均已交回，已合并送专家评审；工程师仍在做阶段 2 底座与 E4 修复。未部署公网。
 

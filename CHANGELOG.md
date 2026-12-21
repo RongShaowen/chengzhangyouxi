@@ -108,3 +108,8 @@
 - 同步内容：同步阶段 2 单元 1 课程题库（`curriculum/stage2-unit1-items.md`）、流程设计（`design/stage2-unit1-flow.md`）、专家评审交接（`handoffs/stage2-unit1-expert-review.md`）及 `STATUS.md`。
 - 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-153906/`。
 - 状态：阶段 2 单元 1 课程与设计已送专家评审，工程底座准备中，未部署公网。
+
+## 2026-12-21 15:45（Asia/Shanghai）
+- 同步内容：同步专家评审阶段 2 单元 1 第 1 轮报告（`reviews/stage2-unit1-review.md`）、制作人 4 项口径裁定（`DECISIONS.md`、`STATUS.md`），以及课程与设计两份修订交接（`handoffs/stage2-unit1-fix-curriculum.md`、`handoffs/stage2-unit1-fix-design.md`）。
+- 备份位置：`/workspace/github-sync-backups/chengzhangyouxi/20261221-154551/`。
+- 状态：阶段 2 单元 1 课程与设计按专家意见修订中，未部署公网。
