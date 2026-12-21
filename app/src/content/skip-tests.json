@@ -1,4 +1,700 @@
 {
   "note": "单元跳级测验题库登记表。只有评审通过的正式题库才登记为 reviewed；未登记的单元在界面上显示“尚未开放”，不放假题。",
-  "quizzes": {}
+  "quizzes": {
+    "U1-SKIP": {
+      "id": "U1-SKIP",
+      "unit": 1,
+      "title": "单元 1 跳级测验（接住第一个需求）",
+      "reviewed": true,
+      "summaryStory": "乔麦把律所的补充问清楚了，苏棠和韩舟拿到了导出使用、抱怨律所和重度律所的数据，林澄收到一页需求说明，存入作品集素材。",
+      "questions": [
+        {
+          "id": "U1-SKIP-1",
+          "title": "改写诉求与追问判断",
+          "scenario": "一家律所的接待律师在群里说：“清澜助手得加个‘风险词自动标红’按钮。”旁边有两条材料：\n- 接待律师原话：“当事人发来一段纠纷经过，我要先看里面有没有涉及诉讼时效快到了，再决定要不要马上转给主办律师。助手现在只回一段通用普法，没帮我指出关键时间点。”\n- 工程师韩舟说：“可能是提示词里没写诉讼时效规则。”\n\n以下 5 个判断逐一作答（每项 1 分，共 5 分，无提示）：",
+          "steps": [
+            {
+              "stepNum": 1,
+              "title": "怎么把“加个风险词自动标红按钮”改写成需求？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "写成“在咨询详情页右上角增加风险词自动标红按钮，点击后立刻高亮红字并弹出弹窗提醒接待律师注意查看”。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "把界面按钮和弹窗做法当成了需求",
+                    "why": "只规定控件样式，没写清接待律师要靠它完成什么判断",
+                    "next": "先写谁、在什么场景下、要完成什么任务。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "写成“接待律师看纠纷经过时，需助手先指出涉及诉讼时效的关键时间点，便于决定是否立刻转主办律师”。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "完整落到了接待律师、纠纷经过排查场景与判断转主办律师的任务",
+                    "next": "接到按钮诉求时，先改写成使用者要完成的业务动作。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "写成“全面优化普法回复的阅读体验，让接待律师更快看懂当事人发来的文字”。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "用了无法检查的“优化阅读体验”",
+                    "why": "没人能据此验收是否解决了时效时间点漏看",
+                    "next": "写具体对象、场景和可观察结果。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 2,
+              "title": "接下来最该先追问接待律师什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "问“标红要用深红色还是橙红色，字体要不要同时加粗放大，再加一个可以自由切换颜色主题的配置面板？”",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "过早追问配色和面板细节",
+                    "why": "适用纠纷范围和现有工作流还没弄清，先定视觉细节没有意义",
+                    "next": "先问业务范围和当前做法。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "问“你们是不是觉得助手现在的普法回复写得太啰嗦、完全没法直接发给当事人，所以才要求加标红？”",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "提出了诱导性的情绪问句",
+                    "why": "对方顺着抱怨拿不到真实核对流程",
+                    "next": "围绕实际操作步骤和卡点发问。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "问“你们平时核对哪些纠纷类型的时间节点？现在没有提示时怎么避免漏看时效？”",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "同时挖出了适用纠纷边界与现有替代做法",
+                    "next": "追问时紧扣适用范围与当前怎么防错。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 3,
+              "title": "哪一条能作为可检查的完成标准？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "抽查 20 条含明确时间的纠纷咨询，助手都列出关键时间点并提示核对时效，而不是只回通用普法。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "可抽查、可由第三方独立核对结果是否对上时效排查任务",
+                    "next": "用可观察的样例通过情况写验收标准。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "接待律师和主办律师在试用两周后普遍觉得看咨询记录省心多了，也不再在微信群里催着加标红功能。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "用主观感受“省心多了”当完成标准",
+                    "why": "无法客观判断是否真能指出关键时间点",
+                    "next": "改为可抽查的具体输出标准。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "前端和后端按计划完成标红按钮开发并顺利上线到全部律所账号，点击按钮后响应时间不超过一秒且无报错。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "把功能上线和响应速度当成完成标准",
+                    "why": "按钮能点不代表列出的时间点准确有用",
+                    "next": "围绕使用者能否完成任务来验收。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 4,
+              "title": "怎么处理韩舟说的“可能是提示词里没写诉讼时效规则”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直接把“提示词缺少诉讼时效规则”写进需求文档的已确认根因栏，马上让苏棠按这个原因改提示词上线。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "把同事的猜测写成了已确认原因",
+                    "why": "还没查过失败会话，可能问题出在输入截断或检索而非提示词",
+                    "next": "未查证前一律标成未验证假设。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "标成未验证假设，上线前先抽查失败会话的输入、检索与提示词再确认原因。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.2`",
+                    "why": "把猜测显式标为未验证假设，并给出了上线前低成本核查步骤",
+                    "next": "每次听到“可能是……”都先标假设、定验证法。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "先不记录这句话，等标红按钮做完上线跑一个月后再看用户工单有没有减少，有减少就说明猜对了。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "回避验证假设，把验证拖到上线后",
+                    "why": "上线后才发现猜错会白白浪费研发成本",
+                    "next": "在动工前写出假设与核查动作。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 5,
+              "title": "关于“要不要立刻给所有律所全量做这个按钮”，哪项判断更稳妥？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "这家大律所已经明确提了需求，说明全平台律所都急需时效标红功能，立刻排进本周最高优先级全量开发。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "把一家律所的话当成了全体律所的已确认事实",
+                    "why": "没有数据或抽访支撑，容易为个例挤占全局排期",
+                    "next": "推及更多客户前先标假设并查数。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "直接回复客户说目前 8 人团队排期已经满了、暂时不考虑任何时效相关功能，等下个季度有空再重新讨论。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "未做评估就直接拒绝",
+                    "why": "没有依据的拒绝会伤害信任，也可能漏掉真实高风险需求",
+                    "next": "先用低成本数据和工单核对范围，再给有依据的排期结论。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "先把“多家律所都有时效排查需求”标成未验证假设，查近一周相关事件和工单后再定优先级。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.2`",
+                    "why": "把“多家律所都需要”标成未验证假设，并先查事件和工单定优先级",
+                    "next": "涉及全量排期时，先用现有数据验证需求覆盖面。"
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "decision",
+          "prompt": "一家律所的接待律师在群里说：“清澜助手得加个‘风险词自动标红’按钮。”旁边有两条材料：\n- 接待律师原话：“当事人发来一段纠纷经过，我要先看里面有没有涉及诉讼时效快到了，再决定要不要马上转给主办律师。助手现在只回一段通用普法，没帮我指出关键时间点。”\n- 工程师韩舟说：“可能是提示词里没写诉讼时效规则。”\n\n以下 5 个判断逐一作答（每项 1 分，共 5 分，无提示）：",
+          "retakeId": "U1-SKIP-B1"
+        },
+        {
+          "id": "U1-SKIP-2",
+          "title": "按律所统计时效风险标记并说明局限",
+          "tableName": "consult_events",
+          "orderSensitive": true,
+          "prompt": "表 `consult_events` 记录了清澜助手的使用事件。这一周是 `2026-03-16` 至 `2026-03-22`（含起止两天）。\n1. 写一条 SQL：取出这一周里 `event_name = 'flag_deadline'`（标记时效风险）的记录，按 `firm_id` 分组，统计每家律所的触发次数 `flag_count` 和触发过的**不同律师数** `lawyer_count`。结果返回 `firm_id`、`flag_count`、`lawyer_count`，按 `flag_count` 从高到低排序，相同时按 `firm_id` 升序排序。\n2. 用一句话说明：这个查询结果能不能证明“所有律所都需要一个风险词自动标红按钮”？为什么？\n\n白话说明：`event_id` 是事件编号，`firm_id` 是律所编号，`lawyer_id` 是律师编号，`event_name` 是事件名（`flag_deadline` 标记时效风险、`open` 打开助手、`ask` 提问），`day` 是发生日期。",
+          "columns": [
+            "event_id",
+            "firm_id",
+            "lawyer_id",
+            "event_name",
+            "day"
+          ],
+          "visibleRows": [
+            [
+              1,
+              "f1",
+              "l1",
+              "flag_deadline",
+              "2026-03-19"
+            ],
+            [
+              2,
+              "f1",
+              "l2",
+              "open",
+              "2026-03-19"
+            ],
+            [
+              3,
+              "f2",
+              "l3",
+              "flag_deadline",
+              "2026-03-16"
+            ],
+            [
+              4,
+              "f2",
+              "l3",
+              "flag_deadline",
+              "2026-03-18"
+            ],
+            [
+              5,
+              "f2",
+              "l4",
+              "flag_deadline",
+              "2026-03-20"
+            ],
+            [
+              6,
+              "f3",
+              "l5",
+              "flag_deadline",
+              "2026-03-12"
+            ]
+          ],
+          "hiddenRows": [
+            [
+              7,
+              "f1",
+              "l2",
+              "flag_deadline",
+              "2026-03-22"
+            ],
+            [
+              8,
+              "f4",
+              "l6",
+              "flag_deadline",
+              "2026-03-23"
+            ],
+            [
+              9,
+              "f2",
+              "l4",
+              "ask",
+              "2026-03-21"
+            ]
+          ],
+          "referenceSql": "SELECT\n  firm_id,\n  COUNT(*) AS flag_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM consult_events\nWHERE event_name = 'flag_deadline'\n  AND day >= '2026-03-16'\n  AND day <= '2026-03-22'\nGROUP BY firm_id\nORDER BY flag_count DESC, firm_id ASC;",
+          "typicalErrors": [
+            {
+              "title": "漏掉日期范围过滤",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS flag_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM consult_events\nWHERE event_name = 'flag_deadline'\nGROUP BY firm_id\nORDER BY flag_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "把范围之外的 `f3`（`2026-03-12`）和 `f4`（`2026-03-23`）都算进来了。",
+                "why": "没有限制 `day` 在 `2026-03-16` 至 `2026-03-22` 内。",
+                "next": "同时检查事件名与日期窗口，两个条件缺一不可。"
+              }
+            },
+            {
+              "title": "没写 `DISTINCT`，把触发次数当成不同律师数",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS flag_count,\n  COUNT(lawyer_id) AS lawyer_count\nFROM consult_events\nWHERE event_name = 'flag_deadline'\n  AND day >= '2026-03-16'\n  AND day <= '2026-03-22'\nGROUP BY firm_id\nORDER BY flag_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "`f2` 的 `lawyer_count` 算成了 3，实际只有 `l3`、`l4` 两位律师。",
+                "why": "`COUNT(lawyer_id)` 按行计数，没对律师去重。",
+                "next": "区分行数与人数，人数列必须用 `COUNT(DISTINCT lawyer_id)`。"
+              }
+            },
+            {
+              "title": "漏掉事件名过滤",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS flag_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM consult_events\nWHERE day >= '2026-03-16'\n  AND day <= '2026-03-22'\nGROUP BY firm_id\nORDER BY flag_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "把 `open` 和 `ask` 也算进了标记时效风险次数。",
+                "why": "没有写 `event_name = 'flag_deadline'`。",
+                "next": "先按指定事件过滤，再分组统计。"
+              }
+            },
+            {
+              "title": "完全不写 `ORDER BY`",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS flag_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM consult_events\nWHERE event_name = 'flag_deadline'\n  AND day >= '2026-03-16'\n  AND day <= '2026-03-22'\nGROUP BY firm_id;",
+              "feedback": {
+                "wrong": "`f1` 排在了触发次数更多的 `f2` 前面。",
+                "why": "不写 `ORDER BY` 时不会按 `flag_count` 从高到低排列。",
+                "next": "在 `GROUP BY firm_id` 后补上 `ORDER BY flag_count DESC, firm_id ASC`。"
+              }
+            }
+          ],
+          "hints": [],
+          "limitationRef": "不能。这只说明这一周里仅有 `f2`、`f1` 两家律所的少数律师触发过标记时效风险，不能代表所有律所的需求，也没有说明他们要拿标红结果完成什么核对动作。",
+          "type": "sql",
+          "limitationTopic": "risk_highlight_button",
+          "limitationPrompt": "用一句话说明：这个查询结果能不能证明「所有律所都需要一个风险词自动标红按钮」？为什么？",
+          "retakeId": "U1-SKIP-B2"
+        },
+        {
+          "id": "U1-SKIP-3",
+          "title": "口径版本复核一页需求说明",
+          "prompt": "根据下面材料，写一页需求说明的核心块给工程师韩舟看，**不写完整 PRD**。必须包含：谁、在什么情况下、要完成什么、怎样算完成、一条未验证假设，以及你准备怎样验证它（无提示）。\n\n材料（虚构）：\n- 律所接待律师原话：“我们律所上个月改过一次劳动争议接待口径，助手有时还按旧口径回当事人，主办律师复核时看不出它用的是哪一版。能不能在回复末尾标出引用的内部口径版本？”\n- 工程师韩舟说：“可能是旧口径文件没从知识库删干净。”",
+          "rubric": [
+            {
+              "id": "audience",
+              "label": "对象和场景具体（对上本题“口径版本复核”情境）。"
+            },
+            {
+              "id": "done",
+              "label": "完成标准可检查。"
+            },
+            {
+              "id": "hypothesis",
+              "label": "未验证假设被明确标出，并且有可执行的验证办法。"
+            },
+            {
+              "id": "no_fact",
+              "label": "没有把未验证的判断写成事实。"
+            }
+          ],
+          "type": "writing",
+          "essayTopic": "skip_u1_version",
+          "retakeId": "U1-SKIP-B3"
+        }
+      ],
+      "retakeQuestions": [
+        {
+          "id": "U1-SKIP-B1",
+          "title": "一键生成委托合同草案判断",
+          "scenario": "一家律所的接待律师在群里说：“清澜助手得加个‘一键生成委托合同草案’按钮。”旁边有两条材料：\n- 接待律师原话：“当事人刚问完基础咨询，还没决定要不要正式委托，我就想先发一份本所的委托流程和收费区间说明，方便当事人回去和家人商量。现在助手只回一句‘请直接联系律师’，没帮我整理这份说明。”\n- 工程师韩舟说：“可能是模型默认把所有带‘合同’字眼的请求都拦截了。”\n\n以下 5 个判断逐一作答（每项 1 分，共 5 分，无提示）：",
+          "steps": [
+            {
+              "stepNum": 1,
+              "title": "怎么把“加个一键生成委托合同草案按钮”改写成需求？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "写成“在聊天框下方新增一键生成委托合同草案按钮，点一下就能自动下载可签署的正式法律合同 PDF 文件”。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "直接把“生成正式合同”的做法写成了需求",
+                    "why": "原话要的只是委托流程与收费区间说明，自动出正式合同还会引入高合规风险",
+                    "next": "对照原话写清使用者真正要完成的事。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "写成“当事人完成基础咨询尚未委托时，接待律师需助手整理本所委托流程和收费区间说明，便于当事人带回商量”。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "说清了谁、在尚未决定委托的场景下、要发出流程与收费区间说明",
+                    "next": "先拆开原话与按钮提法，按真实任务改写。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "写成“全面提升清澜助手在咨询收尾阶段的文案输出体验，让当事人更愿意尽快签单委托”。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "用无法检查的“提升文案体验”代替任务",
+                    "why": "无法判断回复到底缺了什么内容",
+                    "next": "把结果写成可核对的信息交付。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 2,
+              "title": "接下来最该先追问接待律师什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "问“生成出来的说明文档要不要套律所红头文件抬头、自动加盖电子水印，并支持一键转发微信和邮件？”",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "先问排版和转发功能",
+                    "why": "连说明内容边界和禁区都没问清，谈格式太早",
+                    "next": "先问必要内容与合规边界。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "问“你们是不是觉得助手回一句‘请直接联系律师’态度太冷冰冰，把潜在客户都吓跑了？”",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "用情绪猜测诱导对方",
+                    "why": "拿不到可落地的说明内容与限制条件",
+                    "next": "直接问事实与业务约束。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "问“这份说明必须包含哪几项固定内容？哪些个案报价绝不能由助手自动写出？”",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "问清了最小必要内容和不能越界的报价红线",
+                    "next": "遇到对外说明类诉求，先问必备项与禁区。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 3,
+              "title": "哪一条能作为可检查的完成标准？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "抽查 15 次咨询收尾请求，助手都能按本所口径给出委托流程和收费区间说明，不擅自生成正式合同条款。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.1`",
+                    "why": "既可抽查正向输出，又写明了不能生成正式合同的底线",
+                    "next": "验收标准同时覆盖做对与不越界。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "接待律师在试用两周后觉得发说明比以前省力多了，并且当事人对律所专业度的口头评价有明显提升。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "用主观口头评价当标准",
+                    "why": "无法独立复核是否按口径给出流程与收费区间",
+                    "next": "换成可抽查的样本标准。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "前端上线一键生成按钮，点击后两秒内能返回一段不少于三百字的文本，且后台接口无报错日志。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "只验按钮和字数，不验内容合规",
+                    "why": "返回三百字也可能含错口径或越界合同条款",
+                    "next": "按业务结果验收，不按控件与字数验收。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 4,
+              "title": "怎么处理韩舟说的“可能是模型默认把带‘合同’字眼的请求都拦截了”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直接把“安全拦截词表误杀”定为已确认根因，立刻通知苏棠把“合同”从拦截词表里删掉上线。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "没核查日志就改安全拦截规则",
+                    "why": "可能是拒答策略或知识库缺流程文档，贸然删拦截词会带来合规风险",
+                    "next": "先标未验证假设，查日志再动规则。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "标成未验证假设，上线前先查近一周这类失败会话的拦截日志和命中规则再确认。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.2`",
+                    "why": "把工程师推测标为假设，并给出上线前查日志的验证动作",
+                    "next": "凡是未查日志的根因判断，一律先标假设后验证。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "先不管原因，直接新做一条绕开模型、硬编码弹出固定文案的按钮功能上线，省得去翻日志。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "跳过根因验证直接硬编码绕路",
+                    "why": "既增加维护债，也没弄清原有拒答是否合理",
+                    "next": "先查清失败原因，再决定最小改法。"
+                  }
+                }
+              ]
+            },
+            {
+              "stepNum": 5,
+              "title": "关于“要不要立刻给所有律所全量做这个按钮”，哪项判断更稳妥？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "这家律所说能帮当事人拿回去商量，说明一定能大幅提升所有律所的签约转化率，立刻全量排期上线。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "把单家律所的期待直接当成全局转化结论",
+                    "why": "缺少跨律所的覆盖度证据",
+                    "next": "先标假设，用事件和工单核对覆盖面。"
+                  }
+                },
+                {
+                  "key": "B",
+                  "text": "担心涉及收费说明会有纠纷，干脆一刀切拒绝，不查数据也不再跟进这类收尾咨询诉求。",
+                  "isCorrect": false,
+                  "feedback": {
+                    "wrong": "未核实风险和需求就一刀切拒绝",
+                    "why": "既没查清真实需求规模，也没区分“流程说明”与“正式合同”的边界",
+                    "next": "用证据做判断，不凭直觉拒绝。"
+                  }
+                },
+                {
+                  "key": "C",
+                  "text": "先把“多家律所在咨询收尾都要发流程与收费区间说明”标成未验证假设，查近一周事件和工单后再排优先级。",
+                  "isCorrect": true,
+                  "feedback": {
+                    "wrong": "对在目标 `1.A.2`",
+                    "why": "把推及全平台的判断标成未验证假设，先查数据定优先级",
+                    "next": "排期前先验证需求是一家的个例还是多家共性。"
+                  }
+                }
+              ]
+            }
+          ],
+          "type": "decision",
+          "prompt": "一家律所的接待律师在群里说：“清澜助手得加个‘一键生成委托合同草案’按钮。”旁边有两条材料：\n- 接待律师原话：“当事人刚问完基础咨询，还没决定要不要正式委托，我就想先发一份本所的委托流程和收费区间说明，方便当事人回去和家人商量。现在助手只回一句‘请直接联系律师’，没帮我整理这份说明。”\n- 工程师韩舟说：“可能是模型默认把所有带‘合同’字眼的请求都拦截了。”\n\n以下 5 个判断逐一作答（每项 1 分，共 5 分，无提示）：",
+          "primaryId": "U1-SKIP-1"
+        },
+        {
+          "id": "U1-SKIP-B2",
+          "title": "按律所统计接待引导事件并说明局限",
+          "tableName": "guide_events",
+          "orderSensitive": true,
+          "prompt": "表 `guide_events` 记录了清澜助手的事件。这一周是 `2026-03-23` 至 `2026-03-29`（含起止两天）。\n1. 写一条 SQL：取出这一周里 `event_name = 'send_intake_guide'`（发送委托流程说明）的记录，按 `firm_id` 分组，统计每家律所的发送次数 `guide_count` 和发送过的**不同律师数** `lawyer_count`。结果返回 `firm_id`、`guide_count`、`lawyer_count`，按 `guide_count` 从高到低排序，相同时按 `firm_id` 升序排序。\n2. 用一句话说明：这个查询结果能不能证明“所有律所都需要一个一键生成委托合同草案按钮”？为什么？\n\n白话说明：`event_id` 是事件编号，`firm_id` 是律所编号，`lawyer_id` 是律师编号，`event_name` 是事件名（`send_intake_guide` 发送委托流程说明、`open` 打开助手、`ask` 提问），`day` 是发生日期。",
+          "columns": [
+            "event_id",
+            "firm_id",
+            "lawyer_id",
+            "event_name",
+            "day"
+          ],
+          "visibleRows": [
+            [
+              1,
+              "f1",
+              "l1",
+              "send_intake_guide",
+              "2026-03-24"
+            ],
+            [
+              2,
+              "f1",
+              "l2",
+              "open",
+              "2026-03-25"
+            ],
+            [
+              3,
+              "f3",
+              "l5",
+              "send_intake_guide",
+              "2026-03-23"
+            ],
+            [
+              4,
+              "f3",
+              "l5",
+              "send_intake_guide",
+              "2026-03-26"
+            ],
+            [
+              5,
+              "f3",
+              "l6",
+              "send_intake_guide",
+              "2026-03-28"
+            ],
+            [
+              6,
+              "f2",
+              "l3",
+              "send_intake_guide",
+              "2026-03-20"
+            ]
+          ],
+          "hiddenRows": [
+            [
+              7,
+              "f1",
+              "l2",
+              "send_intake_guide",
+              "2026-03-29"
+            ],
+            [
+              8,
+              "f4",
+              "l7",
+              "send_intake_guide",
+              "2026-03-30"
+            ],
+            [
+              9,
+              "f3",
+              "l6",
+              "ask",
+              "2026-03-27"
+            ]
+          ],
+          "referenceSql": "SELECT\n  firm_id,\n  COUNT(*) AS guide_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM guide_events\nWHERE event_name = 'send_intake_guide'\n  AND day >= '2026-03-23'\n  AND day <= '2026-03-29'\nGROUP BY firm_id\nORDER BY guide_count DESC, firm_id ASC;",
+          "typicalErrors": [
+            {
+              "title": "漏掉日期范围过滤",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS guide_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM guide_events\nWHERE event_name = 'send_intake_guide'\nGROUP BY firm_id\nORDER BY guide_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "把范围之外的 `f2`（`2026-03-20`）和 `f4`（`2026-03-30`）也算了进来。",
+                "why": "没有按 `day` 限制在 `2026-03-23` 至 `2026-03-29`。",
+                "next": "先在 `WHERE` 里同时写齐事件名与起止日期。"
+              }
+            },
+            {
+              "title": "没写 `DISTINCT`，把发送次数当成不同律师数",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS guide_count,\n  COUNT(lawyer_id) AS lawyer_count\nFROM guide_events\nWHERE event_name = 'send_intake_guide'\n  AND day >= '2026-03-23'\n  AND day <= '2026-03-29'\nGROUP BY firm_id\nORDER BY guide_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "`f3` 的 `lawyer_count` 算成了 3，实际只有 `l5`、`l6` 两位律师。",
+                "why": "`COUNT(lawyer_id)` 按行计数，未去重。",
+                "next": "统计不同律师人数时使用 `COUNT(DISTINCT lawyer_id)`。"
+              }
+            },
+            {
+              "title": "漏掉事件名过滤",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS guide_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM guide_events\nWHERE day >= '2026-03-23'\n  AND day <= '2026-03-29'\nGROUP BY firm_id\nORDER BY guide_count DESC, firm_id ASC;",
+              "feedback": {
+                "wrong": "把 `open` 和 `ask` 也算进了发送次数。",
+                "why": "漏写了 `event_name = 'send_intake_guide'`。",
+                "next": "分组计数前先过滤目标事件名。"
+              }
+            },
+            {
+              "title": "完全不写 `ORDER BY`",
+              "sql": "SELECT\n  firm_id,\n  COUNT(*) AS guide_count,\n  COUNT(DISTINCT lawyer_id) AS lawyer_count\nFROM guide_events\nWHERE event_name = 'send_intake_guide'\n  AND day >= '2026-03-23'\n  AND day <= '2026-03-29'\nGROUP BY firm_id;",
+              "feedback": {
+                "wrong": "`f1` 排在了发送次数更多的 `f3` 前面。",
+                "why": "不写 `ORDER BY` 时不会按 `guide_count` 降序输出。",
+                "next": "在 `GROUP BY firm_id` 后补上 `ORDER BY guide_count DESC, firm_id ASC`。"
+              }
+            }
+          ],
+          "hints": [],
+          "limitationRef": "不能。这只说明这一周里只有 `f3`、`f1` 两家律所的少数律师发过委托流程说明，不能代表所有律所，而且发送流程说明也不等于需要一键生成正式合同草案。",
+          "type": "sql",
+          "limitationTopic": "intake_guide_button",
+          "limitationPrompt": "用一句话说明：这个查询结果能不能证明「所有律所都需要一个自动发接待引导的按钮」？为什么？",
+          "primaryId": "U1-SKIP-2"
+        },
+        {
+          "id": "U1-SKIP-B3",
+          "title": "冷门地方规定不编法条一页需求说明",
+          "prompt": "根据下面材料，写一页需求说明的核心块给算法工程师苏棠和工程师韩舟看，**不写完整 PRD**。必须包含：谁、在什么情况下、要完成什么、怎样算完成、一条未验证假设，以及你准备怎样验证它（无提示）。\n\n材料（虚构）：\n- 律所接待律师原话：“遇到冷门地方规定时，助手有时会自己编一个法条编号，主办律师核对时得花半小时去查证。我希望助手拿不准时直接说‘哪一项规定还没查到’，别自己编条文号。”\n- 算法工程师苏棠说：“可能是生成温度偏高导致胡编。”",
+          "rubric": [
+            {
+              "id": "audience",
+              "label": "对象和场景具体（对上本题“冷门地方规定不编法条”情境）。"
+            },
+            {
+              "id": "done",
+              "label": "完成标准可检查。"
+            },
+            {
+              "id": "hypothesis",
+              "label": "未验证假设被明确标出，并且有可执行的验证办法。"
+            },
+            {
+              "id": "no_fact",
+              "label": "没有把未验证的判断写成事实。"
+            }
+          ],
+          "type": "writing",
+          "essayTopic": "skip_u1_b_local_rule",
+          "primaryId": "U1-SKIP-3"
+        }
+      ]
+    }
+  }
 }

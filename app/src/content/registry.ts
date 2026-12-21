@@ -1,11 +1,12 @@
 /**
  * 第 1 章按单元扩展的内容注册与加载底座。
- * 关卡内容（JSON）与引擎分离：阶段 1 切片 src/content/slice.json 继续作为已交付关卡的内容源，
+ * 关卡内容（JSON）与引擎分离：阶段 1 切片 src/content/slice.json 与单元 1 新题 src/content/unit1-new.json
+ * 共同组成单元 1（1-01 至 1-06）及遗留 1-12 的内容源；
  * src/content/chapter1.json 描述 6 个单元、36 关、各单元跳级测验和 Boss 预留，
  * src/content/skip-tests.json 登记评审通过的跳级测验题库。
- * 后续新关卡（如 1-02、1-04、1-05）评审通过后，只需把内容 JSON 登记进 LEVEL_CONTENT 即可接入。
  */
 import slice from "./slice.json";
+import unit1New from "./unit1-new.json";
 import chapter1 from "./chapter1.json";
 import skipTests from "./skip-tests.json";
 import type { SkipQuizDef, SkipQuestionType } from "../engine/skipTest";
@@ -32,12 +33,16 @@ export type ChapterUnitEntry = {
 
 export type DeliveryStatus = "delivered" | "not-delivered";
 
-/** 阶段 1 切片已交付、可游玩的关卡顺序（与 engine/unlock.ts 的 SLICE_ORDER 一致，不在此改变）。 */
+/** 阶段 1 切片原已交付的关卡编号（保留常量供迁移兼容）。 */
 export const STAGE1_DELIVERED_LEVELS = ["1-01", "1-03", "1-06", "1-12"] as const;
 
-/** 已交付关卡内容：关卡 id → 内容对象。新关卡评审通过后在此登记。 */
+/** 单元 1 完整 6 关顺序。 */
+export const UNIT1_LEVELS = ["1-01", "1-02", "1-03", "1-04", "1-05", "1-06"] as const;
+
+/** 已交付关卡内容：关卡 id → 内容对象。 */
 const LEVEL_CONTENT: Record<string, unknown> = {
   ...(slice.levels as Record<string, unknown>),
+  ...(unit1New.levels as Record<string, unknown>),
 };
 
 export const CHAPTER1_UNITS: ChapterUnitEntry[] = (chapter1.units as any[]).map((u) => ({
@@ -75,6 +80,13 @@ export function isLevelDelivered(id: string): boolean {
   return Object.prototype.hasOwnProperty.call(LEVEL_CONTENT, id);
 }
 
+/** 一个单元是否已整单元交付（该单元全部 6 关内容均已交付）。 */
+export function isUnitDelivered(unitNum: number, delivered: (id: string) => boolean = isLevelDelivered): boolean {
+  const u = CHAPTER1_UNITS.find((x) => x.unit === unitNum);
+  if (!u) return false;
+  return u.levels.every((l) => delivered(l.id));
+}
+
 export function levelDeliveryStatus(id: string): DeliveryStatus {
   return isLevelDelivered(id) ? "delivered" : "not-delivered";
 }
@@ -91,9 +103,9 @@ export function sliceContent() {
   return slice;
 }
 
-export type SkipQuizRegistryEntry = SkipQuizDef & { reviewed: boolean };
+export type SkipQuizRegistryEntry = SkipQuizDef & { reviewed: boolean; summaryStory?: string };
 
-const SKIP_REGISTRY = (skipTests as { quizzes: Record<string, SkipQuizRegistryEntry> }).quizzes || {};
+const SKIP_REGISTRY = (skipTests as unknown as { quizzes: Record<string, SkipQuizRegistryEntry> }).quizzes || {};
 
 export const SKIP_TEST_IDS = CHAPTER1_UNITS.map((u) => u.skipTestId);
 
@@ -115,7 +127,14 @@ export function getReviewedSkipQuiz(
   if (!Array.isArray(entry.questions) || entry.questions.length === 0) return undefined;
   const types = new Set(entry.questions.map((q) => q.type));
   if (!unit.skipRequiredTypes.every((t) => types.has(t))) return undefined;
-  return { id: entry.id, unit: unit.unit, title: entry.title, questions: entry.questions };
+  return {
+    id: entry.id,
+    unit: unit.unit,
+    title: entry.title,
+    questions: entry.questions,
+    retakeQuestions: entry.retakeQuestions,
+    summaryStory: entry.summaryStory,
+  };
 }
 
 /** 结构自检：6 单元 × 6 关 = 36 关，编号连续，跳级测验 U1-SKIP…U6-SKIP，Boss 预留。 */
@@ -133,8 +152,8 @@ export function validateChapterStructure(): string[] {
   });
   if (CHAPTER1_LEVEL_ORDER.length !== 36) problems.push("关卡总数不是 36");
   if (CHAPTER1_BOSS.id !== "BOSS1" || !CHAPTER1_BOSS.reserved) problems.push("Boss 预留缺失");
-  for (const id of STAGE1_DELIVERED_LEVELS) {
-    if (!isLevelDelivered(id)) problems.push("阶段 1 关卡内容缺失：" + id);
+  for (const id of UNIT1_LEVELS) {
+    if (!isLevelDelivered(id)) problems.push("单元 1 关卡内容缺失：" + id);
   }
   return problems;
 }
