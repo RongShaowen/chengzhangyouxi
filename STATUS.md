@@ -1,5 +1,14 @@
 # STATUS
 
+更新时间：2026-12-21 16:30（Asia/Shanghai）
+当前阶段：专家评审第 2 轮放行阶段 2 单元 2（结论：通过）。已并行派发：① 工程师实现单元 2（含 `sqlJudge.ts` 多表 JOIN、`skipTest.ts` 套 B 兜底统一）；② 课程设计师与游戏设计师并行启动单元 3（第一次用户访谈：1-13 至 1-18 + U3-SKIP）；③ 试玩测试实机复核单元 1 中。未部署公网。
+
+## 2026-12-21 16:30 单元 2 第 2 轮专家评审通过，放行工程实现并并行启动单元 3
+- 复核报告：`/workspace/project/reviews/stage2-unit2-review-r2.md`（通过；11/11 SQL、36/36 错解、8/8 决策双向防蒙混、5/5 Python、13/13 错解全过）
+- 单元 2 工程交接：`/workspace/project/handoffs/stage2-unit2-eng.md`
+- 单元 3 课程交接：`/workspace/project/handoffs/stage2-unit3-curriculum.md`
+- 单元 3 设计交接：`/workspace/project/handoffs/stage2-unit3-design.md`
+
 更新时间：2026-12-21 16:28（Asia/Shanghai）
 当前阶段：阶段 2 单元 2 课程与设计修订稿已齐备，送交专家评审第 2 轮复核；试玩测试正在实机复核单元 1。未部署公网。
 
